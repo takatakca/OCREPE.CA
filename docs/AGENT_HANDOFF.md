@@ -1,25 +1,20 @@
 # AGENT_HANDOFF — O'Crêpe (ocrepe.ca)
 
-Dernière mise à jour : 2026-12-05 22:30 HNE — Taktak (Claude).
+Dernière mise à jour : 2026-12-06 — Taktak (Claude). Les autres documents de `docs/` (PROJECT_STATUS, TASK_QUEUE, DEPLOYMENT, DECISIONS…) viennent de pppmtl : l'architecture reste valable, mais leurs données PPP (noms, secrets `PPPMTL_*`, adresses) ne s'appliquent pas à O'Crêpe.
 
-## État vérifié (relu et exécuté dans cette session)
-- Dépôt : `takatakca/OCREPE.CA`. Avant ce travail : `README.md`, `COMPANY-INFORMATION.md` (v3, 2026-10-31), 1 commit sur `main` (81f3d6e), issue #1 « Build the brand website — brief » (fermée 2026-11-29, sans commentaire), aucune PR.
-- Cette branche `taktak/site-v1` : `npm install`, `npm run typecheck`, `npm test` (13 tests verts), `npm run build` (dist/ ~290 ko) ont tous passé ; contrôle visuel mobile (accueil, menu, commander) fait au navigateur sans interface.
-- **Non vérifié** : site vivant ocrepe.ca ; aucun déploiement ; liens de commande ; images.
+## Vérifié dans cette session
 
-## Règles du groupe appliquées
-LIVE seulement (aucun mode test) · aucun WordPress · aucun MongoDB (aucune base de données ; si un jour requise : PostgreSQL sur Coolify seulement) · aucun achat · aucun envoi externe sans l'oui de Matt par item · données canoniques uniquement via `src/config/business.ts`.
+- `tsc --noEmit` OK ; `vitest` 286 réussis / 14 ignorés (32 fichiers) ; `eslint` 0 erreur ; `NITRO_PRESET=node-server vite build` OK.
+- Serveur construit lancé en local : `/`, `/menu`, `/offers`, `/rewards`, `/order`, `/contact`, `/about`, `/locations`, `/connect`, `/help`, `/gift-cards`, `/account`, `/marques`, `/healthz`, `/llms.txt`, `/sitemap.xml` répondent 200 ; aucune occurrence de ppp, pizza, poutine, poulet, Hochelaga, 6280, « boisson » dans les pages HTML.
+- **Non vérifié** : déploiement, ocrepe.ca en direct, paiement Clover réel, PostgreSQL réel, liens de plateformes.
 
-## Carte du code
-- `src/config/business.ts` — marque, téléphone, heures, 3 emplacements, liens de commande (null).
-- `src/data/menu.json` — catalogue produits maître v3 (Drive `1ge1qSMsteDoOkhwZL5BKeH34U7-dCFww`), 198 fiches. Prix succursale = affiche ; plateforme = ×1,20 (Bol ×1,40). Fiches `priceNeedsReview` : sans prix affiché.
-- `src/components/FraudAlert.tsx` — alerte « appel en cours » (page Commander).
-- `vite.config.ts` + `src/lib/seo.ts` — titre, description, JSON-LD générés depuis la config canonique.
-- `test/canonical.test.tsx` — garde-fous (données canoniques, prix, règles du groupe).
+## Données O'Crêpe (source : directive de Matt)
+
+`src/config/brands.ts` (marque unique, cuisines NDG/Saint-Léonard, 11 h–23 h, 450-999-4999), `src/config/business.ts` (6284 Somerled, courriel ocrepe.ca@gmail.com), `src/config/locations.ts`, `src/data/menu.ts` (menu affiché = 10 plats/breuvages O'Crêpe ; le catalogue complet reste pour la validation serveur).
 
 ## Prochaine action exacte
-1. Matt répond aux blocages B-1, B-3, B-5, B-6 de `BLOCKERS.md`.
-2. Intégrer les exports Canva finis (B-4) et les liens de commande vérifiés (B-2).
-3. Contrôler ocrepe.ca en direct (B-8), puis déployer **seulement** quand l'hébergement est rétabli (B-7) et sur l'oui de Matt.
+
+1. Matt tranche B-2, B-4, B-5, B-6, B-7 (`BLOCKERS.md`).
+2. Brancher les secrets O'Crêpe sur Coolify (jamais dans Git), déployer sur l'oui de Matt, puis vérifier `/healthz` (service `ocrepe`) et une commande réelle.
 
 — Taktak

@@ -1,0 +1,40 @@
+{
+  "name": "O'Crêpe",
+  "short_name": "O'Crêpe",
+  "description": "Order crêpes, waffles and cakes from O'Crêpe, Notre-Dame-de-Grâce.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "lang": "en-CA",
+  "categories": [
+    "food",
+    "shopping"
+  ],
+  "icons": [
+    {
+      "src": "/icons/ocrepe-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/ocrepe-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Order now",
+      "url": "/order"
+    },
+    {
+      "name": "Full menu",
+      "url": "/menu"
+    }
+  ]
+}

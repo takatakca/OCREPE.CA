@@ -1,83 +1,165 @@
 /**
- * Données canoniques O'Crêpe — SOURCE : COMPANY-INFORMATION.md (v3) + issue #1.
- * Ne jamais saisir ces valeurs ailleurs dans le site : tout passe par ce fichier.
- * Signé : Taktak.
+ * Canonical customer-facing business record for this O'Crêpe website.
+ *
+ * Single source of truth: no component may hardcode the address, phone,
+ * Google identity or social URLs. Values marked `null` are NOT confirmed and
+ * must render as a truthful fallback rather than an invented value.
  */
-export const BRAND = {
-  name: "O'Crêpe",
-  domain: "ocrepe.ca",
-  url: "https://ocrepe.ca",
-  email: "ocrepe.ca@gmail.com",
-  tagline: "Crêpes, desserts et envies sucrées.",
-  /** Nom public partout (sites, signatures). */
-  publicName: "Groupe TAKATAK",
-  /** Entité légale : mentions légales SEULEMENT. */
-  legalEntity: "Quadro Holdings Ltée",
-  neq: "1176760537",
-  /** Année d'établissement — règle générale du groupe (COMPANY-INFORMATION.md). */
-  founded: 2019,
-} as const;
 
-/** Téléphone de TOUS les restaurants. */
-export const PHONE = { display: "450-999-4999", e164: "+14509994999" } as const;
+import { currentBrandSameAs } from "@/config/external-presence";
 
-/** Heures de TOUS les restaurants (aucune exception pour O'Crêpe). */
-export const HOURS = {
-  label: "11:00 – 23:00, tous les jours",
-  opens: "11:00",
-  closes: "23:00",
-  schema: "Mo-Su 11:00-23:00",
-} as const;
+export interface GoogleProfileSnapshot {
+  /** Owner-supplied Google listing values. Replace with a live sync later. */
+  rating: number | null;
+  reviewCount: number | null;
+  priceRange: string | null;
+  /** ISO date of the last verified read of the Google listing. */
+  lastSyncedAt: string | null;
+}
 
-export type Location = {
-  id: "ndg" | "saint-leonard" | "hochelaga";
-  name: string;
-  street: string;
-  city: string;
-  region: string;
-  /** null = en conflit entre deux fichiers du dépôt → non publié (voir BLOCKERS.md). */
-  postalCode: string | null;
-};
+export type DayKey =
+  "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday";
 
-export const LOCATIONS: readonly Location[] = [
-  {
-    id: "ndg",
-    name: "Notre-Dame-de-Grâce",
-    street: "6284 av. Somerled",
+export interface HoursConfig {
+  /** null = weekly hours not confirmed yet. Never invent a schedule. */
+  weekly: Record<DayKey, { opens: string; closes: string }[]> | null;
+  specialHours: Array<{ date: string; opens: string; closes: string }> | null;
+  holidayHours: Array<{ date: string; label: string; closed: boolean }> | null;
+  temporaryClosure: { from: string; to: string | null; reason: string } | null;
+  /** Short status string as last seen on the Google listing. */
+  currentStatusNote: string | null;
+}
+
+const e164 = "+14509994999";
+
+const ADDRESS_LINE = "6284 Av. Somerled, Montréal, QC H3X 2B6";
+
+export const pppBusiness = {
+  brandName: "O'Crêpe",
+  locationName: "Notre Dame de Grace",
+  shortLocationName: "NDG",
+  displayName: "O'Crêpe (Notre Dame de Grace)",
+  neighbourhood: "Notre-Dame-de-Grâce",
+
+  address: {
+    line1: "6284 Av. Somerled",
     city: "Montréal",
-    region: "QC",
+    province: "QC",
     postalCode: "H3X 2B6",
+    country: "Canada",
+    get oneLine() {
+      return ADDRESS_LINE;
+    },
   },
-  {
-    id: "saint-leonard",
-    name: "Saint-Léonard",
-    street: "5839 rue Jean-Talon E",
-    city: "Montréal",
-    region: "QC",
-    postalCode: "H1S 1M4",
+
+  phone: {
+    display: "450-999-4999",
+    e164,
+    href: `tel:${e164}`,
   },
-  {
-    id: "hochelaga",
-    name: "Hochelaga",
-    street: "3583 rue Sainte-Catherine E",
-    city: "Montréal",
-    region: "QC",
-    // Conflit : issue #1 / README = H1W 3E4 ; COMPANY-INFORMATION.md v3 = H1W 2E6.
-    // Règle du groupe : en cas de conflit, STOP et demander à Matt. Voir BLOCKERS.md B-1.
-    postalCode: null,
+
+  /** Contact email (Matt's directive). */
+  email: "ocrepe.ca@gmail.com",
+
+  /** Dedicated AI ordering line — null until provisioned. */
+  aiOrderPhone: null as { display: string; e164: string; href: string } | null,
+
+  website: "https://ocrepe.ca/",
+
+  /**
+   * O'Crêpe's Google Business Profile has not been confirmed yet (BLOCKERS.md): no place id, no listing URL. Directions
+   * and the map embed use the street address only. Nothing here comes from another brand's listing.
+   */
+  google: {
+    fid: null as string | null,
+    ludocid: null as string | null,
+    listingUrl: null as string | null,
+    reviewsUrl: null as string | null,
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=" +
+      encodeURIComponent(`O'Crêpe, ${ADDRESS_LINE}`),
+    embedUrl:
+      "https://www.google.com/maps?q=" +
+      encodeURIComponent(`O'Crêpe, ${ADDRESS_LINE}`) +
+      "&output=embed",
   },
-] as const;
+
+  /** No rating or review count is published until O'Crêpe's own Google listing is read. */
+  googleProfile: {
+    rating: null,
+    reviewCount: null,
+    priceRange: null,
+    lastSyncedAt: null,
+  } as GoogleProfileSnapshot,
+
+  hours: {
+    weekly: {
+      monday: [{ opens: "11:00", closes: "23:00" }],
+      tuesday: [{ opens: "11:00", closes: "23:00" }],
+      wednesday: [{ opens: "11:00", closes: "23:00" }],
+      thursday: [{ opens: "11:00", closes: "23:00" }],
+      friday: [{ opens: "11:00", closes: "23:00" }],
+      saturday: [{ opens: "11:00", closes: "23:00" }],
+      sunday: [{ opens: "11:00", closes: "23:00" }],
+    },
+    specialHours: null,
+    holidayHours: null,
+    temporaryClosure: null,
+    currentStatusNote: null,
+  } satisfies HoursConfig,
+
+  /** Services offered by the restaurant itself (no third-party listing claims). */
+  serviceOptions: [
+    { id: "pickup", en: "Pickup", fr: "Cueillette" },
+    { id: "delivery", en: "Delivery", fr: "Livraison" },
+  ],
+
+  /** No O'Crêpe social account is confirmed yet (BLOCKERS.md); never reuse another brand's. */
+  social: {
+    instagram: null as string | null,
+    facebook: null as string | null,
+    x: null as string | null,
+    pinterest: null as string | null,
+  },
+
+  /** No legacy external menu for O'Crêpe. */
+  legacyExternalMenuUrl: null as string | null,
+} as const;
 
 /**
- * Liens de commande en ligne. JAMAIS inventés : un lien n'est renseigné que s'il
- * est vérifié (registre des liens de commande). Tant que null, le site propose
- * l'appel téléphonique et le ramassage en succursale. Voir BLOCKERS.md B-2.
+ * Only current OCR-brand profiles. Legacy Montréal-Nord directory records are
+ * deliberately excluded so NDG structured data stays unambiguous.
  */
-export const ORDER_LINKS: { doordash: string | null; uber: string | null } = {
-  doordash: null,
-  uber: null,
-};
+export const businessSameAs = [pppBusiness.website, ...currentBrandSameAs];
 
-export function formatAddress(l: Location): string {
-  return [l.street, `${l.city} ${l.region}`, l.postalCode].filter(Boolean).join(", ");
+/** Restaurant / LocalBusiness JSON-LD built only from confirmed fields. */
+export function businessJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    name: pppBusiness.displayName,
+    url: pppBusiness.website,
+    telephone: pppBusiness.phone.e164,
+    email: pppBusiness.email,
+    priceRange: pppBusiness.googleProfile.priceRange ?? undefined,
+    servesCuisine: ["Crêpes", "Waffles", "Desserts"],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: pppBusiness.address.line1,
+      addressLocality: pppBusiness.address.city,
+      addressRegion: pppBusiness.address.province,
+      postalCode: pppBusiness.address.postalCode,
+      addressCountry: "CA",
+    },
+    hasMap: pppBusiness.google.listingUrl ?? undefined,
+    sameAs: businessSameAs,
+    aggregateRating:
+      pppBusiness.googleProfile.rating && pppBusiness.googleProfile.reviewCount
+        ? {
+            "@type": "AggregateRating",
+            ratingValue: pppBusiness.googleProfile.rating,
+            reviewCount: pppBusiness.googleProfile.reviewCount,
+          }
+        : undefined,
+  };
 }
