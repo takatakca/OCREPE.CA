@@ -15,3 +15,16 @@
 | Nom public | Groupe TAKATAK |
 
 > Information légale : Quadro Holdings Ltée, NEQ 1176760537.
+
+## Développement
+
+Site statique : Vite + React + TypeScript (aucune base de données, aucun WordPress).
+
+```bash
+npm install
+npm run dev        # serveur local
+npm test           # garde-fous : données canoniques, prix du catalogue v3, règles du groupe
+npm run build      # sortie dans dist/ — NE PAS déployer sans l'oui de Matt
+```
+
+État, décisions et blocages : [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) · [`BLOCKERS.md`](BLOCKERS.md) · [`WORKLOG.md`](WORKLOG.md).
