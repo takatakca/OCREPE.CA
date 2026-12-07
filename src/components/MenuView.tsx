@@ -7,8 +7,8 @@ function Row({ item }: { item: MenuItem }) {
       <div className="menu-item-main">
         <h4>{item.name}</h4>
         <p>{item.description}</p>
-        {item.formats && <p className="menu-formats">Formats : prix détaillés à confirmer</p>}
-        {item.variants && <p className="menu-formats">Variantes : prix détaillés à confirmer</p>}
+        {!item.priceNeedsReview && item.formats && <p className="menu-formats">Formats : {item.formats}</p>}
+        {!item.priceNeedsReview && item.variants && <p className="menu-formats">Variantes : {item.variants}</p>}
       </div>
       <div className="menu-prices">
         {item.priceNeedsReview ? (
