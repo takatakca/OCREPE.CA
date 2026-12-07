@@ -8,6 +8,8 @@ export type MenuItem = {
   storePrice: number;
   /** Prix DoorDash / Uber tel que fixé par le catalogue v3. */
   platformPrice: number;
+  /** Prix du ramassage en ligne : affiche × 1,15. */
+  pickupPrice: number;
   formats?: string;
   variants?: string;
   canvaDesignId?: string;
