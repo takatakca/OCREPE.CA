@@ -7,8 +7,8 @@ function Row({ item }: { item: MenuItem }) {
       <div className="menu-item-main">
         <h4>{item.name}</h4>
         <p>{item.description}</p>
-        {item.formats && <p className="menu-formats">Formats (en succursale → livraison) : {item.formats}</p>}
-        {item.variants && <p className="menu-formats">Variantes : {item.variants}</p>}
+        {item.formats && <p className="menu-formats">Formats : prix détaillés à confirmer</p>}
+        {item.variants && <p className="menu-formats">Variantes : prix détaillés à confirmer</p>}
       </div>
       <div className="menu-prices">
         {item.priceNeedsReview ? (
@@ -16,11 +16,11 @@ function Row({ item }: { item: MenuItem }) {
         ) : (
           <>
             <span className="price-store">
-              <span className="price-label">En succursale (ramassage)</span> {formatPrice(item.storePrice)}
+              <span className="price-label">Ramassage</span> {formatPrice(item.pickupPrice)}
             </span>
             {!item.pickupOnly && (
               <span className="price-platform">
-                <span className="price-label">Livraison (DoorDash / Uber)</span> {formatPrice(item.platformPrice)}
+                <span className="price-label">Livraison (DoorDash)</span> {formatPrice(item.platformPrice)}
               </span>
             )}
             {item.pickupOnly && <span className="price-label">Pour emporter seulement · taxes en sus</span>}
