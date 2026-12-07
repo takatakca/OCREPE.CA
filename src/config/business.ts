@@ -64,7 +64,7 @@ export const LOCATIONS: readonly Location[] = [
  * l'appel téléphonique et le ramassage en succursale. Voir BLOCKERS.md B-2.
  */
 export const ORDER_LINKS: { doordash: string | null; uber: string | null } = {
-  doordash: null,
+  doordash: "https://www.doordash.com/store/ocr%C3%8Ape-montr%C3%A9al-27986646/",
   uber: null,
 };
 
