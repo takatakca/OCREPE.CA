@@ -302,7 +302,7 @@
           "description": "Pizza napolitaine : pâte à pizza, sauce tomate et fromage fondu. Pizza italienne.",
           "storePrice": 10,
           "platformPrice": 12,
-          "formats": "10\" : 13,99 $ → 16,79 $ · 12\" : 18,25 $ → 21,90 $ · 14\" : 22,99 $ → 27,59 $",
+          "formats": "10\"  : ramassage 16,09 $ · livraison 16,79 $ | 12\"  : ramassage 20,99 $ · livraison 21,90 $ | 14\"  : ramassage 26,44 $ · livraison 27,59 $",
           "canvaDesignId": "DAHMXscE_wM",
           "pickupPrice": 11.5
         },
@@ -312,7 +312,7 @@
           "description": "Pizza végétarienne : pâte à pizza garnie de légumes et de fromage fondu. Pizza aux légumes.",
           "storePrice": 11,
           "platformPrice": 13.2,
-          "formats": "10\" : 15,99 $ → 19,19 $ · 12\" : 21,25 $ → 25,50 $ · 14\" : 25,99 $ → 31,19 $",
+          "formats": "10\"  : ramassage 18,39 $ · livraison 19,19 $ | 12\"  : ramassage 24,44 $ · livraison 25,50 $ | 14\"  : ramassage 29,89 $ · livraison 31,19 $",
           "pickupPrice": 12.65
         },
         {
@@ -321,7 +321,7 @@
           "description": "Pizza toute garnie : pepperoni, légumes et fromage fondu sur pâte à pizza. Pizza garnie complète.",
           "storePrice": 11,
           "platformPrice": 13.2,
-          "formats": "10\" : 15,99 $ → 19,19 $ · 12\" : 21,25 $ → 25,50 $ · 14\" : 25,99 $ → 31,19 $",
+          "formats": "10\"  : ramassage 18,39 $ · livraison 19,19 $ | 12\"  : ramassage 24,44 $ · livraison 25,50 $ | 14\"  : ramassage 29,89 $ · livraison 31,19 $",
           "canvaDesignId": "DAGSo6qOnvo",
           "pickupPrice": 12.65
         },
@@ -331,7 +331,7 @@
           "description": "Pizza pepperonata au pepperoni : pâte à pizza, pepperoni et fromage fondu. Pizza au pepperoni.",
           "storePrice": 11,
           "platformPrice": 13.2,
-          "formats": "10\" : 15,99 $ → 19,19 $ · 12\" : 21,25 $ → 25,50 $ · 14\" : 25,99 $ → 31,19 $",
+          "formats": "10\"  : ramassage 18,39 $ · livraison 19,19 $ | 12\"  : ramassage 24,44 $ · livraison 25,50 $ | 14\"  : ramassage 29,89 $ · livraison 31,19 $",
           "canvaDesignId": "DAGS5ZA1DU0",
           "pickupPrice": 12.65
         },
@@ -341,7 +341,7 @@
           "description": "Pizza au poulet : morceaux de poulet et fromage fondu sur pâte à pizza. Pizza poulet.",
           "storePrice": 11.5,
           "platformPrice": 13.8,
-          "formats": "10\" : 16,49 $ → 19,79 $ · 12\" : 21,99 $ → 26,39 $ · 14\" : 26,49 $ → 31,79 $",
+          "formats": "10\"  : ramassage 18,96 $ · livraison 19,79 $ | 12\"  : ramassage 25,29 $ · livraison 26,39 $ | 14\"  : ramassage 30,46 $ · livraison 31,79 $",
           "pickupPrice": 13.23
         },
         {
@@ -350,7 +350,7 @@
           "description": "Pizza au bacon : bacon et fromage fondu sur pâte à pizza. Pizza bacon et fromage.",
           "storePrice": 11.5,
           "platformPrice": 13.8,
-          "formats": "10\" : 16,49 $ → 19,79 $ · 12\" : 21,99 $ → 26,39 $ · 14\" : 26,49 $ → 31,79 $",
+          "formats": "10\"  : ramassage 18,96 $ · livraison 19,79 $ | 12\"  : ramassage 25,29 $ · livraison 26,39 $ | 14\"  : ramassage 30,46 $ · livraison 31,79 $",
           "canvaDesignId": "DAGS5QezcJ0",
           "pickupPrice": 13.23
         },
@@ -360,7 +360,7 @@
           "description": "Pizza shawarma : viande shawarma et fromage fondu sur pâte à pizza. Pizza libanaise au shawarma.",
           "storePrice": 11.99,
           "platformPrice": 14.39,
-          "formats": "10\" : 16,99 $ → 20,39 $ · 12\" : 22,25 $ → 26,70 $ · 14\" : 26,99 $ → 32,39 $",
+          "formats": "10\"  : ramassage 19,54 $ · livraison 20,39 $ | 12\"  : ramassage 25,59 $ · livraison 26,70 $ | 14\"  : ramassage 31,04 $ · livraison 32,39 $",
           "canvaDesignId": "DAGRTHWSXpQ",
           "pickupPrice": 13.79
         },
@@ -370,7 +370,7 @@
           "description": "Pizza shish taouk : poulet shish taouk mariné et grillé, fromage fondu sur pâte à pizza. Pizza libanaise au poulet.",
           "storePrice": 11.99,
           "platformPrice": 14.39,
-          "formats": "10\" : 16,99 $ → 20,39 $ · 12\" : 22,25 $ → 26,70 $ · 14\" : 26,99 $ → 32,39 $",
+          "formats": "10\"  : ramassage 19,54 $ · livraison 20,39 $ | 12\"  : ramassage 25,59 $ · livraison 26,70 $ | 14\"  : ramassage 31,04 $ · livraison 32,39 $",
           "canvaDesignId": "DAGRTG52Cd0",
           "pickupPrice": 13.79
         },
@@ -380,7 +380,7 @@
           "description": "Pizza tacos : garniture style tacos, épices mexicaines et fromage fondu sur pâte à pizza. Pizza mexicaine.",
           "storePrice": 11.99,
           "platformPrice": 14.39,
-          "formats": "10\" : 16,99 $ → 20,39 $ · 12\" : 22,25 $ → 26,70 $ · 14\" : 26,99 $ → 32,39 $",
+          "formats": "10\"  : ramassage 19,54 $ · livraison 20,39 $ | 12\"  : ramassage 25,59 $ · livraison 26,70 $ | 14\"  : ramassage 31,04 $ · livraison 32,39 $",
           "canvaDesignId": "DAGSoKzmWts",
           "pickupPrice": 13.79
         },
@@ -390,7 +390,7 @@
           "description": "Pizza gyros : viande gyros et fromage fondu sur pâte à pizza. Pizza grecque au gyros.",
           "storePrice": 11.99,
           "platformPrice": 14.39,
-          "formats": "10\" : 16,99 $ → 20,39 $ · 12\" : 22,25 $ → 26,70 $ · 14\" : 26,99 $ → 32,39 $",
+          "formats": "10\"  : ramassage 19,54 $ · livraison 20,39 $ | 12\"  : ramassage 25,59 $ · livraison 26,70 $ | 14\"  : ramassage 31,04 $ · livraison 32,39 $",
           "canvaDesignId": "DAGkrYPsZ7Y",
           "pickupPrice": 13.79
         },
@@ -400,7 +400,7 @@
           "description": "Pizza Philly steak : steak style Philadelphie et fromage fondu sur pâte à pizza. Pizza au steak.",
           "storePrice": 11.99,
           "platformPrice": 14.39,
-          "formats": "10\" : 16,99 $ → 20,39 $ · 12\" : 22,25 $ → 26,70 $ · 14\" : 26,99 $ → 32,39 $",
+          "formats": "10\"  : ramassage 19,54 $ · livraison 20,39 $ | 12\"  : ramassage 25,59 $ · livraison 26,70 $ | 14\"  : ramassage 31,04 $ · livraison 32,39 $",
           "canvaDesignId": "DAHL3wfF8s8",
           "pickupPrice": 13.79
         },
@@ -819,7 +819,7 @@
           "description": "Frites maison : pommes de terre frites, dorées et croustillantes. Accompagnement de frites.",
           "storePrice": 4.49,
           "platformPrice": 5.39,
-          "formats": "Moyenne : 6,99 $ → 8,39 $ · Large : 9,99 $ → 11,99 $",
+          "formats": "Moyenne  : ramassage 8,04 $ · livraison 8,39 $ | Large  : ramassage 11,49 $ · livraison 11,99 $",
           "pickupPrice": 5.16
         },
         {
@@ -828,7 +828,7 @@
           "description": "Poutine classique : frites, fromage en grains et sauce à poutine. Poutine québécoise.",
           "storePrice": 6.99,
           "platformPrice": 8.39,
-          "formats": "Petit (7\") : 10,85 $ → 13,02 $ · Moyen (8\") : 12,99 $ → 15,59 $ · Grande (9\") : 15,99 $ → 19,19 $",
+          "formats": "Petit (7\")  : ramassage 12,48 $ · livraison 13,02 $ | Moyen (8\")  : ramassage 14,94 $ · livraison 15,59 $ | Grande (9\")  : ramassage 18,39 $ · livraison 19,19 $",
           "canvaDesignId": "DAGSV7ALBnQ",
           "pickupPrice": 8.04
         },
@@ -838,7 +838,7 @@
           "description": "Poutine tacos : frites, fromage en grains, sauce et garniture tacos aux épices mexicaines. Poutine mexicaine.",
           "storePrice": 9,
           "platformPrice": 10.8,
-          "formats": "Petit (7\") : 11,99 $ → 14,39 $ · Moyen (8\") : 13,69 $ → 16,43 $ · Grande (9\") : 16,69 $ → 20,03 $",
+          "formats": "Petit (7\")  : ramassage 13,79 $ · livraison 14,39 $ | Moyen (8\")  : ramassage 15,74 $ · livraison 16,43 $ | Grande (9\")  : ramassage 19,19 $ · livraison 20,03 $",
           "canvaDesignId": "DAHMQ5h1F6Y",
           "pickupPrice": 10.35
         },
@@ -848,7 +848,7 @@
           "description": "Poutine toute garnie : frites, fromage en grains, sauce et garnitures complètes. Poutine garnie.",
           "storePrice": 9,
           "platformPrice": 10.8,
-          "formats": "Petit (7\") : 11,99 $ → 14,39 $ · Moyen (8\") : 13,69 $ → 16,43 $ · Grande (9\") : 16,69 $ → 20,03 $",
+          "formats": "Petit (7\")  : ramassage 13,79 $ · livraison 14,39 $ | Moyen (8\")  : ramassage 15,74 $ · livraison 16,43 $ | Grande (9\")  : ramassage 19,19 $ · livraison 20,03 $",
           "pickupPrice": 10.35
         },
         {
@@ -857,7 +857,7 @@
           "description": "Poutine gyros : frites, fromage en grains, sauce et viande gyros. Poutine grecque.",
           "storePrice": 9,
           "platformPrice": 10.8,
-          "formats": "Petit (7\") : 11,99 $ → 14,39 $ · Moyen (8\") : 13,69 $ → 16,43 $ · Grande (9\") : 16,69 $ → 20,03 $",
+          "formats": "Petit (7\")  : ramassage 13,79 $ · livraison 14,39 $ | Moyen (8\")  : ramassage 15,74 $ · livraison 16,43 $ | Grande (9\")  : ramassage 19,19 $ · livraison 20,03 $",
           "pickupPrice": 10.35
         },
         {
@@ -866,7 +866,7 @@
           "description": "Poutine italienne : frites, fromage en grains et sauce italienne. Poutine à la sauce à spaghetti.",
           "storePrice": 9,
           "platformPrice": 10.8,
-          "formats": "Petit (7\") : 11,99 $ → 14,39 $ · Moyen (8\") : 13,69 $ → 16,43 $ · Grande (9\") : 16,69 $ → 20,03 $",
+          "formats": "Petit (7\")  : ramassage 13,79 $ · livraison 14,39 $ | Moyen (8\")  : ramassage 15,74 $ · livraison 16,43 $ | Grande (9\")  : ramassage 19,19 $ · livraison 20,03 $",
           "pickupPrice": 10.35
         },
         {
@@ -884,7 +884,7 @@
           "description": "Poutine shish taouk : frites, fromage en grains, sauce et poulet shish taouk mariné et grillé. Poutine libanaise au poulet.",
           "storePrice": 9.25,
           "platformPrice": 11.1,
-          "formats": "Petit (7\") : 12,59 $ → 15,11 $ · Moyen (8\") : 14,69 $ → 17,63 $ · Grande (9\") : 17,69 $ → 21,23 $",
+          "formats": "Petit (7\")  : ramassage 14,48 $ · livraison 15,11 $ | Moyen (8\")  : ramassage 16,89 $ · livraison 17,63 $ | Grande (9\")  : ramassage 20,34 $ · livraison 21,23 $",
           "canvaDesignId": "DAGfQYUWWnM",
           "pickupPrice": 10.64
         },
@@ -894,7 +894,7 @@
           "description": "Poutine hot-dog : frites, fromage en grains, sauce et morceaux de hot-dog. Poutine de casse-croûte.",
           "storePrice": 9,
           "platformPrice": 10.8,
-          "formats": "Petit (7\") : 11,99 $ → 14,39 $ · Moyen (8\") : 13,69 $ → 16,43 $ · Grande (9\") : 16,69 $ → 20,03 $",
+          "formats": "Petit (7\")  : ramassage 13,79 $ · livraison 14,39 $ | Moyen (8\")  : ramassage 15,74 $ · livraison 16,43 $ | Grande (9\")  : ramassage 19,19 $ · livraison 20,03 $",
           "pickupPrice": 10.35
         },
         {
@@ -903,7 +903,7 @@
           "description": "Poutine au bacon : frites, fromage en grains, sauce et bacon. Poutine bacon et fromage.",
           "storePrice": 9,
           "platformPrice": 10.8,
-          "formats": "Petit (7\") : 11,99 $ → 14,39 $ · Moyen (8\") : 13,69 $ → 16,43 $ · Grande (9\") : 16,69 $ → 20,03 $",
+          "formats": "Petit (7\")  : ramassage 13,79 $ · livraison 14,39 $ | Moyen (8\")  : ramassage 15,74 $ · livraison 16,43 $ | Grande (9\")  : ramassage 19,19 $ · livraison 20,03 $",
           "canvaDesignId": "DAGSV-5EUTw",
           "pickupPrice": 10.35
         },
@@ -913,7 +913,7 @@
           "description": "Frites sauce : pommes de terre frites nappées de sauce. Accompagnement de frites en sauce.",
           "storePrice": 6.74,
           "platformPrice": 8.09,
-          "formats": "Moyenne : 9,00 $ → 10,80 $ · Large : 12,00 $ → 14,40 $",
+          "formats": "Moyenne  : ramassage 10,35 $ · livraison 10,80 $ | Large  : ramassage 13,80 $ · livraison 14,40 $",
           "pickupPrice": 7.75
         },
         {
@@ -922,7 +922,7 @@
           "description": "Frites Michigan : pommes de terre frites garnies façon Michigan, avec sauce. Accompagnement de frites garnies.",
           "storePrice": 8.99,
           "platformPrice": 10.79,
-          "formats": "Moyenne : 11,49 $ → 13,79 $ · Large : 13,49 $ → 16,19 $",
+          "formats": "Moyenne  : ramassage 13,21 $ · livraison 13,79 $ | Large  : ramassage 15,51 $ · livraison 16,19 $",
           "pickupPrice": 10.34
         },
         {
@@ -931,7 +931,7 @@
           "description": "Poutine shawarma : frites, fromage en grains, sauce et viande shawarma. Poutine libanaise.",
           "storePrice": 9.25,
           "platformPrice": 11.1,
-          "formats": "Petit (7\") : 12,59 $ → 15,11 $ · Moyen (8\") : 14,69 $ → 17,63 $ · Grande (9\") : 17,69 $ → 21,23 $",
+          "formats": "Petit (7\")  : ramassage 14,48 $ · livraison 15,11 $ | Moyen (8\")  : ramassage 16,89 $ · livraison 17,63 $ | Grande (9\")  : ramassage 20,34 $ · livraison 21,23 $",
           "pickupPrice": 10.64
         }
       ]
@@ -955,7 +955,7 @@
           "description": "Rondelles d'oignon : oignons en rondelles, panés et frits. Accompagnement et entrée de casse-croûte.",
           "storePrice": 5.99,
           "platformPrice": 7.19,
-          "formats": "Moyenne : 7,99 $ → 9,59 $ · Large : 9,99 $ → 11,99 $",
+          "formats": "Moyenne  : ramassage 9,19 $ · livraison 9,59 $ | Large  : ramassage 11,49 $ · livraison 11,99 $",
           "pickupPrice": 6.89
         },
         {
@@ -973,7 +973,7 @@
           "description": "Samoussas (2 morceaux) : pâte frite garnie d'une farce assaisonnée aux épices. Bouchée et entrée.",
           "storePrice": 4.5,
           "platformPrice": 5.4,
-          "variants": "garnitures Poulet 4,99 $ · Bœuf 4,99 $ (plateforme 5,99 $) — la fiche conserve le prix de base Légumes.",
+          "variants": "Poulet : ramassage 5,74 $ · livraison 5,99 $ | Bœuf : ramassage 5,74 $ · livraison 5,99 $",
           "pickupPrice": 5.18
         },
         {
@@ -982,7 +982,7 @@
           "description": "Empanadas : chaussons de pâte dorés avec garniture. Bouchée latino-américaine, en entrée ou en collation.",
           "storePrice": 4.5,
           "platformPrice": 5.4,
-          "variants": "garnitures Poulet 4,75 $ · Bœuf 4,75 $ (plateforme 5,70 $) — la fiche conserve le prix de base Légumes.",
+          "variants": "Poulet : ramassage 5,46 $ · livraison 5,70 $ | Bœuf : ramassage 5,46 $ · livraison 5,70 $",
           "pickupPrice": 5.18
         },
         {
@@ -1063,7 +1063,7 @@
           "description": "Pâté jamaïcain : chausson de pâte dorée avec farce épicée. Bouchée des Caraïbes, en entrée.",
           "storePrice": 3.5,
           "platformPrice": 4.2,
-          "variants": "garnitures Poulet 3,75 $ · Bœuf 3,75 $ (plateforme 4,50 $) — la fiche conserve le prix de base Légumes.",
+          "variants": "Poulet : ramassage 4,31 $ · livraison 4,50 $ | Bœuf : ramassage 4,31 $ · livraison 4,50 $",
           "canvaDesignId": "DAGUasMzmqo",
           "pickupPrice": 4.03
         },
@@ -1097,7 +1097,7 @@
           "description": "Pita shish taouk : poulet shish taouk mariné et grillé, roulé dans un pain pita avec garnitures. Wrap libanais au poulet.",
           "storePrice": 7.49,
           "platformPrice": 8.99,
-          "formats": "Duo (2) : 20,99 $ → 25,19 $",
+          "formats": "Duo (2)  : ramassage 24,14 $ · livraison 25,19 $",
           "canvaDesignId": "DAHMKV4rOnc",
           "pickupPrice": 8.61
         },
@@ -1107,7 +1107,7 @@
           "description": "Pita viande tacos : viande tacos assaisonnée aux épices mexicaines, roulée dans un pain pita. Wrap tacos.",
           "storePrice": 9.49,
           "platformPrice": 11.39,
-          "formats": "Duo (2) : 22,99 $ → 27,59 $",
+          "formats": "Duo (2)  : ramassage 26,44 $ · livraison 27,59 $",
           "canvaDesignId": "DAHMLVvrpm4",
           "pickupPrice": 10.91
         },
@@ -1117,7 +1117,7 @@
           "description": "Pita souvlaki de porc : porc souvlaki grillé, roulé dans un pain pita avec garnitures. Wrap grec au porc.",
           "storePrice": 8.99,
           "platformPrice": 10.79,
-          "formats": "Duo (2) : 22,99 $ → 27,59 $",
+          "formats": "Duo (2)  : ramassage 26,44 $ · livraison 27,59 $",
           "canvaDesignId": "DAHMLQ6hgus",
           "pickupPrice": 10.34
         },
@@ -1127,7 +1127,7 @@
           "description": "Pita shawarma : viande shawarma, roulée dans un pain pita avec garnitures. Wrap libanais au shawarma.",
           "storePrice": 7.49,
           "platformPrice": 8.99,
-          "formats": "Duo (2) : 20,99 $ → 25,19 $",
+          "formats": "Duo (2)  : ramassage 24,14 $ · livraison 25,19 $",
           "canvaDesignId": "DAHMLVQBscU",
           "pickupPrice": 8.61
         },
@@ -1137,7 +1137,7 @@
           "description": "Pita gyros : viande gyros, roulée dans un pain pita avec garnitures. Wrap grec au gyros.",
           "storePrice": 8.49,
           "platformPrice": 10.19,
-          "formats": "Duo (2) : 21,99 $ → 26,39 $",
+          "formats": "Duo (2)  : ramassage 25,29 $ · livraison 26,39 $",
           "canvaDesignId": "DAHMLa4slP0",
           "pickupPrice": 9.76
         },
@@ -1147,7 +1147,7 @@
           "description": "Pita souvlaki de poulet : poulet souvlaki grillé, roulé dans un pain pita avec garnitures. Wrap grec au poulet.",
           "storePrice": 8.99,
           "platformPrice": 10.79,
-          "formats": "Duo (2) : 22,99 $ → 27,59 $",
+          "formats": "Duo (2)  : ramassage 26,44 $ · livraison 27,59 $",
           "canvaDesignId": "DAHMLRIJ6p4",
           "pickupPrice": 10.34
         },
@@ -1157,7 +1157,7 @@
           "description": "Pita végétarien : légumes et garnitures végétariennes, roulés dans un pain pita. Wrap végétarien.",
           "storePrice": 8,
           "platformPrice": 9.6,
-          "formats": "Duo (2) : 21,50 $ → 25,80 $",
+          "formats": "Duo (2)  : ramassage 24,73 $ · livraison 25,80 $",
           "canvaDesignId": "DAHMLamntNg",
           "pickupPrice": 9.2
         },
@@ -1237,7 +1237,7 @@
           "description": "Pita mixte shish taouk et shawarma : poulet shish taouk et viande shawarma, roulés dans un pain pita avec garnitures. Wrap libanais mixte.",
           "storePrice": 8.49,
           "platformPrice": 10.19,
-          "formats": "Duo (2) : 21,99 $ → 26,39 $",
+          "formats": "Duo (2)  : ramassage 25,29 $ · livraison 26,39 $",
           "canvaDesignId": "DAHMLh2ammw",
           "pickupPrice": 9.76
         },
@@ -1247,7 +1247,7 @@
           "description": "Brochette de poulet grillée, à l'unité. Protéine grillée pour pita, assiette ou duo; servie avec laitue, tomate, oignons, mayonnaise, sauce à l'ail ou sauce tzatziki selon la formule.",
           "storePrice": 5,
           "platformPrice": 6,
-          "formats": "Assiette : 15,99 $ → 19,19 $ · Duo (2) : 21,99 $ → 26,39 $",
+          "formats": "Assiette  : ramassage 18,39 $ · livraison 19,19 $ | Duo (2)  : ramassage 25,29 $ · livraison 26,39 $",
           "pickupPrice": 5.75
         },
         {
@@ -1256,7 +1256,7 @@
           "description": "Brochette de porc grillée, à l'unité. Protéine grillée pour pita, assiette ou duo; servie avec laitue, tomate, oignons, mayonnaise, sauce à l'ail ou sauce tzatziki selon la formule.",
           "storePrice": 5,
           "platformPrice": 6,
-          "formats": "Assiette : 15,99 $ → 19,19 $ · Duo (2) : 21,99 $ → 26,39 $",
+          "formats": "Assiette  : ramassage 18,39 $ · livraison 19,19 $ | Duo (2)  : ramassage 25,29 $ · livraison 26,39 $",
           "pickupPrice": 5.75
         }
       ]
@@ -1271,7 +1271,7 @@
           "description": "Salade grecque : laitue, tomates, concombre, olives et fromage feta. Salade méditerranéenne.",
           "storePrice": 12.49,
           "platformPrice": 14.99,
-          "formats": "Large : 15,49 $ → 18,59 $",
+          "formats": "Large  : ramassage 17,81 $ · livraison 18,59 $",
           "canvaDesignId": "DAHMdfOGFNw",
           "pickupPrice": 14.36
         },
@@ -1281,7 +1281,7 @@
           "description": "Salade au steak : salade verte avec morceaux de steak grillé. Salade repas protéinée au bœuf.",
           "storePrice": 12,
           "platformPrice": 14.4,
-          "formats": "Large : 15,00 $ → 18,00 $",
+          "formats": "Large  : ramassage 17,25 $ · livraison 18,00 $",
           "canvaDesignId": "DAHMdQXLNj0",
           "pickupPrice": 13.8
         },
@@ -1291,7 +1291,7 @@
           "description": "Salade shish taouk : salade verte avec poulet shish taouk mariné et grillé. Salade repas libanaise au poulet.",
           "storePrice": 12,
           "platformPrice": 14.4,
-          "formats": "Large : 15,00 $ → 18,00 $",
+          "formats": "Large  : ramassage 17,25 $ · livraison 18,00 $",
           "canvaDesignId": "DAHMdS27jZw",
           "pickupPrice": 13.8
         },
@@ -1301,7 +1301,7 @@
           "description": "Salade shawarma : poulet shawarma grillé, laitue, tomates, concombre, oignon rouge et sauce à l'ail. Salade repas au poulet, cuisine libanaise et méditerranéenne.",
           "storePrice": 12,
           "platformPrice": 14.4,
-          "formats": "Large : 15,00 $ → 18,00 $",
+          "formats": "Large  : ramassage 17,25 $ · livraison 18,00 $",
           "canvaDesignId": "DAHMtxjZfaw",
           "pickupPrice": 13.8
         },
@@ -1311,7 +1311,7 @@
           "description": "Salade au poulet : salade verte avec poulet grillé. Salade repas au poulet.",
           "storePrice": 12,
           "platformPrice": 14.4,
-          "formats": "Large : 15,00 $ → 18,00 $",
+          "formats": "Large  : ramassage 17,25 $ · livraison 18,00 $",
           "canvaDesignId": "DAHMdbDkuEw",
           "pickupPrice": 13.8
         },
@@ -1321,7 +1321,7 @@
           "description": "Salade gyros : salade verte avec viande gyros. Salade repas grecque.",
           "storePrice": 12,
           "platformPrice": 14.4,
-          "formats": "Large : 15,00 $ → 18,00 $",
+          "formats": "Large  : ramassage 17,25 $ · livraison 18,00 $",
           "canvaDesignId": "DAHMdVMSp4g",
           "pickupPrice": 13.8
         },
@@ -1331,7 +1331,7 @@
           "description": "Salade César : laitue, parmesan et vinaigrette crémeuse. Salade d'entrée et accompagnement.",
           "storePrice": 10.5,
           "platformPrice": 12.6,
-          "formats": "Large : 13,50 $ → 16,20 $",
+          "formats": "Large  : ramassage 15,53 $ · livraison 16,20 $",
           "canvaDesignId": "DAHMdWqW5rw",
           "pickupPrice": 12.08
         },
@@ -1341,7 +1341,7 @@
           "description": "Salade maison : salade verte et légumes frais. Salade d'entrée et accompagnement.",
           "storePrice": 9.5,
           "platformPrice": 11.4,
-          "formats": "Large : 12,50 $ → 15,00 $",
+          "formats": "Large  : ramassage 14,38 $ · livraison 15,00 $",
           "canvaDesignId": "DAHMdciSYPY",
           "pickupPrice": 10.93
         }
@@ -1375,7 +1375,7 @@
           "description": "Tacos au bœuf haché : tortilla garnie de bœuf haché assaisonné. Tacos mexicain au bœuf.",
           "storePrice": 4.29,
           "platformPrice": 5.15,
-          "formats": "Paquet de 3 : 10,87 $ → 13,04 $",
+          "formats": "Paquet de 3  : ramassage 12,50 $ · livraison 13,04 $",
           "canvaDesignId": "DAHL_-9YXhM",
           "pickupPrice": 4.93
         },
@@ -1421,7 +1421,7 @@
           "description": "Tacos aux haricots noirs : tortilla garnie de haricots noirs assaisonnés. Tacos végétarien mexicain.",
           "storePrice": 3.89,
           "platformPrice": 4.67,
-          "formats": "Paquet de 3 : 9,67 $ → 11,60 $",
+          "formats": "Paquet de 3  : ramassage 11,12 $ · livraison 11,60 $",
           "canvaDesignId": "DAHL_vASbfk",
           "pickupPrice": 4.47
         },
@@ -1431,7 +1431,7 @@
           "description": "Tacos au poulet : tortilla garnie de poulet assaisonné. Tacos mexicain au poulet.",
           "storePrice": 4.79,
           "platformPrice": 5.75,
-          "formats": "Paquet de 3 : 12,87 $ → 15,44 $",
+          "formats": "Paquet de 3  : ramassage 14,80 $ · livraison 15,44 $",
           "canvaDesignId": "DAHL_xHfJn4",
           "pickupPrice": 5.51
         },
@@ -1441,7 +1441,7 @@
           "description": "Tacos au steak : tortilla garnie de morceaux de steak assaisonnés. Tacos mexicain au bœuf.",
           "storePrice": 4.79,
           "platformPrice": 5.75,
-          "formats": "Paquet de 3 : 12,87 $ → 15,44 $",
+          "formats": "Paquet de 3  : ramassage 14,80 $ · livraison 15,44 $",
           "canvaDesignId": "DAHL_x_l5IQ",
           "pickupPrice": 5.51
         },
@@ -1701,7 +1701,7 @@
           "description": "Slush : breuvage de glace pilée aromatisé aux fruits. Breuvage glacé, servi froid.",
           "storePrice": 3.42,
           "platformPrice": 4.1,
-          "formats": "Moyen : 3,90 $ → 4,68 $ · Grand : 4,53 $ → 5,44 $",
+          "formats": "Moyen  : ramassage 4,49 $ · livraison 4,68 $ | Grand  : ramassage 5,21 $ · livraison 5,44 $",
           "canvaDesignId": "DAGSXYjbG3g",
           "pickupPrice": 3.93
         },
@@ -1849,7 +1849,7 @@
           "description": "Extra fromage pour pizza, selon le format de la pizza : 8, 10, 12 ou 14 pouces. Fromage supplémentaire.",
           "storePrice": 3.99,
           "platformPrice": 4.79,
-          "formats": "10\" : 4,99 $ → 5,99 $ · 12\" : 6,29 $ → 7,55 $ · 14\" : 7,49 $ → 8,99 $",
+          "formats": "10\"  : ramassage 5,74 $ · livraison 5,99 $ | 12\"  : ramassage 7,23 $ · livraison 7,55 $ | 14\"  : ramassage 8,61 $ · livraison 8,99 $",
           "pickupPrice": 4.59
         },
         {
@@ -1858,7 +1858,7 @@
           "description": "Extra garniture pour pizza, selon le format de la pizza : tomates, poivrons verts, olives vertes, olives noires, poivrons rouges, oignons ou champignons. Garniture supplémentaire.",
           "storePrice": 2,
           "platformPrice": 2.4,
-          "formats": "10\" : 3,00 $ → 3,60 $ · 12\" : 4,00 $ → 4,80 $ · 14\" : 5,00 $ → 6,00 $",
+          "formats": "10\"  : ramassage 3,45 $ · livraison 3,60 $ | 12\"  : ramassage 4,60 $ · livraison 4,80 $ | 14\"  : ramassage 5,75 $ · livraison 6,00 $",
           "pickupPrice": 2.3
         },
         {
@@ -1867,7 +1867,7 @@
           "description": "Extra viande pour pizza, selon le format de la pizza : viande tacos, gyros, bacon, philly steak, poulet, pepperoni, shawarma ou shish taouk. Viande supplémentaire.",
           "storePrice": 3.99,
           "platformPrice": 4.79,
-          "formats": "10\" : 4,99 $ → 5,99 $ · 12\" : 6,29 $ → 7,55 $ · 14\" : 7,49 $ → 8,99 $",
+          "formats": "10\"  : ramassage 5,74 $ · livraison 5,99 $ | 12\"  : ramassage 7,23 $ · livraison 7,55 $ | 14\"  : ramassage 8,61 $ · livraison 8,99 $",
           "pickupPrice": 4.59
         },
         {
