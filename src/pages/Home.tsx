@@ -28,7 +28,7 @@ export function Home() {
             <li key={i.id} className="card">
               <h3>{i.name}</h3>
               <p>{i.description}</p>
-              <p className="card-price">{formatPrice(i.storePrice)} en succursale</p>
+              <p className="card-price">{i.priceNeedsReview ? "Prix à confirmer" : `${formatPrice(i.pickupPrice)} en ramassage`}</p>
             </li>
           ))}
         </ul>
