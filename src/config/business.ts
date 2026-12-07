@@ -30,7 +30,7 @@ export const HOURS = {
 } as const;
 
 export type Location = {
-  id: "ndg" | "saint-leonard" | "hochelaga";
+  id: "ndg" | "saint-leonard";
   name: string;
   street: string;
   city: string;
@@ -55,16 +55,6 @@ export const LOCATIONS: readonly Location[] = [
     city: "Montréal",
     region: "QC",
     postalCode: "H1S 1M4",
-  },
-  {
-    id: "hochelaga",
-    name: "Hochelaga",
-    street: "3583 rue Sainte-Catherine E",
-    city: "Montréal",
-    region: "QC",
-    // Conflit : issue #1 / README = H1W 3E4 ; COMPANY-INFORMATION.md v3 = H1W 2E6.
-    // Règle du groupe : en cas de conflit, STOP et demander à Matt. Voir BLOCKERS.md B-1.
-    postalCode: null,
   },
 ] as const;
 
