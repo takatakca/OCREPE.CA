@@ -21,11 +21,11 @@ describe("données canoniques (COMPANY-INFORMATION.md v3 + issue #1)", () => {
     expect(HOURS.label).toBe("11:00 – 23:00, tous les jours");
   });
 
-  it("adresses : NDG 6284 (pas 6280), Saint-Léonard, Hochelaga", () => {
+  it("adresses : NDG 6284 (pas 6280), Saint-Léonard, sans Hochelaga", () => {
     const by = Object.fromEntries(LOCATIONS.map((l) => [l.id, formatAddress(l)]));
     expect(by["ndg"]).toBe("6284 av. Somerled, Montréal QC, H3X 2B6");
     expect(by["saint-leonard"]).toBe("5839 rue Jean-Talon E, Montréal QC, H1S 1M4");
-    expect(by["hochelaga"]).toBe("3583 rue Sainte-Catherine E, Montréal QC");
+    expect(Object.keys(by).sort()).toEqual(["ndg", "saint-leonard"]);
     expect(JSON.stringify(by)).not.toContain("6280");
   });
 
@@ -46,12 +46,11 @@ describe("catalogue v3", () => {
     expect(new Set(all.map((i) => i.id)).size).toBe(198);
   });
 
-  it("prix plateforme = affiche × 1,20 (Bol × 1,40), sauf fiches signalées", () => {
+  it("prix livraison × 1,20 et ramassage × 1,15", () => {
     for (const i of all) {
       expect(i.storePrice).toBeGreaterThan(0);
-      if (i.priceNeedsReview) continue;
-      const k = i.category === "Bol Choix du Chef" ? 1.4 : 1.2;
-      expect(Math.abs(Math.round(i.storePrice * k * 100) / 100 - i.platformPrice), i.name).toBeLessThanOrEqual(0.011);
+      expect(i.platformPrice, i.name).toBe(Math.round(i.storePrice * 120) / 100);
+      expect(i.pickupPrice, i.name).toBe(Math.round(i.storePrice * 115) / 100);
     }
   });
 
@@ -70,7 +69,7 @@ describe("catalogue v3", () => {
 
   it("la feuille interne « DoorDash −30 % » n'est pas utilisée", () => {
     const html = renderToString(<App initialRoute="/menu" />);
-    expect(html).not.toMatch(/2[,.]52|20[,.]15/); // prix emporter périmés de la feuille interne
+    expect(html).not.toContain("DoorDash −30 %");
   });
 });
 
@@ -90,7 +89,7 @@ describe("rendu", () => {
 
   it("JSON-LD : un Restaurant par emplacement", () => {
     const g = buildJsonLd()["@graph"].filter((n) => n["@type"] === "Restaurant");
-    expect(g).toHaveLength(3);
+    expect(g).toHaveLength(2);
   });
 });
 
