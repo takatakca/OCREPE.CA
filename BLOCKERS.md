@@ -1,25 +1,27 @@
 # BLOCKERS — O'Crêpe (ocrepe.ca)
 
 Format : un blocage = une ligne d'identifiant, ce qui bloque, qui peut débloquer, ce que le site fait en attendant.
-Mis à jour : 2026-12-05 22:30 HNE — Taktak.
+Mis à jour : 2026-12-08 16:26 HNE — ChatGPT, après audit du dépôt et du domaine.
 
 | ID | Blocage | Qui débloque | Comportement actuel du site |
 |---|---|---|---|
-| B-1 | **Code postal Hochelaga contradictoire** dans ce dépôt : issue #1 et README = `H1W 3E4` ; `COMPANY-INFORMATION.md` v3 = `H1W 2E6`. Règle du groupe : en cas de conflit, STOP et demander à Matt. | Matt (confirmer le code postal réel de 3583 rue Sainte-Catherine E) | Adresse publiée sans code postal ; absent aussi du JSON-LD. Test `canonical.test.tsx` vérifie qu'aucun `H1W` n'est publié. Une fois tranché : renseigner `postalCode` dans `src/config/business.ts` **et** corriger la source fausse (README ou COMPANY-INFORMATION.md). |
-| B-2 | **Liens de commande DoorDash / Uber Eats vérifiés absents.** Aucun « registre des liens de commande » trouvé dans Drive ; le magasin DoorDash NDG 27986646 est signalé « En opération » (fiche maître) mais son URL publique n'est pas consignée. Règle : ne jamais inventer un lien. | Matt / agent livraison (fournir l'URL publique vérifiée par emplacement) | `ORDER_LINKS` = `null` ; page Commander propose l'appel au 450-999-4999 et le ramassage en succursale. |
-| B-3 | **Statut de l'emplacement Hochelaga (3583 Sainte-Catherine E).** La fiche maître Drive (2026-10-26) le marque « DO-NOT-USE comme emplacement actuel — pause vs fermé non tranché, décision Matt/Pierre requise » ; l'issue #1 (brief du site) et README le listent comme actif ; un DocuSign SkipTheDishes « O'Crêpe HOCHELAGA » a été envoyé en novembre. | Matt / Pierre | Le site suit le brief (3 emplacements). **À confirmer avant mise en ligne** ; si fermé : retirer l'entrée `hochelaga` de `LOCATIONS`. |
-| B-4 | **Photos officielles : exports Canva finis (bannière jaune + titre) non intégrés.** Le catalogue donne l'ID de design Canva par fiche (`canvaDesignId` dans `src/data/menu.json`), mais aucun export n'est dans le dépôt ; la fiche « Crêpe » (DAHL5fgj6JY) et « Gaufre » n'ont que des visuels suggérés. | Taktak / agent Canva (export PNG par design) ; achats = aucun | Site sans photos (texte seulement), conforme à « ne rien inventer ». |
-| B-5 | **Deux fiches « sans match » du catalogue v3 hors règle ×1,20** : « Poutine Steak » (affiche 7,56 $ → plateforme 10,80 $) et « (2) FROMAGE FETA » (2,79 $ → 3,99 $). Le catalogue les a conservées telles quelles ; leur prix « affiche » semble être l'ancien « DoorDash −30 % » abandonné. | Matt (prix d'affiche réel) | Fiches listées avec la mention « Prix à confirmer », sans prix. |
-| B-6 | **Prix du Bol Choix du Chef sur le site.** Catalogue règle 4 : en ligne ×1,40 (DoorDash/Uber) ; « pour Meta et les sites, suivre la règle 2 ou confirmer avec Matt ». Règle de Matt du 2026-10-25 : le Bol se vend en ligne avec l'offre Spécial Bol −50 %. | Matt | Le site affiche le prix catalogue tel quel (succursale 6,99/8,99/10,99 $ ; plateforme ×1,40), sans mentionner l'offre −50 %. |
-| B-7 | **Déploiement Coolify bloqué** (serveur Contabo, ticket 16240531435) selon l'issue #1. Aucun déploiement tenté — consigne : construire dans ce dépôt seulement. | Matt / hébergement | Build statique `dist/` prêt (`npm run build`). |
-| B-8 | **Domaine ocrepe.ca : état non vérifié.** Le site vivant n'a pas été contrôlé (fiche Drive du 2026-10-27 : « le site vivant ocrepe.ca n'a PAS été vérifié »). | Taktak (contrôle DNS/HTTP avant mise en ligne) | Sans effet sur le code. |
-| B-9 | **Version anglaise** : le catalogue et les textes canoniques sont en français ; aucune traduction approuvée. | Matt | Site en français (fr-CA) seulement. |
+| B-1 | **Code postal Hochelaga contradictoire** : issue #1 et README = `H1W 3E4` ; `COMPANY-INFORMATION.md` v3 = `H1W 2E6`. Règle : STOP et demander à Matt. Hochelaga n'est actuellement pas publié dans LOCATIONS. | Matt (confirmer le code postal réel si l'emplacement est réactivé) | Aucun H1W publié; test canonical vérifie l'absence. |
+| B-2 | **Liens de commande directs non certifiés par emplacement.** L'URL DoorDash NDG apparaît dans un ancien historique mais la transaction et l'URL publique active ne sont pas certifiées; Uber null. | Matt / agent livraison (URL publique vérifiée et parcours testé par emplacement) | `ORDER_LINKS` = null; téléphone 450-999-4999 et ramassage en succursale seulement. |
+| B-3 | **Statut Hochelaga** : ancienne fiche maître Drive (2026-10-26) le marque DO-NOT-USE / pause vs fermé à trancher; issue #1 le listait actif. L'historique WORKLOG du 2026-12-07 rapporte l'ordre de Matt de le retirer. | Matt / Pierre si réactivation envisagée | Code actuel : deux emplacements seulement, NDG et Saint-Léonard. La documentation canonique/README et la fiche maître doivent être réconciliées avant de réintroduire Hochelaga. |
+| B-4 | **Photos officielles Canva non intégrées.** Exports finis (bannière jaune + titre) manquants; références design présentes dans menu.json. | Taktak / agent Canva (exports PNG approuvés) | Site sans photos; aucune image inventée. |
+| B-5 | **Deux prix de base non confirmés** : Poutine Steak et (2) FROMAGE FETA. | Matt (prix d'affiche réel) | Fiches conservées avec « Prix à confirmer », sans prix publiés. |
+| B-6 | **Prix Bol Choix du Chef** : offre Spécial Bol −50 % et règle de prix site non réconciliées. | Matt | Le site ne prétend pas appliquer l'offre −50 %; confirmer la règle avant affichage promotionnel. |
+| B-7 | **Déploiement Coolify bloqué / non autorisé à ce stade** : issue #1 impose de ne pas déployer tant que le serveur Contabo (ticket 16240531435) n'est pas restauré; notes de projet disent build dans le dépôt seulement. | Matt / hébergement (confirmation restauration et feu vert explicite) | Build statique et CI disponibles; aucun déploiement tenté. |
+| B-8 | **Domaine ocrepe.ca vérifié le 2026-12-08 : page de transition seulement** (« Notre nouveau site arrive bientôt »), avec lien externe On2Go. Le nouveau site React du dépôt n'est donc pas en production sur le domaine. | Taktak / hébergement après résolution B-7 | HTTPS répond et page de transition visible; site complet non LIVE. |
+| B-9 | **Langues** : dépôt actuel français; pas de traduction anglaise/espagnole approuvée. | Matt | Site fr-CA seulement. |
+| B-10 | **Journal Google Drive non consultable / non modifiable depuis cette session** : connecteur Google Drive retourné DISABLED_BY_ADMIN / NOT_AVAILABLE; recherche Library sans résultat O'Crêpe. | Administrateur Google Workspace / Matt (rétablir l'accès) | Journal de travail mis à jour dans GitHub uniquement; aucune prétention d'écriture Drive. |
 
 ## Décisions prises sans attendre (réversibles)
 
-- **Feuille « prix emporter » (`feuille-prix-emporter-ocrepe.pdf`) non utilisée** : document interne marqué « ne pas publier », fondé sur « DoorDash −30 % », mécanique abandonnée par le catalogue v3 (2026-10-23).
-- **Menu = catalogue v3 complet** (198 fiches) : le catalogue est le modèle unique de toutes les franchises, sans sous-ensemble par marque. Si Matt veut un menu O'Crêpe restreint, filtrer par catégorie dans `MenuView` (prop `only`).
-- **« CLEAN WATER » et « Cheesecake CHOCOLAT CHIPS »** : absents du catalogue v3 (retirés par Matt le 2026-10-23) ; un test l'impose.
-- **Alerte fraude** : posée sur la page Commander (étape sensible du site), port React du bloc officiel `alerte-fraude-ocrepe.html` ; copie de référence dans `docs/reference/`. Le site n'a ni connexion ni paiement.
+- Feuille « prix emporter » (`feuille-prix-emporter-ocrepe.pdf`) non utilisée : document interne « ne pas publier », mécanique DoorDash −30 % abandonnée.
+- Menu = catalogue v3 complet (198 fiches), modèle unique de franchise; ne pas filtrer sans décision de Matt.
+- « CLEAN WATER » et « Cheesecake CHOCOLAT CHIPS » absents conformément au retrait de Matt du 2026-10-23.
+- Alerte fraude posée sur Commander; copie de référence dans `docs/reference/`. Le site n'a ni connexion ni paiement.
+- Le lien DoorDash NDG précédemment présent dans `ORDER_LINKS` a été remis à null le 2026-12-08 : existence d'une ancienne URL ne vaut pas vérification de disponibilité, de l'emplacement ni du parcours d'achat.
 
-— Taktak
+— ChatGPT
