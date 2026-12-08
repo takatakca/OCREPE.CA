@@ -35,7 +35,7 @@ export type Location = {
   street: string;
   city: string;
   region: string;
-  /** null = en conflit entre deux fichiers du dépôt → non publié (voir BLOCKERS.md). */
+  /** null = conflit non résolu ou fait non confirmé; non publié. */
   postalCode: string | null;
 };
 
@@ -59,12 +59,13 @@ export const LOCATIONS: readonly Location[] = [
 ] as const;
 
 /**
- * Liens de commande en ligne. JAMAIS inventés : un lien n'est renseigné que s'il
- * est vérifié (registre des liens de commande). Tant que null, le site propose
- * l'appel téléphonique et le ramassage en succursale. Voir BLOCKERS.md B-2.
+ * Liens de commande en ligne. JAMAIS inventés : aucun lien n'est publié tant que
+ * le lien public et le parcours de commande ne sont pas vérifiés par emplacement.
+ * Voir BLOCKERS.md B-2. En attendant, la page Commander propose téléphone et
+ * ramassage en succursale.
  */
 export const ORDER_LINKS: { doordash: string | null; uber: string | null } = {
-  doordash: "https://www.doordash.com/store/ocr%C3%8Ape-montr%C3%A9al-27986646/",
+  doordash: null,
   uber: null,
 };
 
