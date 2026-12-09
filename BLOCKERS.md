@@ -1,7 +1,7 @@
 # BLOCKERS — O'Crêpe (ocrepe.ca)
 
 Format : un blocage = une ligne d'identifiant, ce qui bloque, qui peut débloquer, ce que le site fait en attendant.
-Mis à jour : 2026-12-09 02:08 HNE — ChatGPT, audit du dépôt et des pages publiques.
+Mis à jour : 2026-12-09 16:43 HNE — re-vérification domaine, CI et accès Drive.
 
 | ID | Blocage | Qui débloque | Comportement actuel du site |
 |---|---|---|---|
@@ -12,10 +12,11 @@ Mis à jour : 2026-12-09 02:08 HNE — ChatGPT, audit du dépôt et des pages pu
 | B-5 | **Prix de base non confirmés** : Poutine Steak et (2) FROMAGE FETA. Le JSON contient respectivement 7,56 $ et 2,79 $ comptoir, mais les deux fiches portent priceNeedsReview=true et restent non publiables. Calculs existants plateforme/pickup : 9,07 $/8,69 $ et 3,35 $/3,21 $, non validés eux aussi. | Matt (prix d’affiche réel) | Les deux fiches gardent « Prix à confirmer »; aucun montant ne doit être publié. |
 | B-6 | **Prix Bol Choix du Chef / promotion −50 %** : trois bases dans le JSON (salade régulière 6,99 $, César 8,99 $, grecque 10,99 $); règle du site et offre Spécial Bol −50 % non réconciliées. Ne pas appliquer automatiquement le rabais. | Matt | Prix catalogue existants conservés; promotion −50 % non annoncée ni appliquée. |
 | B-7 | **Restauration Contabo — récupération infrastructure confirmée, intégrité applicative non vérifiée.** Pour le ticket 16240531435, Contabo confirme le 2026-11-03 VM RUNNING, réseau routé et SSH atteint après réinstallation/restauration du backup 59,43 Go; le 2026-11-06, VPS online et VNC joignable. Tickets connexes 16240547103 et 16240549787 confirment VPS online/VNC (06/11 et 08/11). Ticket 16240531435 fermé le 06/11. Contabo ne certifie pas l’intégrité interne des données/configurations. | Matt / hébergement (vérifier les données restaurées, Coolify et service O’Crêpe) | Restauration infrastructure/accès confirmée; aucun déploiement effectué avant vérification applicative. |
-| B-8 | **Domaine ocrepe.ca vérifié le 2026-12-09 : page de transition seulement**, avec lien ON2GO. Le nouveau site React du dépôt n'est donc pas en production sur le domaine. | Taktak / hébergement après résolution B-7 | HTTPS répond; page « Notre nouveau site arrive bientôt »; site complet non LIVE. |
+| B-8 | **Domaine ocrepe.ca : dernier relevé public accessible = page de transition**, texte « Notre nouveau site arrive bientôt » et renvoi ON2GO. Relecture effectuée le 2026-12-09, mais source web indiquée comme crawl de 4 jours; le contrôle réseau direct de cette session échoue sur la résolution DNS. Donc aucune preuve HTTP temps réel ni confirmation de mise en production du site React. | Taktak / hébergement | Dernière représentation publique connue = page de transition; état HTTP instantané non certifié; site React non vérifié LIVE. |
 | B-9 | **Langues** : dépôt actuel français; pas de traduction anglaise/espagnole approuvée. | Matt | Site fr-CA seulement. |
 | B-10 | **Journal Google Drive non consultable / non modifiable depuis cette session** : le connecteur Google Drive disponible ici retourne `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`; recherche Library O'Crêpe sans résultat. Une supervision Gmail du 2026-12-08 rapporte une reconnexion Drive dans d'autres sessions/comptes, mais cette autorisation n'est pas exposée dans la session actuelle. | Administrateur Google Workspace / Matt (autoriser Google Drive pour cette session ou fournir l'accès/les liens du dossier O'Crêpe) | Journal de travail mis à jour dans GitHub uniquement; aucune prétention d'écriture Drive. |
 | B-11 | **Divergences publiques adresse/heures et commande** : ON2GO affiche NDG 6280 Somerled / 16 h 30–3 h 15 + Clover; Saint-Léonard 5839 Jean-Talon E / 9 h–23 h / sans app livraison. pppmtl.com/marques/ocrepe affiche aussi NDG 6280 / 16 h–3 h et Hochelaga 3583 Sainte-Catherine E / H1W 2E6. Ces fiches publiques sont contradictoires avec le maître projet (NDG 6284, heures 11 h–23 h, deux succursales). ON2GO précise que ses données sont un instantané à confirmer. | Matt / Pierre (adresse, heures, statut Hochelaga, lien et parcours par emplacement) | Conserver le canon du dépôt; ORDER_LINKS = null; ne pas publier Clover ni réintroduire Hochelaga. |
+| B-12 | **Intégrité applicative post-restauration non vérifiée** : Contabo a confirmé l'infrastructure/SSH/VNC et fermé le ticket 16240531435, mais aucun accès VPS/Coolify n'est disponible dans cette session pour contrôler fichiers restaurés, services, variables, base de données ou application. CI GitHub verte ne prouve pas l'intégrité du runtime en production. | Matt / propriétaire VPS-Coolify | Aucun déploiement ni redémarrage; site public reste la page de transition selon le dernier relevé accessible. |
 
 ## Décisions prises sans attendre (réversibles)
 
@@ -34,3 +35,11 @@ Mis à jour : 2026-12-09 02:08 HNE — ChatGPT, audit du dépôt et des pages pu
 - Catalogue v3 relu directement dans src/data/menu.json. Poutine Steak 7,56 $ et (2) FROMAGE FETA 2,79 $ sont des valeurs en attente (priceNeedsReview=true), donc non confirmées. Bol Choix du Chef : 6,99 $ (salade régulière), 8,99 $ (César), 10,99 $ (grecque); prix plateforme/pickup calculés selon les multiplicateurs présents. Promo −50 % toujours sans validation.
 - Sources publiques récentes ajoutent une autre divergence : pppmtl.com/marques/ocrepe liste Hochelaga (3583 rue Sainte-Catherine E, H1W 2E6) et NDG 6280, tandis que le canon interne et l’ordre de retrait restent prioritaires jusqu’à confirmation Matt. Ne pas écraser le canon avec un annuaire.
 - CI dernier commit notes 3591d0d9 : run 48249716126 terminé success; npm ci, npm test, npm run build toutes les étapes vertes.
+
+
+## Vérification du 2026-12-09 16:43 HNE
+- Dernier workflow du dépôt : Catalogue CI #26, run 48320152688, commit aa3189f9f2368bb9f1dd06742b41c424f470c1b4, completed/success. Job verify et étapes npm ci, npm test, npm run build réussis.
+- Domaine reconsulté; la page accessible indique « Notre nouveau site arrive bientôt » avec renvoi ON2GO. Source datée/crawl de 4 jours; tentative de cache-busting inaccessible et résolution DNS directe indisponible dans cette session. Ne pas présenter ceci comme un test HTTP temps réel.
+- Application/runtime post-restauration non vérifiés : absence d'accès VPS/Coolify. CI vert = validation du code, pas validation production.
+- Drive : toujours DISABLED_BY_ADMIN / NOT_AVAILABLE; recherche Library O'Crêpe sans résultat. Notes écrites dans GitHub seulement.
+- Aucun prix, aucune succursale, aucun lien de commande modifié; Hochelaga demeure inactif; aucun déploiement ni email TERMINÉ.
