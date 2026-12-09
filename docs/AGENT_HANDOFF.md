@@ -29,7 +29,7 @@ LIVE seulement (aucun mode test) · aucun WordPress · aucun MongoDB · aucune b
 3. Matt confirme les prix de base Poutine Steak et feta, ainsi que la règle site du Bol Choix du Chef.
 4. Matt/Pierre confirment les horaires/adresses officiels vs l'instantané ON2GO, les langues et tout retour éventuel d'Hochelaga (code postal contradictoire).
 5. Administrateur Workspace réactive Google Drive pour relire le journal maître et y écrire l'état de mission.
-6. Matt/hébergeur confirme restauration Contabo ticket 16240531435; ensuite seulement évaluer le déploiement selon l'autorisation explicite et tester le site public desktop/mobile.
+6. Restauration infrastructure Contabo désormais confirmée par le fournisseur; Matt/hébergeur doit vérifier l'intégrité applicative restaurée, Coolify et le service O'Crêpe depuis l'accès propriétaire. Ensuite, déployer selon les consignes d'autorisation et tester le site public desktop/mobile.
 7. Valider Loi 25 avec Pierre; traiter inscriptions/rabais/aide seulement sur sources et instructions approuvées.
 8. Envoyer le courriel TERMINÉ uniquement quand le site public est réellement déployé et les vérifications finales sont passées.
 
