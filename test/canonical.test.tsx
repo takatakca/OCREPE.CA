@@ -61,6 +61,12 @@ describe("catalogue v3", () => {
     expect(html).toContain("Prix à confirmer");
   });
 
+  it("les tarifs de livraison ne prétendent pas provenir d'un partenaire actif", () => {
+    const html = renderToString(<App initialRoute="/menu" />);
+    expect(html).toContain("Livraison (plateforme)");
+    expect(html).not.toContain("Livraison (DoorDash)");
+  });
+
   it("produits retirés par Matt (2026-10-23) absents", () => {
     const names = all.map((i) => i.name.toLowerCase()).join("|");
     expect(names).not.toContain("clean water");
