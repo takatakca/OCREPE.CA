@@ -8,7 +8,9 @@ export function Order() {
       <FraudAlert />
       <h1>Commander</h1>
       <p>
-        Ramassage en succursale au prix de l'affiche, ou livraison via nos plateformes partenaires. {HOURS.label}.
+        {online
+          ? `Consultez les options de commande en ligne ci-dessous. ${HOURS.label}.`
+          : `Ce site ne prend pas encore les commandes en ligne. Appelez-nous ou passez en succursale pour le ramassage. ${HOURS.label}.`}
       </p>
 
       {online ? (
@@ -26,7 +28,7 @@ export function Order() {
         </p>
       ) : (
         <p className="notice" role="note">
-          La commande en ligne arrive bientôt. En attendant, appelez-nous ou passez en succursale.
+          La commande en ligne sur ce site n'est pas disponible pour le moment.
         </p>
       )}
 
