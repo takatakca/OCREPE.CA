@@ -66,7 +66,7 @@ describe("catalogue v3", () => {
     expect(html).toContain("Livraison (plateforme)");
     expect(html).not.toContain("Livraison (DoorDash)");
   });
-
+  
   it("produits retirés par Matt (2026-10-23) absents", () => {
     const names = all.map((i) => i.name.toLowerCase()).join("|");
     expect(names).not.toContain("clean water");
@@ -84,6 +84,8 @@ describe("rendu", () => {
     const html = renderToString(<App initialRoute="/commander" />);
     expect(html).toContain("Attends — tu es en appel");
     expect(html).toContain("Signaler un appel frauduleux");
+    expect(html).toContain("Ce site ne prend pas encore les commandes en ligne");
+    expect(html).not.toContain("plateformes partenaires");
     expect(renderToString(<App initialRoute="/mentions-legales" />)).toContain("1-888-495-8501");
   });
 
