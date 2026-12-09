@@ -34,3 +34,11 @@ LIVE seulement (aucun mode test) · aucun WordPress · aucun MongoDB · aucune b
 8. Envoyer le courriel TERMINÉ uniquement quand le site public est réellement déployé et les vérifications finales sont passées.
 
 — ChatGPT
+
+## Addendum — 2026-12-09 02:12 HNE
+- Corrected public copy: `MenuView` now says « Livraison (plateforme) » rather than DoorDash; `Order` explicitly says this site does not yet accept online orders. Tests guard both claims. CI run `48249478270` on `9609ee8` completed successfully: `npm ci`, `npm test`, `npm run build`. README update `2707d2a` also passed CI `48249426001`.
+- README now lists only the two currently configured public locations; Hochelaga is explicitly held pending Matt's decision and postcode reconciliation.
+- Gmail evidence for Contabo ticket `16240531435`: Contabo's 2026-11-01 reply says rescue mode was active but support could not inspect the server without the rescue credentials; customer was asked to test SSH and provide the exact error. A 2026-12-04 coordination note says « Contabo corrected » after Matt entered a password, but does not explicitly certify this O'Crêpe ticket/server restored. Do not infer restoration from that note.
+- Google Drive remains unavailable to this session: connector state `DISABLED_BY_ADMIN` / `NOT_AVAILABLE`; Library search yielded no O'Crêpe notes. A Gmail supervision note reports Drive reconnected in other sessions/accounts, but that access is not available here.
+- Public ON2GO O'Crêpe listing conflicts with canonical details: NDG 6280 Somerled / 16:30–03:15 vs canonical O'Crêpe 6284 / 11:00–23:00. Clover URL observed at `https://www.clover.com/online-ordering/6280`, but do not publish it until the branch identity and ordering flow are confirmed.
+- Current hard stop remains issue #1: no deployment until the Contabo host is restored. No payment, no deployment, no external send. No « TERMINÉ » email until the actual site is deployed and verified.
