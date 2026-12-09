@@ -20,7 +20,7 @@ function Row({ item }: { item: MenuItem }) {
             </span>
             {!item.pickupOnly && (
               <span className="price-platform">
-                <span className="price-label">Livraison (DoorDash)</span> {formatPrice(item.platformPrice)}
+                <span className="price-label">Livraison (plateforme)</span> {formatPrice(item.platformPrice)}
               </span>
             )}
             {item.pickupOnly && <span className="price-label">Pour emporter seulement · taxes en sus</span>}
