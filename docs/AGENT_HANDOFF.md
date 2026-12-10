@@ -2,6 +2,14 @@
 
 Dernière mise à jour : 2026-12-09 20 h 50 HNE — Taktak (Claude). Branche `taktak/clone-pppmtl`, tête poussée 6daab65 (fusion de main incluse), PR #3 (brouillon, mergeable) ; `origin/main` (a2ea879, travail de l'agent ChatGPT / TAKATAK MARKETING) fusionné dans la branche sans réécrire l'historique. Les autres documents de `docs/` (PROJECT_STATUS, TASK_QUEUE, DEPLOYMENT, DECISIONS…) viennent de pppmtl : l'architecture reste valable, mais leurs données PPP (noms, secrets `PPPMTL_*`, adresses) ne s'appliquent pas à O'Crêpe.
 
+## État vérifié en direct — 2026-12-10 05 h 50 HNE
+
+- ocrepe.ca : HTTPS 200 (nginx/1.27.5, last-modified 2026-11-25), page de transition ; `/healthz` 404 ; DNS 209.145.49.63. Site React non LIVE.
+- Contabo 31.220.96.134 : HTTP 503 « Site not available » (proxy inverse sans route) ; Host ocrepe.ca → 307 vers https://ocrepe.ca/. Serveur vivant, application O'Crêpe absente, intégrité non vérifiable (aucun accès Coolify).
+- CI GitHub de la tête e399356 : verte (build + PostgreSQL).
+- Concurrent Crêpez : `docs/COMPETITOR-ANALYSIS.md` (mise à jour 2026-12-10).
+- Prochaine action exacte : Matt fournit les secrets Clover/PostgreSQL et l'accès Coolify (ou valide le serveur), tranche B-6 et B-M ; ensuite déployer le clone, vérifier `/healthz` (service `ocrepe`, commit en cours) puis une commande réelle.
+
 ## Réconciliation avec `main` (2026-12-09)
 
 - `main` contenait une v1 Vite/React (catalogue v3 complet, 198 fiches) et 40 commits de notes. Ils sont fusionnés ici : le code v1 est remplacé par le clone de pppmtl (directive de Matt : copie conforme) ; les notes de `main` sont reprises dans `BLOCKERS.md` et `WORKLOG.md`. `catalogue-ci.yml` (npm) est retiré au profit de `ci.yml` (bun).

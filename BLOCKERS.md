@@ -1,7 +1,7 @@
 # BLOCKERS — O'Crêpe (ocrepe.ca)
 
 Un blocage = ce qui bloque, qui peut débloquer, ce que le site fait en attendant.
-Mis à jour : 2026-12-09 20 h 50 HNE — Taktak (Claude). Fusionne les blocages de la branche `taktak/clone-pppmtl` (clone de pppmtl, PR #3) et ceux de `main` (agent ChatGPT / TAKATAK MARKETING, relevés du 2026-12-09 16 h 43). Voir aussi `docs/AGENT_HANDOFF.md`.
+Mis à jour : 2026-12-10 05 h 50 HNE — Taktak (Claude). Fusionne les blocages de la branche `taktak/clone-pppmtl` (clone de pppmtl, PR #3) et ceux de `main` (agent ChatGPT / TAKATAK MARKETING, relevés du 2026-12-09 16 h 43). Voir aussi `docs/AGENT_HANDOFF.md`.
 
 ## Ce que Matt doit fournir ou décider (liste exacte)
 
@@ -24,7 +24,8 @@ Mis à jour : 2026-12-09 20 h 50 HNE — Taktak (Claude). Fusionne les blocages 
 
 | ID | Sujet | Statut |
 | --- | --- | --- |
-| B-8 | Domaine ocrepe.ca : dernier relevé public = page de transition « Notre nouveau site arrive bientôt » (renvoi ON2GO), source crawl de 4 jours ; ce poste n'a pas de contrôle HTTP direct. | Non vérifié en direct. |
+| B-8 | Domaine ocrepe.ca — **vérifié en direct le 2026-12-10 (10 h 46 UTC, curl via le proxy)** : HTTPS 200, nginx/1.27.5, `last-modified` 2026-11-25, page de transition « Notre nouveau site arrive bientôt » (`noindex`). `/healthz` = 404 : le site React n'est pas en ligne. DNS : ocrepe.ca et www → 209.145.49.63. | Hébergement / Matt | Page de transition seulement. |
+| B-7c | **Serveur Contabo (31.220.96.134, aussi on2go.ca)** — sonde du 2026-12-10 : répond en HTTP 503 avec une page « Site not available » (page par défaut d'un proxy inverse, apparence Coolify) ; avec l'en-tête Host `ocrepe.ca` il redirige (307) vers https://ocrepe.ca/. HTTPS direct sur l'IP : sans réponse. Donc le serveur est vivant et un proxy répond, mais aucune application O'Crêpe n'y est routée. Le DNS d'ocrepe.ca ne pointe pas vers cette IP. Intégrité des données, Coolify et variables : non vérifiables sans accès propriétaire. | Matt / propriétaire VPS-Coolify | Aucun déploiement. |
 | B-10 | **Google Drive** : le connecteur de cette session est lié à `promohavana.ca@gmail.com`, pas à `takatak.ca@gmail.com`. Le catalogue v3 et les notes de Matt n'y sont pas visibles ; je n'ai pas pu les relire. Une note d'état a été déposée à la racine du Drive connecté. | Reconnecter le bon compte. |
 
 ## Résolus par la directive de Matt ou par le travail de cette branche
