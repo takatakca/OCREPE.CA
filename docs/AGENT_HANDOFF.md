@@ -1,5 +1,26 @@
 # AGENT_HANDOFF — O'Crêpe (ocrepe.ca)
 
+## Reprise du 10 décembre 2026 à 17 h 34 HNE
+
+**NON FINALISÉ.** Le domaine public et son alias servent en HTTP 200 la transition « Notre nouveau site arrive bientôt » avec `noindex`. Les GET `/menu`, `/order`, `/locations`, `/contact`, `/healthz`, `/sitemap.xml`, `/robots.txt` et `/en/` renvoient 404. La page renvoie vers ON2GO, qui affiche 6280 à NDG. Aucun SHA de production O’Crêpe établi.
+
+**Menu.** Les dix prix de base concordent entre le catalogue maître Drive et les identifiants de l’instantané Clover. Dix visuels WebP 516 × 387 ont été contrôlés individuellement et associés aux dix articles. Les originaux Clover restent disponibles. Le logo 519 px a une variante légère pour les petits écrans. L’export haute résolution reste ouvert. [Images du menu](https://github.com/takatakca/OCREPE.CA/commit/bbfd0520f1348cd472630e1a1a61dd4b53b1f386).
+
+**Contact et commande.** Les pages Carrières, Franchise et Rappel préparent un courriel à l’adresse officielle que le visiteur peut envoyer lui-même. L’inscription à l’infolettre qui perdait les adresses et les confirmations de réception fictives ont été retirées. Les deux cuisines sont identifiées sur le site. Le registre publie le menu des dix fiches uniquement pour NDG. Saint-Léonard possède sa fiche de coordonnées, sans catalogue ni marchand en ligne validé. La fiche DoorDash nº 27986646 nomme NDG au 6284 avenue Somerled. La nº 33596721 nomme le 3583 rue Sainte-Catherine Est et a été retirée de Saint-Léonard. Aucune plateforme n’a été activée. [NDG](https://www.doordash.com/store/27986646/) · [Fiche Sainte-Catherine Est](https://www.doordash.com/store/33596721/).
+
+**Prévisualisation vérifiée.** 21 pages, 23 destinations de liens internes et 87 ressources examinées, zéro erreur. Dix fiches produit ouvertes et refermées avec Échap. La recherche « Oreo » renvoie des résultats. Les 21 pages testées à 320, 390 et 1 440 px, soit 63 combinaisons, conservent un titre principal unique sans débordement horizontal. Axe WCAG 2.0/2.1 A/AA à 390 px ne détecte plus de violation sur les 21 pages après les corrections de contraste, de listes de définitions et de navigation clavier. Lighthouse mobile de `/menu` mesure 98/100 en performance, 100/100 en accessibilité et 100/100 en SEO. LCP 2,0 s. En Brotli, le JavaScript principal passe de 367 087 à 97 399 octets et le CSS de 140 254 à 18 139. Les mesures concernent la prévisualisation Node.
+
+**Vérification du code.** Révision applicative `8cc1afc5856f9c2ab57f739bcff4499c6200ab01`. TypeScript et la compilation Nitro Node ont réussi. Vitest a exécuté 291 tests avec succès et en a réservé 14 aux suites PostgreSQL. ESLint a signalé 21 avertissements et zéro erreur. Les deux travaux de la CI nº 33 ont réussi, dont PostgreSQL 16. La CI nº 35 de la révision actuelle est en file à 17 h 34 HNE. [Code de la PR, 8cc1afc5](https://github.com/takatakca/OCREPE.CA/commit/8cc1afc5856f9c2ab57f739bcff4499c6200ab01) · [CI nº 35](https://github.com/takatakca/OCREPE.CA/actions/runs/48662921411) · [CI nº 33 réussie](https://github.com/takatakca/OCREPE.CA/actions/runs/48661979307).
+
+**Concurrent direct.** La Crêperie du Marché publie pour chaque crêpe son nom et ses ingrédients, avec des liens de commande et de contact. Le menu et les coordonnées O’Crêpe sont accessibles en prévisualisation, mais le site public conserve la page d’attente. [Menu du concurrent](https://creperiedumarche.com/nos-crepes/) · [Analyse du projet](COMPETITOR-ANALYSIS.md).
+
+**Reprise exacte.** Ouvrir la ressource Coolify liée aux deux domaines, noter application, dépôt, branche et SHA servi, puis contrôler l’intégrité de la restauration et la base PostgreSQL de production. Les listes GitHub Deployments et Environments sont vides. Vérifier ensuite les marchands Clover par succursale, la portée commerciale de 10 ou 198 fiches et les règles de prix par canal. Les confirmations des textes de confidentialité, langues, offres et comptes sociaux restent dans `BLOCKERS.md`. Après publication, comparer le SHA de `/healthz` au SHA déployé et revérifier les deux domaines, le menu, les succursales, le téléphone, les parcours de contact et les liens de commande sans transaction. Aucune approbation Gmail O’Crêpe repérée. Avis « TERMINÉ — O'Crêpe » NON ENVOYÉ.
+
+Les notes de reprise sont dans `docs/AGENT_HANDOFF.md`, l’audit dans `docs/FINALIZATION-AUDIT-2026-12-10.md` et le suivi commercial dans `BLOCKERS.md`. Le journal Drive relu se trouve sous **O'Crêpe / 6. Site web, hébergement & serveur / O’Crêpe — Journal de finalisation du 10 décembre 2026**.
+
+## Historique des passes antérieures
+
+
 Dernière mise à jour : **2026-12-10 17 h 14 HNE (America/Toronto)**  
 Dépôt : `takatakca/OCREPE.CA` · Branche : `taktak/clone-pppmtl` · PR [#3](https://github.com/takatakca/OCREPE.CA/pull/3), brouillon, non fusionnée.
 
@@ -45,7 +66,7 @@ Marque unique `ocrepe`, téléphone 450-999-4999; cuisines déclarées NDG 6284 
 
 Garder PR #3 brouillon. Matt/propriétaire doit confirmer la bonne cible Coolify et l'intégrité applicative du serveur restauré, puis donner l'accès propriétaire pour vérifier la base, le domaine et la sauvegarde/rollback. Il doit aussi trancher les prix/règles ×1,15/×1,20/DUO/TRIO/COMBO, le périmètre 10 vs 198 articles, l'adresse NDG 6284 vs 6280, les liens de commande et les médias/profils. Tant que ces blocages demeurent, ne pas fusionner ni déployer. Le mandat interdit commandes et paiements réels, même pour une smoke test.
 
-Google Drive est noté comme indisponible dans cette session au point B-10 de BLOCKERS; poursuivre le journal dans GitHub et ne pas créer un document Drive alternatif.
+La passe antérieure ne disposait pas de Drive. L’accès du fil de 16 h 52 a permis de relire les sources et de publier le journal dans le dossier de la marque.
 
 — ChatGPT
 

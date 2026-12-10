@@ -1,5 +1,13 @@
 # O'Crêpe — audit de finalisation
 
+## Reprise du 10 décembre 2026 à 17 h 34 HNE
+
+**Prévisualisation vérifiée.** 21 pages, 23 destinations de liens internes et 87 ressources examinées, zéro erreur. Dix fiches produit ouvertes et refermées avec Échap. La recherche « Oreo » renvoie des résultats. Les 21 pages testées à 320, 390 et 1 440 px, soit 63 combinaisons, conservent un titre principal unique sans débordement horizontal. Axe WCAG 2.0/2.1 A/AA à 390 px ne détecte plus de violation sur les 21 pages après les corrections de contraste, de listes de définitions et de navigation clavier. Lighthouse mobile de `/menu` mesure 98/100 en performance, 100/100 en accessibilité et 100/100 en SEO. LCP 2,0 s. En Brotli, le JavaScript principal passe de 367 087 à 97 399 octets et le CSS de 140 254 à 18 139. Les mesures concernent la prévisualisation Node.
+
+**Vérification du code.** Révision applicative `8cc1afc5856f9c2ab57f739bcff4499c6200ab01`. TypeScript et la compilation Nitro Node ont réussi. Vitest a exécuté 291 tests avec succès et en a réservé 14 aux suites PostgreSQL. ESLint a signalé 21 avertissements et zéro erreur. Les deux travaux de la CI nº 33 ont réussi, dont PostgreSQL 16. La CI nº 35 de la révision actuelle est en file à 17 h 34 HNE. [Code de la PR, 8cc1afc5](https://github.com/takatakca/OCREPE.CA/commit/8cc1afc5856f9c2ab57f739bcff4499c6200ab01) · [CI nº 35](https://github.com/takatakca/OCREPE.CA/actions/runs/48662921411) · [CI nº 33 réussie](https://github.com/takatakca/OCREPE.CA/actions/runs/48661979307).
+
+Voir [la relève complète](AGENT_HANDOFF.md).
+
 **Date : 2026-12-10 17 h 24 HNE (America/Toronto)**  
 **Dépôt :** [takatakca/OCREPE.CA](https://github.com/takatakca/OCREPE.CA)  
 **Branche :** `taktak/clone-pppmtl` · **PR :** [#3](https://github.com/takatakca/OCREPE.CA/pull/3)
@@ -14,8 +22,8 @@
 - HEAD PR #3 au relevé : `67fa2cd896606cd4634e3860a1d173df4ff1b937`, commit qui adapte la page « autour du Web » pour guider vers le menu et les succursales quand les profils externes ne sont pas confirmés.
 - PR #3 : ouverte, draft, non fusionnée; aucune revue, discussion ou review thread trouvée.
 - [CI #30 / 48661011246](https://github.com/takatakca/OCREPE.CA/actions/runs/48661011246) : **SUCCESS** sur le SHA antérieur `6c568d847489467176ac0b045d75796dd7d4aff0`. Les deux jobs sont verts : build Nitro, TypeScript, lint, tests applicatifs; PostgreSQL 16, migrations 0001–0004, rôle limité, isolation tenant/RLS, paiements atomiques, leases/outbox et tests de commandes durables.
-- [CI #31 / 48661332042](https://github.com/takatakca/OCREPE.CA/actions/runs/48661332042) : resté en file sur `5751d8e`; [#32 / 48661781627](https://github.com/takatakca/OCREPE.CA/actions/runs/48661781627) a été annulé après l'arrivée d'un HEAD plus récent.
-- [CI #33 / 48661979307](https://github.com/takatakca/OCREPE.CA/actions/runs/48661979307) : **PENDING** sur le HEAD courant exact `67fa2cd896606cd4634e3860a1d173df4ff1b937`. Ne pas annoncer ce HEAD CI-vert avant sa conclusion SUCCESS.
+- La CI nº 31 a réussi sur `5751d8e`. La CI nº 32 a été annulée après l’arrivée d’un commit plus récent.
+- [CI nº 33](https://github.com/takatakca/OCREPE.CA/actions/runs/48661979307) réussie sur `67fa2cd896606cd4634e3860a1d173df4ff1b937`.
 - Les récents commits de la branche ajoutent six images de menu O'Crêpe et le mapping photo, la compression gzip/Brotli des actifs publics, retirent les promesses de franchise non étayées et améliorent l'orientation vers menu/succursales. Ce sont des modifications de la branche draft, non en production.
 
 ## Production observée
@@ -56,7 +64,7 @@
 ## Garde-fous et moyens
 
 - Aucun merge, déploiement, appel marchand réel, paiement, commande, achat, compte externe, DNS/VPS, secret en clair ou envoi externe.
-- Google Drive n'est pas accessible dans cette session selon le blocage administratif déjà consigné; GitHub reste le registre de travail.
-- Brouillon Gmail créé à `takatak@muse.ai`, sujet exact `TERMINÉ — OCREPE.CA`; non envoyé et conditionnel à des preuves réelles et à l'autorisation distincte de Matt.
+- Le fil de 16 h 52 a relu le catalogue et les informations de la marque dans Drive, puis publié et relu le journal dans le dossier du site.
+- Le brouillon Gmail préexistant « TERMINÉ — OCREPE.CA » est non envoyé. Le sujet demandé à utiliser uniquement après certification LIVE est « TERMINÉ — O'Crêpe ».
 
-**Conclusion :** la CI est verte sur un SHA précédent et reste PENDING sur le HEAD courant; surtout, le site public n'est pas LIVE. Les validations propriétaires empêchent une finalisation à 100 %.
+**Conclusion.** Le public voit la page de transition. Voir les derniers contrôles dans le journal de reprise en tête de ce document.
