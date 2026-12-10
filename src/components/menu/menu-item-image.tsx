@@ -48,24 +48,15 @@ const BOX: Record<MenuImageVariant, string> = {
 };
 
 /** Branded fallback — never a broken icon, never an empty grey box. */
-function PPPFallback({ loading }: { loading: boolean }) {
+function PPPFallback() {
   return (
     <span
       aria-hidden
       className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-[oklch(0.16_0_0)] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-primary"
     >
-      <span
-        className={`font-display text-[0.7rem] uppercase tracking-[0.35em] text-primary-foreground/70 ${
-          loading ? "animate-pulse" : ""
-        }`}
-      >
+      <span className="font-display text-[0.7rem] uppercase tracking-[0.35em] text-primary-foreground/70">
         O'Crêpe
       </span>
-      {!loading && (
-        <span className="font-display text-[0.5rem] uppercase tracking-[0.3em] text-muted-foreground">
-          NDG
-        </span>
-      )}
     </span>
   );
 }
@@ -78,6 +69,7 @@ export function MenuItemImage({
   fit = "cover",
   className = "",
   priority = false,
+  sizes,
 }: {
   src: string | null | undefined;
   alt: string;
@@ -87,6 +79,7 @@ export function MenuItemImage({
   fit?: "cover" | "contain";
   className?: string;
   priority?: boolean;
+  sizes?: string;
 }) {
   const [loadState, setLoadState] = useState(() => ({
     source: imageSourceKey(src),
@@ -99,6 +92,10 @@ export function MenuItemImage({
     setLoadState((previous) => markImageStatus(previous, src, next));
   };
   const box = BOX[variant ?? size];
+  const smallPhoto =
+    sizes && src?.startsWith("/menu/clover/") && src.endsWith("-1200.webp")
+      ? src.replace("-1200.webp", "-400.webp")
+      : undefined;
 
   return (
     <div className={`relative shrink-0 overflow-hidden bg-[oklch(0.16_0_0)] ${box} ${className}`}>
@@ -108,20 +105,22 @@ export function MenuItemImage({
             if (el?.complete && el.naturalWidth > 0) markStatus("loaded");
           }}
           src={src}
+          srcSet={smallPhoto ? `${smallPhoto} 400w, ${src} 1200w` : undefined}
+          sizes={smallPhoto ? sizes : undefined}
           alt={alt}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
           decoding="async"
           onLoad={() => markStatus("loaded")}
           onError={() => markStatus("broken")}
-          className={`h-full w-full transition-opacity duration-300 ${
+          className={`h-full w-full ${
             fit === "contain" || src.startsWith("/menu/ocrepe/")
               ? "object-contain p-1.5"
               : "object-cover"
-          } ${status === "loaded" ? "opacity-100" : "opacity-0"}`}
+          }`}
         />
       )}
-      {status !== "loaded" && <PPPFallback loading={status === "loading"} />}
+      {status === "broken" && <PPPFallback />}
     </div>
   );
 }

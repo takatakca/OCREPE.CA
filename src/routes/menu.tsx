@@ -197,7 +197,7 @@ function MenuPage() {
             </MenuRail>
           ) : null}
 
-          {categories.map((c) => {
+          {categories.map((c, categoryIndex) => {
             const items = menuRepository.getItemsInCategory(c.id, locationId);
             if (items.length === 0) return null;
             return (
@@ -212,7 +212,14 @@ function MenuPage() {
                 </div>
                 <ul className="mx-auto mt-2 grid max-w-[110rem] grid-cols-2 gap-2 px-3 pb-2 pt-1 sm:grid-cols-3 sm:px-6 lg:grid-cols-4 xl:grid-cols-5">
                   {items.map((item, i) => (
-                    <ProductCard key={item.id} item={item} index={i} onOpen={setActive} fluid />
+                    <ProductCard
+                      key={item.id}
+                      item={item}
+                      index={i}
+                      priority={categoryIndex === 0 && i < 2}
+                      onOpen={setActive}
+                      fluid
+                    />
                   ))}
                 </ul>
               </section>

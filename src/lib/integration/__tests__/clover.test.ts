@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cloverItemMap } from "@/config/clover-item-map";
 import { generatedItems } from "@/data/catalog.generated";
-import { brandMenuPhotos, menuItems } from "@/data/menu";
+import { brandMenuPhotos, menuItems, publicMenuItems } from "@/data/menu";
 import { cloverSlotFor, cloverSnapshot } from "@/data/clover/overlay";
 import { cloverPhotoIds } from "@/data/clover/photos.generated";
 import {
@@ -221,12 +221,11 @@ describe("site slot -> Clover item map", () => {
       expect(item.compareAtPrice).toBeNull();
       expect(item.modifierGroups?.length).toBe(siteGroupsFor(cloverSnapshot, clover.id).length);
       if (cloverPhotoIds.includes(clover.id)) {
-        expect(item.image).toBe(
-          brandMenuPhotos[clover.id] ?? `/menu/clover/${clover.id}-1200.webp`,
-        );
+        expect(item.image).toBe(`/menu/clover/${clover.id}-1200.webp`);
       }
     }
     for (const [cloverId, image] of Object.entries(brandMenuPhotos)) {
+      expect(publicMenuItems.find((item) => item.cloverItemId === cloverId)?.image).toBe(image);
       expect(cloverPhotoIds).toContain(cloverId);
       const relativePath = image.startsWith("/") ? image.slice(1) : image;
       expect(existsSync(resolve(process.cwd(), "public", relativePath))).toBe(true);

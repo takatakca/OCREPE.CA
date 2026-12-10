@@ -39,7 +39,7 @@ export function PPPLogo({
     <span className="flex items-center gap-2">
       {isPPP ? (
         <img
-          src={LOGO_SRC}
+          src={variant === "promo" ? LOGO_SRC : "/brand/ocrepe-logo-small.webp"}
           width={519}
           height={432}
           alt="O'Crêpe"

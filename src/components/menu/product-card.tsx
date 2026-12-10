@@ -15,12 +15,14 @@ export function ProductCard({
   badge,
   index = 0,
   fluid = false,
+  priority = false,
 }: {
   item: MenuItem;
   onOpen: (item: MenuItem) => void;
   badge?: string;
   index?: number;
   fluid?: boolean;
+  priority?: boolean;
 }) {
   const { lang, t, isFavourite, addFavourite, removeFavourite } = usePPP();
   const name = localizedName(item, lang);
@@ -49,6 +51,12 @@ export function ProductCard({
             src={item.image}
             alt={name}
             variant="hero"
+            priority={priority}
+            sizes={
+              fluid
+                ? "(min-width: 110rem) 21rem, (min-width: 80rem) 20vw, (min-width: 64rem) 25vw, (min-width: 40rem) 33vw, 50vw"
+                : "(min-width: 40rem) 15rem, 13.5rem"
+            }
             className="h-32 w-full transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.10] sm:h-36"
           />
           {(discount ?? badge) && (
