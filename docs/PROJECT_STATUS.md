@@ -39,3 +39,13 @@ Les URLs et constats complets figurent dans docs/COMPETITOR-ANALYSIS.md.
 ## Prochain jalon
 
 Les corrections documentaires et la validation CI de branche sont terminées pour le SHA indiqué; garder la PR #3 en brouillon tant que les validations de Matt et la préparation de production sont ouvertes. Aucun déploiement avant confirmation du serveur réel, de la cible Coolify et de la procédure de retour arrière; aucun test de commande/paiement réel dans le cadre actuel.
+
+
+## Dernière vérification — 2026-12-10 17 h 24 HNE (America/Toronto)
+
+- HEAD PR #3 : `67fa2cd896606cd4634e3860a1d173df4ff1b937`, draft/non fusionnée.
+- [CI #30](https://github.com/takatakca/OCREPE.CA/actions/runs/48661011246) SUCCESS sur le SHA précédent `6c568d8`; [CI #33](https://github.com/takatakca/OCREPE.CA/actions/runs/48661979307) PENDING sur le HEAD courant.
+- Le domaine public sert encore la page « Notre nouveau site arrive bientôt »; aucun runtime SHA ni healthcheck sain n'est prouvé.
+- NDG seule cuisine avec menu vérifié/commande directe; Saint-Léonard explicitement not-published.
+- ON2GO publie NDG 6280 / 16:30–3:15, contre canon O'Crêpe 6284 / 11–23. Arbitrage Matt requis.
+- Voir [l'audit de finalisation](FINALIZATION-AUDIT-2026-12-10.md).

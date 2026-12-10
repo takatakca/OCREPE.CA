@@ -34,3 +34,10 @@ Mise à jour : **2026-12-10 17 h 14 HNE (America/Toronto)**. Source de vérité 
 - Lien public vérifié : le domaine affiche encore la page « nouveau site bientôt ». PR #3 est toujours draft/non fusionnée.
 
 Aucune action de paiement, achat, commande réelle, SMS, e-mail, suppression de données, modification de compte ou déploiement n'est autorisée par cette file.
+
+
+## Dernière vérification CI — 2026-12-10 17 h 24 HNE (America/Toronto)
+
+- [Run #30](https://github.com/takatakca/OCREPE.CA/actions/runs/48661011246) : SUCCESS sur le SHA `6c568d847489467176ac0b045d75796dd7d4aff0`.
+- [Run #33](https://github.com/takatakca/OCREPE.CA/actions/runs/48661979307) : PENDING sur le HEAD actuel `67fa2cd896606cd4634e3860a1d173df4ff1b937`; ce SHA n'est pas validé vert à cette heure.
+- Site non LIVE; ne pas fusionner/déployer avant les validations P0 de Matt/propriétaire. Voir [audit de finalisation](FINALIZATION-AUDIT-2026-12-10.md).

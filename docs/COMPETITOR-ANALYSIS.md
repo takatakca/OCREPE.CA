@@ -46,3 +46,10 @@ Aucun site officiel indépendant n'a été confirmé lors de la recherche. La fi
 - Spanel Crêpes : https://creperiespanel.ca/
 - Crêpez : https://www.restomontreal.ca/resto/crepez-montreal/21345/fr/
 - Site public O'Crêpe : https://ocrepe.ca/
+
+
+## Contrôle complémentaire — 2026-12-10 17 h 24 HNE (America/Toronto)
+
+La fiche [ON2GO O'Crêpe](https://on2go.ca/restaurants/ocrepe/) observée le 10 décembre indique NDG 6280 av. Somerled / 16 h 30–3 h 15 et Saint-Léonard 5839 rue Jean-Talon E / 9 h–23 h, avec un lien Clover. Les [conditions ON2GO](https://on2go.ca/terms/) précisent que les horaires, menus et prix publiés sont des instantanés à reconfirmer. Cet écart ne remplace pas les données canoniques O'Crêpe (6284 / 11–23) sans décision du propriétaire.
+
+La fiche Uber Eats récente de [Crêpez](https://www.ubereats.com/ca/store/crepez/0lCly4PeWDOPtJJ-yzX2Lg) propose crêpes classiques et styles « sushi »/fettuccini, mini-pancakes et gaufres en bol. Notes et disponibilité sont dynamiques et ne constituent pas un relevé Google indépendant. Ne transposer à O'Crêpe ni produits, ni avis, ni prix, ni allégations des concurrents.

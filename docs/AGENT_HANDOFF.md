@@ -48,3 +48,8 @@ Garder PR #3 brouillon. Matt/propriétaire doit confirmer la bonne cible Coolify
 Google Drive est noté comme indisponible dans cette session au point B-10 de BLOCKERS; poursuivre le journal dans GitHub et ne pas créer un document Drive alternatif.
 
 — ChatGPT
+
+
+## Relevé de finalisation — 2026-12-10 17 h 24 HNE (America/Toronto)
+
+Le relevé détaillé est [`FINALIZATION-AUDIT-2026-12-10.md`](FINALIZATION-AUDIT-2026-12-10.md). HEAD PR #3 : `67fa2cd896606cd4634e3860a1d173df4ff1b937`; CI #30 SUCCESS sur `6c568d8`, CI #33 PENDING sur le HEAD courant. Le domaine affiche encore la page de transition; runtime SHA et /healthz sain non prouvés. NDG seule cuisine avec menu vérifié et commande directe; Saint-Léonard est explicitement not-published. ON2GO diverge du canon NDG (6280 / 16:30–3:15 contre 6284 / 11–23). Aucun merge, déploiement ni paiement n'a été fait.

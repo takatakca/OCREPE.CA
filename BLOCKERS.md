@@ -46,3 +46,8 @@ Mis à jour : **2026-12-10 17 h 14 HNE (America/Toronto)** — ChatGPT. Les cons
 Constats conservés : CI `main` verte (run 48320152688, commit aa3189f9, npm ci / test / build) ; Contabo : tickets 16240531435, 16240547103, 16240549787 ; analyse concurrentielle (Crêperie du Marché : sarrasin bio, sans gluten, produits locaux ; Spanel : galettes de sarrasin et recettes salées) — n'annoncer « sans gluten » ou « local » pour O'Crêpe qu'avec preuve. Le workflow `catalogue-ci.yml` de `main` (npm) est remplacé dans cette branche par `ci.yml` (bun) car le clone utilise `bun.lock`.
 
 — Taktak
+
+
+## Audit de finalisation — 2026-12-10 17 h 24 HNE (America/Toronto)
+
+Voir [`docs/FINALIZATION-AUDIT-2026-12-10.md`](docs/FINALIZATION-AUDIT-2026-12-10.md). PR #3 draft/non fusionnée; HEAD `67fa2cd896606cd4634e3860a1d173df4ff1b937`. CI #30 verte sur le SHA antérieur `6c568d8`; CI #33 PENDING sur le HEAD courant. Le domaine reste sur la page transitoire; aucun runtime SHA ni /healthz sain n'est prouvé. L'écart ON2GO (NDG 6280 / 16:30–3:15) contre canon O'Crêpe (6284 / 11–23) n'est pas arbitré. Saint-Léonard reste not-published par garde-fou. Ne pas fusionner ni déployer avant les validations du propriétaire détaillées dans l'audit.
