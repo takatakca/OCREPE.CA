@@ -1,6 +1,6 @@
 # AGENT_HANDOFF — O'Crêpe (ocrepe.ca)
 
-Dernière mise à jour : 2026-12-09 20 h 50 HNE — Taktak (Claude). Branche `taktak/clone-pppmtl`, PR #3 (brouillon) ; `origin/main` (a2ea879, travail de l'agent ChatGPT / TAKATAK MARKETING) fusionné dans la branche sans réécrire l'historique. Les autres documents de `docs/` (PROJECT_STATUS, TASK_QUEUE, DEPLOYMENT, DECISIONS…) viennent de pppmtl : l'architecture reste valable, mais leurs données PPP (noms, secrets `PPPMTL_*`, adresses) ne s'appliquent pas à O'Crêpe.
+Dernière mise à jour : 2026-12-09 20 h 50 HNE — Taktak (Claude). Branche `taktak/clone-pppmtl`, tête poussée 6daab65 (fusion de main incluse), PR #3 (brouillon, mergeable) ; `origin/main` (a2ea879, travail de l'agent ChatGPT / TAKATAK MARKETING) fusionné dans la branche sans réécrire l'historique. Les autres documents de `docs/` (PROJECT_STATUS, TASK_QUEUE, DEPLOYMENT, DECISIONS…) viennent de pppmtl : l'architecture reste valable, mais leurs données PPP (noms, secrets `PPPMTL_*`, adresses) ne s'appliquent pas à O'Crêpe.
 
 ## Réconciliation avec `main` (2026-12-09)
 
