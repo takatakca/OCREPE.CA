@@ -1,11 +1,11 @@
 # BLOCKERS — O'Crêpe (ocrepe.ca)
 
 Un blocage = ce qui bloque, qui peut débloquer, ce que le site fait en attendant.
-Mis à jour : **2026-12-10 16 h 53 HNE (America/Toronto)** — ChatGPT. Les constats antérieurs restent conservés comme historique daté; voir `docs/AGENT_HANDOFF.md` pour la passe actuelle.
+Mis à jour : **2026-12-10 17 h 04 HNE (America/Toronto)** — ChatGPT. Les constats antérieurs restent conservés comme historique daté; voir `docs/AGENT_HANDOFF.md` pour la passe actuelle.
 
 ## Vérification de cette passe — 2026-12-10 16 h 53 HNE
 
-- PR #3 reste draft/non fusionnée. CI #48592760394 est passée sur le SHA de code `72fcc724a844d42d8304c4236667538573fece30`, avec les deux jobs qualité et PostgreSQL 16 verts. Les commits suivants de cette passe portent seulement sur la documentation; la CI finale après ces mises à jour doit encore être lue avant de déclarer la branche validée.
+- PR #3 reste draft/non fusionnée. CI finale #48658210669 est passée sur le SHA `0deccf6f68dbaf065aa58923f106044f83fca8b3`, avec les deux jobs qualité et PostgreSQL 16 verts (build, TypeScript, lint, tests, migrations 0001–0004, isolation et commandes durables).
 - Le site public `https://ocrepe.ca/` montre encore « Notre nouveau site arrive bientôt » et le renvoi ON2GO (lecture publique du 2026-12-10). L'historique de sonde HTTP du même jour rapporte HTTPS 200 sur la page de transition et `/healthz` 404. Aucun SHA de serveur applicatif n'est disponible; statut NON LIVE.
 - La cible Coolify, l'intégrité applicative du VPS et la base de données de production n'ont pas été vérifiées avec un accès propriétaire. Aucun déploiement n'a été exécuté.
 - La documentation PPP importée a été identifiée et marquée comme historique/non applicable; le guide Clover et les documents de pilotage sont maintenant propres à O'Crêpe.
