@@ -1,6 +1,6 @@
 import { brandEmailLink, pppBusiness } from "@/config/business";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
@@ -9,7 +9,7 @@ import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { Reveal } from "@/components/motion/reveal";
 import { usePPP } from "@/context/ppp-store";
-import { openLocations, comingSoonLocations, pastLocations } from "@/config/locations";
+import { openLocations } from "@/config/locations";
 import storefront from "@/assets/ocrepe-gaufre.webp";
 import { canonicalUrl } from "@/config/site";
 
@@ -20,13 +20,13 @@ export const Route = createFileRoute("/franchise")({
       {
         name: "description",
         content:
-          "Explore franchising with O'Crêpe — a proven multi-location kitchen system, loyal customer base and digital-first ordering ecosystem.",
+          "Contact the O'Crêpe team about a proposed franchise location in Montréal or another city.",
       },
       { property: "og:title", content: "Franchise With O'Crêpe" },
       {
         property: "og:description",
         content:
-          "The brand, the food, the customer experience and the digital system behind O'Crêpe.",
+          "Find our existing Montréal kitchens and contact the team about a franchise proposal.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -37,68 +37,8 @@ export const Route = createFileRoute("/franchise")({
   component: FranchisePage,
 });
 
-const pillars = [
-  {
-    en: {
-      t: "The brand",
-      d: "A distinct, red-forward identity people already recognize and crave.",
-    },
-    fr: { t: "La marque", d: "Une identité rouge et distincte que les gens reconnaissent déjà." },
-  },
-  {
-    en: {
-      t: "The food",
-      d: "Crêpes, waffles and cakes with a consistent recipe system.",
-    },
-    fr: {
-      t: "La nourriture",
-      d: "Crêpes, gaufres et gâteaux avec un système de recettes constant.",
-    },
-  },
-  {
-    en: {
-      t: "The customer experience",
-      d: "Fast pickup, reliable delivery and a store people come back to.",
-    },
-    fr: {
-      t: "L'expérience client",
-      d: "Cueillette rapide, livraison fiable et un commerce où l'on revient.",
-    },
-  },
-  {
-    en: {
-      t: "The digital system",
-      d: "Direct ordering, search, loyalty and account tools built in-house.",
-    },
-    fr: {
-      t: "Le système numérique",
-      d: "Commande directe, recherche, fidélité et compte bâtis à l'interne.",
-    },
-  },
-  {
-    en: {
-      t: "Support",
-      d: "Operational playbooks and a menu system built for multi-location consistency.",
-    },
-    fr: {
-      t: "Soutien",
-      d: "Guides opérationnels et un système de menu pensé pour plusieurs emplacements.",
-    },
-  },
-  {
-    en: {
-      t: "Expansion",
-      d: "Already growing beyond a single neighbourhood, with more kitchens ahead.",
-    },
-    fr: {
-      t: "Expansion",
-      d: "Déjà en croissance au-delà d'un seul quartier, avec plus de cuisines à venir.",
-    },
-  },
-];
-
 function FranchisePage() {
-  const { t, lang } = usePPP();
+  const { t } = usePPP();
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
       <PPPHeader />
@@ -122,79 +62,28 @@ function FranchisePage() {
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
               {t(
-                "A proven kitchen model, a brand people already crave, and an ordering ecosystem built for growth.",
-                "Un modèle de cuisine éprouvé, une marque déjà désirée et un écosystème de commande bâti pour la croissance.",
+                "Have a neighbourhood or a location in mind? Tell our Montréal team where you would like to open.",
+                "Vous avez un quartier ou un local en tête? Indiquez à notre équipe de Montréal où vous aimeriez vous établir.",
               )}
             </p>
           </Reveal>
         </section>
 
-        <section className="mx-auto max-w-[80rem] px-3 py-12 sm:px-6 lg:py-16">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {pillars.map((p, i) => {
-              const c = lang === "fr" ? p.fr : p.en;
-              return (
-                <Reveal key={c.t} delay={i * 60} className="border border-border bg-card p-5">
-                  <Check className="h-4 w-4 text-primary" />
-                  <h3 className="mt-2 font-display text-xl uppercase leading-none">{c.t}</h3>
-                  <p className="mt-1.5 text-sm text-muted-foreground">{c.d}</p>
-                </Reveal>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Territory map */}
-        <section className="border-y border-border bg-card/40">
-          <div className="mx-auto max-w-[80rem] px-3 py-12 sm:px-6 lg:py-16">
-            <Reveal>
-              <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-                {t("Territory", "Territoire")}
-              </p>
-              <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
-                {t(
-                  "Open, coming soon, and where we started",
-                  "Ouvert, bientôt, et là où tout a commencé",
-                )}
-              </h2>
-            </Reveal>
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              {[
-                { label: t("Open", "Ouvert"), rows: openLocations, dot: "bg-primary" },
-                {
-                  label: t("Coming soon", "Bientôt"),
-                  rows: comingSoonLocations,
-                  dot: "border border-primary bg-transparent",
-                },
-                {
-                  label: t("History", "Historique"),
-                  rows: pastLocations,
-                  dot: "bg-muted-foreground/50",
-                },
-              ].map((group) => (
-                <Reveal key={group.label} className="border border-border bg-background p-4">
-                  <p className="flex items-center gap-1.5 font-display text-xs uppercase tracking-[0.3em] text-muted-foreground">
-                    <span className={`h-2.5 w-2.5 rounded-full ${group.dot}`} aria-hidden />
-                    {group.label}
-                  </p>
-                  <ul className="mt-3 grid gap-2">
-                    {group.rows.map((loc) => (
-                      <li key={loc.id} className="flex items-start gap-1.5 text-sm">
-                        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-                        <span>
-                          {loc.neighborhood}
-                          <span className="block text-xs text-muted-foreground">{loc.city}</span>
-                        </span>
-                      </li>
-                    ))}
-                    {group.rows.length === 0 && (
-                      <li className="text-sm text-muted-foreground">—</li>
-                    )}
-                  </ul>
-                </Reveal>
-              ))}
-            </div>
-          </div>
+        <section className="mx-auto max-w-[80rem] px-3 py-12 sm:px-6">
+          <h2 className="font-display text-4xl uppercase">
+            {t("Our Montréal kitchens", "Nos cuisines à Montréal", "Nuestras cocinas en Montreal")}
+          </h2>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            {openLocations.map((location) => (
+              <li key={location.id} className="flex items-start gap-2 border border-border p-4">
+                <MapPin aria-hidden className="mt-1 h-4 w-4 shrink-0 text-primary" />
+                <span>
+                  <strong>{location.neighborhood}</strong>
+                  <span className="block text-sm text-muted-foreground">{location.address}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Inquire */}

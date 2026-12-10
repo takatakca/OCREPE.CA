@@ -11,7 +11,7 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/account_/forgot-password")({
   head: () => ({
     meta: [
-      { title: "Reset your O'Crêpe password | O'Crêpe NDG" },
+      { title: "Reset your O'Crêpe password | O'Crêpe Montréal" },
       {
         name: "description",
         content: "Request a secure password reset link for your O'Crêpe customer account.",

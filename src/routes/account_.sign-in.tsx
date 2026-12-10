@@ -15,10 +15,10 @@ export const Route = createFileRoute("/account_/sign-in")({
   }),
   head: () => ({
     meta: [
-      { title: "Sign in to O'Crêpe | O'Crêpe NDG" },
+      { title: "Sign in to O'Crêpe | O'Crêpe Montréal" },
       {
         name: "description",
-        content: "Sign in to your O'Crêpe account to reorder faster from O'Crêpe in NDG.",
+        content: "Sign in to your O'Crêpe account to view previous orders.",
       },
       { property: "og:title", content: "Sign in to O'Crêpe" },
       { property: "og:description", content: "Reorder faster with your O'Crêpe account." },

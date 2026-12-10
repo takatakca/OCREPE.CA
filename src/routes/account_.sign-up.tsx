@@ -20,16 +20,15 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/account_/sign-up")({
   head: () => ({
     meta: [
-      { title: "Create your O'Crêpe account | O'Crêpe NDG" },
+      { title: "Create your O'Crêpe account | O'Crêpe Montréal" },
       {
         name: "description",
-        content:
-          "Create a O'Crêpe account to order faster, save favourites, reorder past meals and keep your rewards at O'Crêpe in Notre-Dame-de-Grâce.",
+        content: "Create an O'Crêpe account to save favourites and view your order history.",
       },
       { property: "og:title", content: "Create your O'Crêpe account" },
       {
         property: "og:description",
-        content: "Order faster, save favourites and keep your O'Crêpe rewards.",
+        content: "Save favourites and see your previous O'Crêpe orders.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

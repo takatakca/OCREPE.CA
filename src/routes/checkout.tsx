@@ -51,13 +51,12 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Checkout | O'Crêpe NDG" },
+      { title: "Checkout | O'Crêpe Montréal" },
       {
         name: "description",
-        content:
-          "Review your O'Crêpe order, choose pickup or delivery and confirm your details before finishing your order with the Notre-Dame-de-Grâce kitchen.",
+        content: "Review the items, selected kitchen and contact details for your O'Crêpe order.",
       },
-      { property: "og:title", content: "Checkout | O'Crêpe NDG" },
+      { property: "og:title", content: "Checkout | O'Crêpe Montréal" },
       {
         property: "og:description",
         content: "Review your O'Crêpe order and confirm pickup or delivery details.",

@@ -20,16 +20,17 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/menu")({
   head: () => ({
     meta: [
-      { title: "Full Menu — O'Crêpe NDG | Crêpes, Waffles, Cakes" },
+      { title: "O'Crêpe Menu | Crêpes, Waffles and Cakes in Montréal" },
       {
         name: "description",
         content:
-          "Browse the O'Crêpe NDG menu in one clean grid: crêpes, waffles, cakes, cheesecake and cold beverages.",
+          "Browse crêpes, waffles, cakes, cheesecake and cold beverages at O'Crêpe in Notre-Dame-de-Grâce and Saint-Léonard.",
       },
-      { property: "og:title", content: "Full Menu — O'Crêpe NDG" },
+      { property: "og:title", content: "O'Crêpe Menu | Montréal" },
       {
         property: "og:description",
-        content: "One grid per category. Every product, every option, ready to order.",
+        content:
+          "See the desserts, drinks, prices and available options at our two Montréal locations.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

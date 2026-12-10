@@ -15,12 +15,11 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
-      { title: "My O'Crêpe Account | O'Crêpe NDG" },
+      { title: "My O'Crêpe Account | O'Crêpe Montréal" },
       { name: "robots", content: "noindex" },
       {
         name: "description",
-        content:
-          "Your O'Crêpe NDG account: recent orders, rewards points, favourites and gift cards.",
+        content: "Manage your O'Crêpe account and view your order history.",
       },
       { property: "og:title", content: "My O'Crêpe Account" },
       { property: "og:description", content: "Recent orders, rewards, favourites and gift cards." },

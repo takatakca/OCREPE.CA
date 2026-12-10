@@ -29,17 +29,16 @@ export const Route = createFileRoute("/order")({
   },
   head: () => ({
     meta: [
-      { title: "Order Online | O'Crêpe NDG — Pickup & Delivery" },
+      { title: "Plan Your Order | O'Crêpe Montréal" },
       {
         name: "description",
         content:
-          "Build your O'Crêpe order from the Notre-Dame-de-Grâce menu: crêpes, waffles, cakes and cold beverages. Pickup or delivery from 6284 Av. Somerled.",
+          "Choose crêpes, waffles, cakes and cold beverages from the O'Crêpe menu for Notre-Dame-de-Grâce or Saint-Léonard.",
       },
-      { property: "og:title", content: "Order Online | O'Crêpe NDG" },
+      { property: "og:title", content: "Plan Your Order | O'Crêpe Montréal" },
       {
         property: "og:description",
-        content:
-          "Search the O'Crêpe NDG menu by text or voice, build your order and continue by phone or app.",
+        content: "Explore the menu and call O'Crêpe to confirm your order.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/order") },
@@ -242,7 +241,7 @@ function OrderPage() {
         {!query && popular.length > 0 && (
           <section className="mt-4">
             <h2 className="font-display text-xl uppercase leading-none text-muted-foreground sm:text-2xl">
-              {t("Most ordered at NDG", "Les plus commandés à NDG")}
+              {t("Menu highlights", "Sélection du menu", "Selección del menú")}
             </h2>
             <ul className="no-scrollbar mt-2 flex gap-2 overflow-x-auto pb-1">
               {popular.map((item) => (

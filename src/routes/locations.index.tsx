@@ -45,8 +45,9 @@ function LocationsPage() {
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
-            `${openLocations.length} open, ${comingSoonLocations.length} coming soon, ${pastLocations.length} part of our story.`,
-            `${openLocations.length} ouverts, ${comingSoonLocations.length} bientôt ouverts, ${pastLocations.length} dans notre histoire.`,
+            "Find the address and daily hours for your Montréal location.",
+            "Trouvez l’adresse et les heures d’ouverture de votre succursale à Montréal.",
+            "Consulta la dirección y el horario de tu sucursal en Montreal.",
           )}
         </p>
 
