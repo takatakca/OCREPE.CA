@@ -221,7 +221,9 @@ describe("site slot -> Clover item map", () => {
       expect(item.compareAtPrice).toBeNull();
       expect(item.modifierGroups?.length).toBe(siteGroupsFor(cloverSnapshot, clover.id).length);
       if (cloverPhotoIds.includes(clover.id)) {
-        expect(item.image).toBe(brandMenuPhotos[clover.id] ?? `/menu/clover/${clover.id}-1200.webp`);
+        expect(item.image).toBe(
+          brandMenuPhotos[clover.id] ?? `/menu/clover/${clover.id}-1200.webp`,
+        );
       }
     }
     for (const [cloverId, image] of Object.entries(brandMenuPhotos)) {
