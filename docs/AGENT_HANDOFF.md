@@ -1,6 +1,6 @@
 # AGENT_HANDOFF — O'Crêpe (ocrepe.ca)
 
-Dernière mise à jour : **2026-12-10 17 h 06 HNE (America/Toronto)**  
+Dernière mise à jour : **2026-12-10 17 h 14 HNE (America/Toronto)**  
 Dépôt : `takatakca/OCREPE.CA` · Branche : `taktak/clone-pppmtl` · PR [#3](https://github.com/takatakca/OCREPE.CA/pull/3), brouillon, non fusionnée.
 
 ## État d'exécution
@@ -10,11 +10,11 @@ Dépôt : `takatakca/OCREPE.CA` · Branche : `taktak/clone-pppmtl` · PR [#3](ht
 ## Branche et CI
 
 - La PR #3 clone la base de l'application PPP pour l'isoler en une seule marque O'Crêpe. Elle reste en brouillon et son contenu doit être validé avant merge.
-- SHA évalué après le nettoyage documentaire et les notes de vérification : `96c46b850d31ae725473c0612aaf6cf9a5972dd2`.
-- CI finale [run 48658661585](https://github.com/takatakca/OCREPE.CA/actions/runs/48658661585), événement `pull_request`, completed/success sur ce SHA exact.
+- SHA évalué après la correction de la distinction photos Clover / photos publiques O'Crêpe et le dernier ajustement mobile/contraste : `27fa8eb29f4e4aa202d8f447934fc14e9a84c3b0`.
+- CI finale [run 48659838669 (#26)](https://github.com/takatakca/OCREPE.CA/actions/runs/48659838669), événement `pull_request`, completed/success sur ce SHA exact.
 - Job qualité : installation Bun, build Nitro Node, TypeScript, ESLint et suite de tests tous verts.
 - Job PostgreSQL : migrations 0001–0004, rôle limité, tenant isolation, paiements atomiques, leases/outbox et tests de commandes durables/dispatch sur PostgreSQL 16 éphémère tous verts.
-- Les modifications documentaires sont toutes incluses dans le SHA testé; le run #15 a terminé vert. Un run vert sur la branche n'est pas une preuve de production.
+- Le test Clover distingue maintenant les photos de base du catalogue (`menuItems`) des quatre overrides réservés aux articles publics O'Crêpe (`publicMenuItems`), et vérifie la présence des actifs. Le commit `27fa8eb2` ajoute aussi l'ajustement mobile/contraste et la vérification des deux sources d'images. Le run #26 est vert. Un run vert sur la branche n'est pas une preuve de production.
 
 ## Notes maîtresses à lire avant toute action
 

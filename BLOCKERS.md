@@ -1,12 +1,12 @@
 # BLOCKERS — O'Crêpe (ocrepe.ca)
 
 Un blocage = ce qui bloque, qui peut débloquer, ce que le site fait en attendant.
-Mis à jour : **2026-12-10 17 h 06 HNE (America/Toronto)** — ChatGPT. Les constats antérieurs restent conservés comme historique daté; voir `docs/AGENT_HANDOFF.md` pour la passe actuelle.
+Mis à jour : **2026-12-10 17 h 14 HNE (America/Toronto)** — ChatGPT. Les constats antérieurs restent conservés comme historique daté; voir `docs/AGENT_HANDOFF.md` pour la passe actuelle.
 
-## Vérification de cette passe — 2026-12-10 17 h 04 HNE
+## Vérification de cette passe — 2026-12-10 17 h 14 HNE
 
-- PR #3 reste draft/non fusionnée. CI finale #48658661585 est passée sur le SHA `96c46b850d31ae725473c0612aaf6cf9a5972dd2`, avec les deux jobs qualité et PostgreSQL 16 verts (build, TypeScript, lint, tests, migrations 0001–0004, isolation et commandes durables).
-- Le site public `https://ocrepe.ca/` montre encore « Notre nouveau site arrive bientôt » et le renvoi ON2GO (lecture publique du 2026-12-10). L'historique de sonde HTTP du même jour rapporte HTTPS 200 sur la page de transition et `/healthz` 404. Aucun SHA de serveur applicatif n'est disponible; statut NON LIVE.
+- PR #3 reste draft/non fusionnée. CI finale [#26 / 48659838669](https://github.com/takatakca/OCREPE.CA/actions/runs/48659838669) SUCCESS sur le SHA `27fa8eb29f4e4aa202d8f447934fc14e9a84c3b0`, avec les deux jobs qualité/build/tests et PostgreSQL 16 verts (migrations 0001–0004, isolation et commandes durables).
+- Vérification publique fraîche du 2026-12-10 : `https://ocrepe.ca/` affiche toujours « Notre nouveau site arrive bientôt » et le lien « Voir le menu et commander » vers ON2GO. Aucun SHA d'application servi n'est établi. L'historique de sonde HTTP du même jour rapporte HTTPS 200 sur la page de transition et `/healthz` 404. Aucun SHA de serveur applicatif n'est disponible; statut NON LIVE.
 - La cible Coolify, l'intégrité applicative du VPS et la base de données de production n'ont pas été vérifiées avec un accès propriétaire. Aucun déploiement n'a été exécuté.
 - La documentation PPP importée a été identifiée et marquée comme historique/non applicable; le guide Clover et les documents de pilotage sont maintenant propres à O'Crêpe.
 

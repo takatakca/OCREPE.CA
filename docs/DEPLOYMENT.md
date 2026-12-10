@@ -1,13 +1,13 @@
 # O'Crêpe — déploiement et vérification
 
-Mise à jour : **2026-12-10 16 h 53 HNE (America/Toronto)**.
+Mise à jour : **2026-12-10 17 h 14 HNE (America/Toronto)**.
 
 ## État actuel : aucun déploiement vérifié
 
 - Domaine : `https://ocrepe.ca/` affiche toujours « Notre nouveau site arrive bientôt » et un renvoi vers ON2GO (lecture publique du 10 décembre 2026).
 - `/healthz` : une vérification réseau directe consignée dans WORKLOG/BLOCKERS le 10 décembre indique 404; le lecteur web de cette session n'a pas pu ouvrir cet endpoint. Aucun runtime SHA n'est établi.
 - Le VPS et Coolify ont des notes de restauration antérieures, mais aucun accès propriétaire ni preuve de l'intégrité de l'application, des données restaurées ou de la ressource O'Crêpe réelle n'est disponible ici.
-- PR #3 est une branche draft, pas un déploiement. CI #48592760394 verte sur le SHA `72fcc724a844d42d8304c4236667538573fece30` ne change pas ce statut.
+- PR #3 est une branche draft, pas un déploiement. CI #26 / 48659838669 verte sur le SHA `27fa8eb29f4e4aa202d8f447934fc14e9a84c3b0` ne change pas ce statut : aucune application n'est confirmée en production.
 
 **Ne jamais utiliser les identifiants, domaines, UUID Coolify, variables `PPPMTL_*` ou secrets d'un autre site du dépôt modèle PPP.** La cible de production O'Crêpe doit être identifiée par Matt/propriétaire VPS. L'URL `ocrepe.ca` ne suffit pas à prouver que la ressource Coolify qui la sert est connue.
 

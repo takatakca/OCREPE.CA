@@ -1,6 +1,6 @@
 # O'Crêpe — file priorisée des travaux
 
-Mise à jour : **2026-12-10 16 h 53 HNE (America/Toronto)**. Source de vérité : issues/PR du dépôt OCREPE.CA, BLOCKERS.md, WORKLOG.md et docs/AGENT_HANDOFF.md. Les anciens numéros d'issues PPP (#5, #6, #13, etc.) ne désignent pas des tickets O'Crêpe et ne doivent pas être utilisés comme références.
+Mise à jour : **2026-12-10 17 h 14 HNE (America/Toronto)**. Source de vérité : issues/PR du dépôt OCREPE.CA, BLOCKERS.md, WORKLOG.md et docs/AGENT_HANDOFF.md. Les anciens numéros d'issues PPP (#5, #6, #13, etc.) ne désignent pas des tickets O'Crêpe et ne doivent pas être utilisés comme références.
 
 ## P0 — avant fusion ou mise en production
 
@@ -15,7 +15,7 @@ Mise à jour : **2026-12-10 16 h 53 HNE (America/Toronto)**. Source de vérité 
 ## P1 — travaux techniques réalisables sans action propriétaire
 
 1. Corriger les documents hérités PPP, les identifiants par défaut et les exemples d'environnement pour qu'ils parlent d'O'Crêpe.
-2. Exécuter la CI sur le dernier SHA après les mises à jour documentaires; conserver les preuves exactes de run, SHA et jobs.
+2. CI exécutée sur le dernier code vérifié : run #26 / 48659838669, SUCCESS sur le SHA `27fa8eb29f4e4aa202d8f447934fc14e9a84c3b0` (build, TypeScript, lint, tests, PostgreSQL 16). Refaire la vérification si la branche reçoit un nouveau commit.
 3. Réviser le contenu produit et les pages générées afin d'assurer une marque unique, l'absence de contenu PPP/pizza/poulet/Hochelaga et l'absence de fausses promotions, de faux avis ou de liens non vérifiés.
 4. Réaliser une QA visuelle locale desktop/mobile et accessibilité sans passer de commande; documenter toute limite.
 5. Après l'accord de Matt sur la cible et la procédure réversible, seulement alors vérifier le déploiement et le SHA public, puis faire un contrôle fonctionnel sans paiement ni ordre réel.
@@ -30,7 +30,7 @@ Mise à jour : **2026-12-10 16 h 53 HNE (America/Toronto)**. Source de vérité 
 
 - Application clonée avec les données O'Crêpe; 10 articles; deux cuisines.
 - Alertes anti-fraude et garde-fous de marque.
-- CI du 10 décembre : run 48592760394, deux jobs réussis sur `72fcc724a844d42d8304c4236667538573fece30`.
+- CI finale de la branche : run #26 / 48659838669, deux jobs réussis sur `27fa8eb29f4e4aa202d8f447934fc14e9a84c3b0`.
 - Lien public vérifié : le domaine affiche encore la page « nouveau site bientôt ». PR #3 est toujours draft/non fusionnée.
 
 Aucune action de paiement, achat, commande réelle, SMS, e-mail, suppression de données, modification de compte ou déploiement n'est autorisée par cette file.
