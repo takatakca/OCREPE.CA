@@ -1,6 +1,6 @@
 # AGENT_HANDOFF — O'Crêpe (ocrepe.ca)
 
-Dernière mise à jour : **2026-12-10 16 h 53 HNE (America/Toronto)**  
+Dernière mise à jour : **2026-12-10 17 h 04 HNE (America/Toronto)**  
 Dépôt : `takatakca/OCREPE.CA` · Branche : `taktak/clone-pppmtl` · PR [#3](https://github.com/takatakca/OCREPE.CA/pull/3), brouillon, non fusionnée.
 
 ## État d'exécution
@@ -10,11 +10,11 @@ Dépôt : `takatakca/OCREPE.CA` · Branche : `taktak/clone-pppmtl` · PR [#3](ht
 ## Branche et CI
 
 - La PR #3 clone la base de l'application PPP pour l'isoler en une seule marque O'Crêpe. Elle reste en brouillon et son contenu doit être validé avant merge.
-- SHA de code évalué avant les mises à jour documentaires : `72fcc724a844d42d8304c4236667538573fece30`.
-- CI [run 48592760394](https://github.com/takatakca/OCREPE.CA/actions/runs/48592760394), événement `pull_request`, completed/success sur ce SHA exact.
+- SHA complet évalué après les mises à jour documentaires : `0deccf6f68dbaf065aa58923f106044f83fca8b3`.
+- CI finale [run 48658210669](https://github.com/takatakca/OCREPE.CA/actions/runs/48658210669), événement `pull_request`, completed/success sur ce SHA exact.
 - Job qualité : installation Bun, build Nitro Node, TypeScript, ESLint et suite de tests tous verts.
 - Job PostgreSQL : migrations 0001–0004, rôle limité, tenant isolation, paiements atomiques, leases/outbox et tests de commandes durables/dispatch sur PostgreSQL 16 éphémère tous verts.
-- Les modifications documentaires de cette passe sont faites sur la même branche; relancer et lire la CI après le dernier commit documentaire avant de conclure. Un run vert sur la branche n'est pas une preuve de production.
+- Les modifications documentaires sont toutes incluses dans le SHA testé; le run #15 a terminé vert. Un run vert sur la branche n'est pas une preuve de production.
 
 ## Notes maîtresses à lire avant toute action
 
