@@ -8,8 +8,8 @@ Dépôt : [takatakca/OCREPE.CA](https://github.com/takatakca/OCREPE.CA) · Branc
 **NON LIVE — NON TERMINÉ.** Le code de la nouvelle application est sur une branche de PR brouillon. Il n'est ni fusionné dans `main`, ni confirmé comme déployé sur le domaine. Ne pas annoncer « prêt à commander » ou « en production ».
 
 - Production observée : [ocrepe.ca](https://ocrepe.ca/) affiche encore « Notre nouveau site arrive bientôt » et un lien vers ON2GO (vérifié par lecture publique le 10 décembre 2026). Une vérification directe antérieure le 10 décembre rapporte HTTPS 200 sur cette page de transition et `/healthz = 404`; le lecteur web de cette session n'a pas pu ouvrir `/healthz`. Aucun SHA de runtime n'est prouvé.
-- Source applicative : PR #3 ouverte, **draft**, non fusionnée, tête `72fcc724a844d42d8304c4236667538573fece30`.
-- CI : [run 48592760394](https://github.com/takatakca/OCREPE.CA/actions/runs/48592760394), événement `pull_request`, terminé `success` sur le SHA exact. Les deux jobs ont réussi : TypeScript/lint/tests/build Nitro; PostgreSQL 16 migrations/RLS/paiements atomiques/leases/tests durables. C'est une preuve CI, pas une preuve de staging ou de production.
+- Source applicative : PR #3 ouverte, **draft**, non fusionnée, dernier SHA applicatif testé `0deccf6f68dbaf065aa58923f106044f83fca8b3`.
+- CI finale de la passe documentaire : [run 48658210669](https://github.com/takatakca/OCREPE.CA/actions/runs/48658210669), événement `pull_request`, terminé `success` sur le SHA exact `0deccf6f68dbaf065aa58923f106044f83fca8b3`. Les deux jobs ont réussi : TypeScript/lint/tests/build Nitro; PostgreSQL 16 migrations 0001–0004, rôle limité, RLS/paiements atomiques/leases et tests de commandes durables/dispatch. C'est une preuve CI, pas une preuve de staging ou de production.
 - Audit local rapporté dans WORKLOG/AGENT_HANDOFF (10 décembre, 12 h HNE) : 23 routes HTML en 200, 56 ressources statiques sans erreur; navigation et éléments vides corrigés; tsc, lint, tests et build réussis. Non reproduit dans cette session et non assimilé à un test public.
 - Données codées : O'Crêpe seul, deux cuisines (NDG 6284 av. Somerled; Saint-Léonard 5839 rue Jean-Talon E), 11 h–23 h, téléphone 450-999-4999, dix articles du menu O'Crêpe, liens d'applis désactivés. Ces données restent soumises aux confirmations listées dans BLOCKERS.md.
 
@@ -17,7 +17,7 @@ Dépôt : [takatakca/OCREPE.CA](https://github.com/takatakca/OCREPE.CA) · Branc
 
 Le clone applicatif TanStack Start / React / Nitro comprend accueil, menu, commande, paiement Clover Hosted Checkout, compte, aide, emplacements, métadonnées SEO et contrôles de sécurité. Le tenant serveur par défaut est `ocrepe`; le schéma SQL garde le nom historique `ppp`. La configuration Clover vérifie la présence de `DATABASE_URL`, du jeton REST, du marchand, de la clé Hosted Checkout et du secret webhook avant d'autoriser un paiement en production. Le dépôt ne contient pas de valeurs de production dans `.env.example`.
 
-Le dernier run CI prouve le build et les tests sur une base PostgreSQL jetable CI. Il ne prouve pas qu'une base O'Crêpe réelle existe, que les migrations ont été appliquées en production, qu'une sauvegarde existe, que Coolify sert le bon SHA ou que les clés du marchand sont configurées.
+Le run CI #15 prouve le build et les tests sur une base PostgreSQL jetable CI. Il ne prouve pas qu'une base O'Crêpe réelle existe, que les migrations ont été appliquées en production, qu'une sauvegarde existe, que Coolify sert le bon SHA ou que les clés du marchand sont configurées.
 
 ## Garde-fous maintenus
 
