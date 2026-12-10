@@ -1,7 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { menuItems } from "@/data/menu";
 import { resetCloverCachesForTests } from "@/lib/integration/providers/clover/api.server";
-import { defaultSelections, toggleChoice } from "@/lib/modifiers";
 import { resetIdempotencyForTests } from "@/lib/orders/idempotency";
 import { createOrder, submitOrder, validateOrder } from "@/lib/orders/order-service";
 import { getOrder, resetOrderStoreForTests } from "@/lib/orders/order-store.server";
@@ -13,24 +11,15 @@ import {
   retryInteracKitchen,
 } from "../interac.server";
 
-const PITA = "pita-wrap-mixte-shish-taouk-shawarma";
-
-function pitaCombo() {
-  const groups = menuItems.find((i) => i.id === PITA)!.modifierGroups!;
-  const group = (label: RegExp) => groups.find((g) => label.test(g.labelFr))!;
-  const pick = (label: RegExp, choice: RegExp) =>
-    group(label).choices.find((c) => choice.test(c.labelFr))!.id;
-  let s = defaultSelections(groups);
-  s = toggleChoice(s, group(/^Choix pita/), pick(/^Choix pita/, /^pita$/i));
-  s = toggleChoice(s, group(/^Sauce incluse/), pick(/^Sauce incluse/, /ail/i));
-  s = toggleChoice(s, group(/^Trio/), pick(/^Trio/, /^petite frite \+ pepsi$/i));
-  return s;
-}
+const crepeOptions = {
+  YY8JDRMXJ8M0R: "coulis-chocolat",
+  "78K7EG5T4BDXC": "extra-coulis-chocolat",
+};
 
 const request = (over: Record<string, unknown> = {}) => ({
   locationId: "loc-ndg-somerled",
   orderType: "PICKUP" as const,
-  lines: [{ itemId: PITA, quantity: 2, notes: "", selections: pitaCombo() }],
+  lines: [{ itemId: "crepe", quantity: 2, notes: "", selections: { ...crepeOptions } }],
   customer: {
     customerId: null,
     takatakCustomerId: null,
@@ -133,14 +122,14 @@ describe("Interac e-Transfer (manual)", () => {
     });
     expect(order.paymentUrl ?? null).toBeNull();
     expect(calls.some((c) => c.url.includes("/checkouts"))).toBe(false);
-    // 2 × pita combo ($13.49) + taxes on $26.98 + $3.00 tip.
-    expect(order.subtotal).toBe(2698);
+    // 2 × crêpe ($10.00 + $1.67 extra coulis) + taxes on $23.34 + $3.00 tip.
+    expect(order.subtotal).toBe(2334);
     expect(order.interac!.amount).toBe(order.total);
-    expect(order.total).toBe(2698 + (order.tax ?? 0) + 300);
+    expect(order.total).toBe(2334 + (order.tax ?? 0) + 300);
     expect(order.interac!.lines).toEqual([
       expect.objectContaining({
-        name: "2 × Pita / Wrap Mixte — Shish Taouk & Shawarma",
-        price: 2698,
+        name: "2 × Crêpe",
+        price: 2334,
       }),
       { name: "Pourboire / Tip", price: 300 },
     ]);
@@ -170,7 +159,7 @@ describe("Interac e-Transfer (manual)", () => {
     expect(createBody.title).toMatch(/^🌐 Site web · OCR-[A-Z0-9]{5} · Marie · INTERAC$/);
     expect(createBody.note).toContain("PAYÉ EN LIGNE / PAID ONLINE (Interac");
     const lines = JSON.parse(calls.find((c) => c.url.includes("bulk_line_items"))!.body!);
-    expect(lines.items.map((l: { price: number }) => l.price)).toEqual([2698, 300]);
+    expect(lines.items.map((l: { price: number }) => l.price)).toEqual([2334, 300]);
     expect(prints()).toHaveLength(1);
     expect(getOrder(order.id)).toMatchObject({
       paymentStatus: "PAID",

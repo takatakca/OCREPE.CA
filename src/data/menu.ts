@@ -206,5 +206,5 @@ export function categoryById(id: string) {
 }
 
 export function itemsInCategory(categoryId: string) {
-  return menuItems.filter((i) => i.categoryId === categoryId);
+  return publicMenuItems.filter((i) => i.categoryId === categoryId);
 }

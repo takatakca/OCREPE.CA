@@ -180,7 +180,17 @@ export function LocationsSection() {
               <p className="flex items-center justify-center border border-dashed border-border px-5 py-3.5 text-center text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground">
                 {store.lifecycleStatus === "coming_soon"
                   ? t("Opening soon", "Ouverture bientôt")
-                  : t("This location is closed", "Cet emplacement est fermé")}
+                  : store.lifecycleStatus === "open"
+                    ? t(
+                        "Call for the menu",
+                        "Appelez pour connaître le menu",
+                        "Llama para consultar el menú",
+                      )
+                    : t(
+                        "This location is closed",
+                        "Cet emplacement est fermé",
+                        "Esta sucursal está cerrada",
+                      )}
               </p>
             )}
             <a

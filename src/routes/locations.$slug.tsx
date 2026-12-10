@@ -7,7 +7,13 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
-import { canOrder, locationBySlug, locationSocial, restaurantLocations } from "@/config/locations";
+import {
+  canOrder,
+  dailyHours,
+  locationBySlug,
+  locationSocial,
+  restaurantLocations,
+} from "@/config/locations";
 import { marketplacePlatforms } from "@/config/external-presence";
 import { canonicalUrl } from "@/config/site";
 
@@ -19,6 +25,7 @@ export const Route = createFileRoute("/locations/$slug")({
   },
   head: ({ loaderData }) => {
     const loc = loaderData ?? restaurantLocations[0]!;
+    const hours = dailyHours(loc);
     return {
       meta: [
         { title: loc.seo.titleEn },
@@ -48,6 +55,22 @@ export const Route = createFileRoute("/locations/$slug")({
                     postalCode: loc.postalCode ?? undefined,
                     addressCountry: "CA",
                   },
+                  openingHoursSpecification: hours
+                    ? {
+                        "@type": "OpeningHoursSpecification",
+                        dayOfWeek: [
+                          "Monday",
+                          "Tuesday",
+                          "Wednesday",
+                          "Thursday",
+                          "Friday",
+                          "Saturday",
+                          "Sunday",
+                        ],
+                        opens: hours.opens,
+                        closes: hours.closes,
+                      }
+                    : undefined,
                   hasMap: loc.google.listingUrl ?? loc.google.directionsUrl ?? undefined,
                 }),
               },
@@ -63,6 +86,7 @@ function LocationDetailPage() {
   const { t, openOrderSheet } = usePPP();
   const social = locationSocial(loc);
   const orderable = canOrder(loc);
+  const hours = dailyHours(loc);
   const isClosed = loc.lifecycleStatus === "closed" || loc.lifecycleStatus === "temporarily_closed";
   const isComingSoon = loc.lifecycleStatus === "coming_soon";
   const marketplaces = [
@@ -81,7 +105,7 @@ function LocationDetailPage() {
           to="/locations"
           className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
         >
-          ← {t("All locations", "Tous les emplacements")}
+          ← {t("All locations", "Tous les emplacements", "Todas las sucursales")}
         </Link>
 
         <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
@@ -106,7 +130,7 @@ function LocationDetailPage() {
               ? t("Closed", "Fermé")
               : isComingSoon
                 ? t("Coming soon", "Bientôt ouvert")
-                : t("Open", "Ouvert")}
+                : t("Location", "Succursale", "Sucursal")}
           </span>
         </div>
 
@@ -165,10 +189,18 @@ function LocationDetailPage() {
 
             <p className="mt-4 text-sm text-muted-foreground">
               {loc.statusNote ??
-                t(
-                  "Hours not confirmed for this location yet.",
-                  "Heures non confirmées pour cet emplacement.",
-                )}
+                (hours ? (
+                  <>
+                    {t("Every day", "Tous les jours", "Todos los días")} · {hours.opens}–
+                    {hours.closes}
+                  </>
+                ) : (
+                  t(
+                    "Call for hours.",
+                    "Appelez pour connaître les horaires.",
+                    "Llama para consultar el horario.",
+                  )
+                ))}
             </p>
 
             <div className="mt-5 grid gap-2 sm:grid-cols-2">
@@ -194,15 +226,19 @@ function LocationDetailPage() {
                   rel="noreferrer"
                   className="flex items-center justify-center gap-2 border border-border px-5 py-3.5 font-display text-lg uppercase leading-none focus-ppp hover:border-primary"
                 >
-                  {t("Directions", "Itinéraire")}
+                  {t("Directions", "Itinéraire", "Cómo llegar")}
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}
             </div>
 
-            {!isClosed && marketplaces.length === 0 && (
+            {!orderable && loc.lifecycleStatus === "open" && marketplaces.length === 0 && (
               <p className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">
-                {t("O'Crêpe Direct only", "O'Crêpe Direct seulement")}
+                {t(
+                  "Call for the menu. Online ordering is unavailable here.",
+                  "Appelez pour connaître le menu. La commande en ligne est indisponible ici.",
+                  "Llama para consultar el menú. Los pedidos en línea no están disponibles aquí.",
+                )}
               </p>
             )}
 

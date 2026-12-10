@@ -4,9 +4,7 @@
  */
 import { randomUUID } from "node:crypto";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { menuItems } from "@/data/menu";
 import { resetCloverCachesForTests } from "@/lib/integration/providers/clover/api.server";
-import { defaultSelections, toggleChoice } from "@/lib/modifiers";
 import { resetIdempotencyForTests } from "@/lib/orders/idempotency";
 import { createOrder, submitOrder, validateOrder } from "@/lib/orders/order-service";
 import { resetOrderStoreForTests } from "@/lib/orders/order-store.server";
@@ -14,24 +12,15 @@ import { closePppDatabaseForTests } from "@/lib/orders/database.server";
 import { loadDurableOrder } from "@/lib/orders/durable-orders.server";
 import { markInteracPaid, markInteracRequested } from "../interac.server";
 
-const PITA = "pita-wrap-mixte-shish-taouk-shawarma";
-
-function pitaCombo() {
-  const groups = menuItems.find((i) => i.id === PITA)!.modifierGroups!;
-  const group = (label: RegExp) => groups.find((g) => label.test(g.labelFr))!;
-  const pick = (label: RegExp, choice: RegExp) =>
-    group(label).choices.find((c) => choice.test(c.labelFr))!.id;
-  let s = defaultSelections(groups);
-  s = toggleChoice(s, group(/^Choix pita/), pick(/^Choix pita/, /^pita$/i));
-  s = toggleChoice(s, group(/^Sauce incluse/), pick(/^Sauce incluse/, /ail/i));
-  s = toggleChoice(s, group(/^Trio/), pick(/^Trio/, /^petite frite \+ pepsi$/i));
-  return s;
-}
+const crepeOptions = {
+  YY8JDRMXJ8M0R: "coulis-chocolat",
+  "78K7EG5T4BDXC": "extra-coulis-chocolat",
+};
 
 const request = (over: Record<string, unknown> = {}) => ({
   locationId: "loc-ndg-somerled",
   orderType: "PICKUP" as const,
-  lines: [{ itemId: PITA, quantity: 2, notes: "", selections: pitaCombo() }],
+  lines: [{ itemId: "crepe", quantity: 2, notes: "", selections: { ...crepeOptions } }],
   customer: {
     customerId: null,
     takatakCustomerId: null,

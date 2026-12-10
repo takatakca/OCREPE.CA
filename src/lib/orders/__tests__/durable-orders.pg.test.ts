@@ -5,11 +5,9 @@
  */
 import { createHmac, randomUUID } from "node:crypto";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { menuItems } from "@/data/menu";
 import { resetWebhookReplayForTests } from "@/lib/integration/core/webhook-security";
 import { resetCloverCachesForTests } from "@/lib/integration/providers/clover/api.server";
 import { handleCloverHostedCheckoutWebhook } from "@/lib/integration/providers/clover/webhook";
-import { defaultSelections, toggleChoice } from "@/lib/modifiers";
 import { closePppDatabaseForTests, pppDatabasePool, pppTenantId } from "../database.server";
 import { loadDurableOrder, runCloverFulfillment } from "../durable-orders.server";
 import { resetIdempotencyForTests } from "../idempotency";
@@ -24,19 +22,10 @@ import { resetOrderStoreForTests } from "../order-store.server";
 import { withPppTenantTransaction } from "../postgres-transactions.server";
 
 const databaseUrl = process.env["PPP_TEST_DATABASE_URL"];
-const PITA = "pita-wrap-mixte-shish-taouk-shawarma";
-
-function pitaCombo() {
-  const groups = menuItems.find((i) => i.id === PITA)!.modifierGroups!;
-  const group = (label: RegExp) => groups.find((g) => label.test(g.labelFr))!;
-  const pick = (label: RegExp, choice: RegExp) =>
-    group(label).choices.find((c) => choice.test(c.labelFr))!.id;
-  let s = defaultSelections(groups);
-  s = toggleChoice(s, group(/^Choix pita/), pick(/^Choix pita/, /^pita$/i));
-  s = toggleChoice(s, group(/^Sauce incluse/), pick(/^Sauce incluse/, /ail/i));
-  s = toggleChoice(s, group(/^Trio/), pick(/^Trio/, /^petite frite \+ pepsi$/i));
-  return s;
-}
+const crepeOptions = {
+  YY8JDRMXJ8M0R: "coulis-chocolat",
+  "78K7EG5T4BDXC": "extra-coulis-chocolat",
+};
 
 /** A restart: this process forgets every order, idempotency claim and webhook delivery. */
 function restart() {
@@ -128,7 +117,7 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
     const created = createOrder({
       locationId: "loc-ndg-somerled",
       orderType: "PICKUP",
-      lines: [{ itemId: PITA, quantity: 1, notes: "", selections: pitaCombo() }],
+      lines: [{ itemId: "crepe", quantity: 1, notes: "", selections: { ...crepeOptions } }],
       customer: {
         customerId: null,
         takatakCustomerId: null,
@@ -243,7 +232,7 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
     const created = createOrder({
       locationId: "loc-ndg-somerled",
       orderType: "PICKUP",
-      lines: [{ itemId: PITA, quantity: 1, notes: "", selections: pitaCombo() }],
+      lines: [{ itemId: "crepe", quantity: 1, notes: "", selections: { ...crepeOptions } }],
       customer: verifiedCheckoutCustomer(
         {
           customerId: null,

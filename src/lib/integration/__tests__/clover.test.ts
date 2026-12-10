@@ -547,6 +547,10 @@ describe("universal menu from Clover", () => {
 });
 
 describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
+  const crepeOptions = {
+    YY8JDRMXJ8M0R: "coulis-chocolat",
+    "78K7EG5T4BDXC": "extra-coulis-chocolat",
+  };
   const calls: Array<{ url: string; init: RequestInit | undefined }> = [];
   let printed = 0;
   let title = "";
@@ -617,7 +621,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const created = createOrder({
       locationId: "loc-ndg-somerled",
       orderType: "PICKUP",
-      lines: [{ itemId: PITA, quantity: 1, notes: "", selections: pitaCombo() }],
+      lines: [{ itemId: "crepe", quantity: 1, notes: "", selections: { ...crepeOptions } }],
       customer: {
         customerId: null,
         takatakCustomerId: null,
@@ -644,7 +648,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     expect(headers["X-Clover-Merchant-Id"]).toBe("MTEST");
     expect(headers["Authorization"]).toBe("Bearer priv_test");
     const sent = JSON.parse(String(checkoutCall.init!.body));
-    expect(sent.shoppingCart.lineItems[0].price).toBe(1349);
+    expect(sent.shoppingCart.lineItems[0].price).toBe(1167);
     expect(sent.redirectUrls.success).toContain(`/orders/${created.data.id}?paid=1`);
 
     // Clover calls back: the order is paid; with a REST token the Clover order is titled and printed once.
@@ -689,7 +693,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const created = createOrder({
       locationId: "loc-ndg-somerled",
       orderType: "DELIVERY",
-      lines: [{ itemId: PITA, quantity: 1, notes: "", selections: pitaCombo() }],
+      lines: [{ itemId: "crepe", quantity: 1, notes: "", selections: { ...crepeOptions } }],
       customer: {
         customerId: null,
         takatakCustomerId: null,
@@ -708,15 +712,15 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     expect(submitted.ok).toBe(true);
     const sent = JSON.parse(String(calls.find((c) => c.url.includes("/checkouts"))!.init!.body));
     const [food, fee, tip] = sent.shoppingCart.lineItems;
-    expect(food).toMatchObject({ price: 1349, unitQty: 1 });
+    expect(food).toMatchObject({ price: 1167, unitQty: 1 });
     expect(fee).toMatchObject({ name: "Livraison / Delivery", price: 500, note: address });
     expect(fee.taxRates).toHaveLength(2);
     expect(tip).toEqual({ name: "Pourboire / Tip", price: 202, unitQty: 1 });
     expect(sent.customer.email).toBe("marie@example.com");
     // Taxes on food + delivery, never on the tip.
-    const taxes = taxesFor(1349 + 500, QUEBEC_TAX_RATES);
+    const taxes = taxesFor(1167 + 500, QUEBEC_TAX_RATES);
     if (submitted.ok) {
-      expect(submitted.data).toMatchObject({ tax: taxes, total: 1349 + 500 + taxes + 202 });
+      expect(submitted.data).toMatchObject({ tax: taxes, total: 1167 + 500 + taxes + 202 });
     }
 
     vi.stubEnv("CLOVER_API_TOKEN", "rest_test");
@@ -752,7 +756,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const created = createOrder({
       locationId: "loc-ndg-somerled",
       orderType: "DELIVERY",
-      lines: [{ itemId: PITA, quantity: 1, notes: "", selections: pitaCombo() }],
+      lines: [{ itemId: "crepe", quantity: 1, notes: "", selections: { ...crepeOptions } }],
       customer: {
         customerId: null,
         takatakCustomerId: null,
@@ -885,7 +889,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const created = createOrder({
       locationId: "loc-ndg-somerled",
       orderType: "PICKUP",
-      lines: [{ itemId: PITA, quantity: 1, notes: "", selections: pitaCombo() }],
+      lines: [{ itemId: "crepe", quantity: 1, notes: "", selections: { ...crepeOptions } }],
       customer: {
         customerId: null,
         takatakCustomerId: null,
@@ -940,7 +944,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const created = createOrder({
       locationId: "loc-ndg-somerled",
       orderType: "PICKUP",
-      lines: [{ itemId: PITA, quantity: 1, notes: "", selections: pitaCombo() }],
+      lines: [{ itemId: "crepe", quantity: 1, notes: "", selections: { ...crepeOptions } }],
       customer: {
         customerId: null,
         takatakCustomerId: null,

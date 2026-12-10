@@ -22,24 +22,25 @@ export function LocationSheet() {
     <div className="fixed inset-0 z-[80] flex items-end justify-center bg-background/80 backdrop-blur-sm sm:items-center">
       <div
         role="dialog"
-        aria-label={t("Choose a location", "Choisir un emplacement")}
+        aria-label={t("Choose a location", "Choisir un emplacement", "Elige una sucursal")}
         className="max-h-[90dvh] w-full max-w-lg overflow-y-auto surface-panel p-6 rise-in"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="font-display text-2xl uppercase">
-              {t("Your O'Crêpe", "Votre O'Crêpe")}
+              {t("Your O'Crêpe", "Votre O'Crêpe", "Tu O'Crêpe")}
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
               {t(
-                "Pick a restaurant and how you want your order.",
-                "Choisissez un restaurant et votre mode de commande.",
+                "Choose pickup or delivery for the NDG menu.",
+                "Choisissez la cueillette ou la livraison pour le menu de NDG.",
+                "Elige recogida o entrega para el menú de NDG.",
               )}
             </p>
           </div>
           <button
             onClick={closeLocationSheet}
-            aria-label={t("Close", "Fermer")}
+            aria-label={t("Close", "Fermer", "Cerrar")}
             className="rounded-lg border border-border p-2 focus-ppp"
           >
             <X className="h-4 w-4" />
@@ -50,18 +51,21 @@ export function LocationSheet() {
           {(["pickup", "delivery"] as const).map((m) => (
             <button
               key={m}
+              aria-pressed={mode === m}
               onClick={() => setMode(m)}
               className={`rounded-lg px-5 py-2 text-xs font-bold uppercase tracking-widest transition-colors focus-ppp ${
                 mode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground"
               }`}
             >
-              {m === "pickup" ? t("Pickup", "Cueillette") : t("Delivery", "Livraison")}
+              {m === "pickup"
+                ? t("Pickup", "Cueillette", "Recogida")
+                : t("Delivery", "Livraison", "Entrega")}
             </button>
           ))}
         </div>
 
         <LocationGroup
-          label={t("Open locations", "Emplacements ouverts")}
+          label={t("Locations", "Succursales", "Sucursales")}
           badgeClass="border-primary text-primary"
           locations={openLocations}
           selectedId={selected.id}
@@ -133,8 +137,8 @@ function LocationRow({
         selected ? "border-primary bg-card" : "border-border bg-card"
       }`}
     >
-      <button onClick={() => setSelectedLocationId(loc.id)} className="w-full text-left focus-ppp">
-        <div className="flex items-center justify-between gap-2">
+      <div className="w-full text-left">
+        <div className="flex items-center justify-between flex-wrap gap-2">
           <p className="font-display text-xl uppercase">{loc.neighborhood}</p>
           <span
             className={`border px-2 py-0.5 text-[0.55rem] font-bold uppercase tracking-widest ${badgeClass}`}
@@ -143,7 +147,9 @@ function LocationRow({
               ? t("Closed", "Fermé")
               : isComingSoon
                 ? t("Coming soon", "Bientôt")
-                : t("Open", "Ouvert")}
+                : orderable
+                  ? t("Menu", "Menu", "Menú")
+                  : t("Contact", "Contact", "Contacto")}
           </span>
         </div>
         <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
@@ -154,19 +160,39 @@ function LocationRow({
             <Phone className="h-4 w-4 text-primary" /> {loc.phone.display}
           </p>
         )}
-      </button>
+      </div>
+      {!orderable && loc.lifecycleStatus === "open" && (
+        <p className="mt-3 text-sm">
+          {t(
+            "Online ordering is unavailable here. Call for the menu.",
+            "La commande en ligne est indisponible ici. Appelez pour connaître le menu.",
+            "Los pedidos en línea no están disponibles aquí. Llama para consultar el menú.",
+          )}
+        </p>
+      )}
 
-      <div className="mt-3 flex gap-2">
-        {orderable ? (
+      <div className="mt-3 flex flex-wrap gap-2">
+        {loc.lifecycleStatus === "open" ? (
           <>
-            <Link
-              to="/locations/$slug"
-              params={{ slug: loc.slug }}
-              onClick={closeLocationSheet}
-              className="flex-1 bg-primary px-3 py-2 text-center text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp"
-            >
-              {t("Order", "Commander")}
-            </Link>
+            {orderable ? (
+              <Link
+                to="/order"
+                onClick={() => {
+                  setSelectedLocationId(loc.id);
+                  closeLocationSheet();
+                }}
+                className="flex-1 bg-primary px-3 py-2 text-center text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp"
+              >
+                {t("NDG menu", "Menu NDG", "Menú NDG")}
+              </Link>
+            ) : loc.phone ? (
+              <a
+                href={`tel:${loc.phone.e164}`}
+                className="flex-1 border border-border px-3 py-2 text-center text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
+              >
+                {t("Call", "Appeler", "Llamar")}
+              </a>
+            ) : null}
             {loc.google.directionsUrl && (
               <a
                 href={loc.google.directionsUrl}
@@ -174,7 +200,7 @@ function LocationRow({
                 rel="noreferrer"
                 className="flex-1 border border-border px-3 py-2 text-center text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
               >
-                {t("Directions", "Itinéraire")}
+                {t("Directions", "Itinéraire", "Cómo llegar")}
               </a>
             )}
           </>

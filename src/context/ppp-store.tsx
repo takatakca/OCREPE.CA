@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { locations, type Lang, type OrderMode } from "@/data/menu";
-import { NDG_LOCATION_ID, locationById, restaurantLocations } from "@/config/locations";
+import { canOrder, NDG_LOCATION_ID, locationById, restaurantLocations } from "@/config/locations";
 import { track } from "@/lib/analytics";
 import {
   canAddCartLine,
@@ -153,16 +153,14 @@ export function PPPProvider({ children }: { children: ReactNode }) {
         if (stored.preferredLanguage && !isLang(stored.preferredLanguage)) {
           delete stored.preferredLanguage;
         }
-        // Drop stale location ids from earlier location records.
-        if (stored.locationId && !locations.some((l) => l.id === stored.locationId)) {
-          stored.locationId = defaults.locationId;
-        }
-        if (
-          stored.selectedLocationId &&
-          !restaurantLocations.some((l) => l.id === stored.selectedLocationId)
-        ) {
-          stored.selectedLocationId = defaults.selectedLocationId;
-        }
+        // A saved storefront must never identify a different kitchen from the cart.
+        const savedLocation = stored.locationId && locationById(stored.locationId);
+        const validLocation =
+          savedLocation &&
+          canOrder(savedLocation) &&
+          locations.some((l) => l.id === savedLocation.id);
+        stored.locationId = validLocation ? savedLocation.id : defaults.locationId;
+        stored.selectedLocationId = stored.locationId ?? defaults.selectedLocationId;
         // Always reconcile historical localStorage against today's Clover-backed catalog.
         // Tell the guest when obsolete items/options/prices changed instead of hiding it.
         if (stored.cart !== undefined) {
@@ -207,12 +205,16 @@ export function PPPProvider({ children }: { children: ReactNode }) {
       setPreferredLanguage: (lang) => persist({ ...state, lang, preferredLanguage: lang }),
       tr: (key) => translate(state.lang, key),
       setLocationId: (locationId) => {
-        track("location_selected", { locationId });
-        persist({ ...state, locationId });
+        const loc = locationId && locationById(locationId);
+        if (!loc || !canOrder(loc) || !locations.some((l) => l.id === loc.id)) return;
+        track("location_selected", { locationId: loc.id });
+        persist({ ...state, locationId: loc.id, selectedLocationId: loc.id });
       },
       setSelectedLocationId: (selectedLocationId) => {
-        track("location_selected", { locationId: selectedLocationId });
-        persist({ ...state, selectedLocationId });
+        const loc = selectedLocationId && locationById(selectedLocationId);
+        if (!loc || !canOrder(loc) || !locations.some((l) => l.id === loc.id)) return;
+        track("location_selected", { locationId: loc.id });
+        persist({ ...state, locationId: loc.id, selectedLocationId: loc.id });
       },
       setMode: (mode) => {
         track("order_mode_selected", { mode });

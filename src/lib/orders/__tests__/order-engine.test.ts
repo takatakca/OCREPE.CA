@@ -8,7 +8,7 @@ import { classifyProviderFailure, orderError } from "../errors";
 import { foodhubAdapters } from "@/lib/integration/providers/foodhub/bridge";
 import { createOrder, getOrderById, listCustomerOrders, validateOrder } from "../order-service";
 import { resetOrderStoreForTests, saveOrder } from "../order-store.server";
-import { menuItems } from "@/data/menu";
+import { menuItems, publicMenuItems } from "@/data/menu";
 import { menuRepository } from "@/lib/menu-repository";
 import { restaurantLocations } from "@/config/locations";
 import { groupMin } from "@/lib/modifiers";
@@ -161,7 +161,7 @@ describe("malformed browser checkout payloads", () => {
 
 describe("pre-launch checkout catalog isolation and bounded input", () => {
   const availableProduct = () => {
-    const product = menuItems.find(
+    const product = publicMenuItems.find(
       (candidate) =>
         candidate.isAvailable && !candidate.modifierGroups?.some((group) => groupMin(group) > 0),
     );
@@ -182,6 +182,19 @@ describe("pre-launch checkout catalog isolation and bounded input", () => {
     },
     deliveryAddress: null,
     notes: "",
+  });
+
+  it("rejects an available Clover product outside the published menu, even in a mixed cart", () => {
+    const hidden = menuItems.find((item) => item.id === "diet-pepsi");
+    if (!hidden) throw new Error("Expected Diet Pepsi in the full Clover catalogue");
+    const valid = requestFor();
+    expect(hidden.isAvailable).toBe(true);
+    expect(hidden.locationIds).toContain(valid.locationId);
+    expect(publicMenuItems.some((item) => item.id === hidden.id)).toBe(false);
+    expect(menuRepository.getItem(hidden.id)).toBeNull();
+    const request = { ...valid, lines: [...valid.lines, ...requestFor(hidden).lines] };
+    expect(validateOrder(request).errors.map((error) => error.code)).toContain("menu_changed");
+    expect(createOrder(request).ok).toBe(false);
   });
 
   it("rejects products that the merchant marked sold out before creating an order", () => {

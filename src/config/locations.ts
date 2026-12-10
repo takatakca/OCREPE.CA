@@ -221,9 +221,9 @@ export const restaurantLocations: RestaurantLocation[] = [
       titleEn: "O'Crêpe Saint-Léonard — 5839 Rue Jean-Talon E, Montréal",
       titleFr: "O'Crêpe Saint-Léonard — 5839 rue Jean-Talon E, Montréal",
       descriptionEn:
-        "Crêpes, waffles and cakes from O'Crêpe in Saint-Léonard, open 11 a.m. to 11 p.m. every day. Directions and how to order.",
+        "Crêpes, waffles and cakes from O'Crêpe in Saint-Léonard, open 11 a.m. to 11 p.m. every day. Phone number and directions.",
       descriptionFr:
-        "Crêpes, gaufres et gâteaux chez O'Crêpe à Saint-Léonard, ouvert de 11 h à 23 h tous les jours. Itinéraire et façons de commander.",
+        "Crêpes, gaufres et gâteaux chez O'Crêpe à Saint-Léonard, ouvert de 11 h à 23 h tous les jours. Téléphone et itinéraire.",
     },
     storyEn: null,
     storyFr: null,
@@ -248,7 +248,7 @@ export function locationById(id: string) {
 
 /** Only OPEN stores with O'Crêpe Direct enabled can start an in-app order. */
 export function canOrder(loc: RestaurantLocation) {
-  return loc.lifecycleStatus === "open" && loc.ordering.direct;
+  return loc.lifecycleStatus === "open" && loc.menuScope === "verified" && loc.ordering.direct;
 }
 
 export function locationSocial(loc: RestaurantLocation) {
@@ -261,3 +261,22 @@ export function locationSocial(loc: RestaurantLocation) {
 }
 
 export const defaultLocation = restaurantLocations[0]!;
+
+/** Only show daily hours when the whole weekly schedule agrees. */
+export function dailyHours(loc: RestaurantLocation) {
+  const week = loc.openingHours;
+  if (!week) return null;
+  const days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+  const first = week["monday"]?.[0];
+  if (
+    !first ||
+    !days.every((day) => {
+      const rows = week[day];
+      return (
+        rows?.length === 1 && rows[0]?.opens === first.opens && rows[0]?.closes === first.closes
+      );
+    })
+  )
+    return null;
+  return first;
+}

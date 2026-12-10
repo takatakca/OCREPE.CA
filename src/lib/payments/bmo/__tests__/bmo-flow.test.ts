@@ -1,8 +1,6 @@
 import { createHmac, generateKeyPairSync, randomBytes } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { menuItems } from "@/data/menu";
 import { resetCloverCachesForTests } from "@/lib/integration/providers/clover/api.server";
-import { defaultSelections, toggleChoice } from "@/lib/modifiers";
 import { resetIdempotencyForTests } from "@/lib/orders/idempotency";
 import { createOrder, submitOrder } from "@/lib/orders/order-service";
 import { getOrder, resetOrderStoreForTests } from "@/lib/orders/order-store.server";
@@ -26,18 +24,10 @@ const pem = () =>
 const bmoKeys = pem(); // BMO's pair: we encrypt requests with its public half
 const ourKeys = pem(); // ours: BMO encrypts answers and pushes with our public half
 
-const PITA = "pita-wrap-mixte-shish-taouk-shawarma";
-function pitaCombo() {
-  const groups = menuItems.find((i) => i.id === PITA)!.modifierGroups!;
-  const group = (label: RegExp) => groups.find((g) => label.test(g.labelFr))!;
-  const pick = (label: RegExp, choice: RegExp) =>
-    group(label).choices.find((c) => choice.test(c.labelFr))!.id;
-  let s = defaultSelections(groups);
-  s = toggleChoice(s, group(/^Choix pita/), pick(/^Choix pita/, /^pita$/i));
-  s = toggleChoice(s, group(/^Sauce incluse/), pick(/^Sauce incluse/, /ail/i));
-  s = toggleChoice(s, group(/^Trio/), pick(/^Trio/, /^petite frite \+ pepsi$/i));
-  return s;
-}
+const crepeOptions = {
+  YY8JDRMXJ8M0R: "coulis-chocolat",
+  "78K7EG5T4BDXC": "extra-coulis-chocolat",
+};
 
 const ADMIN_SIGNING = "s".repeat(40);
 function adminCookie(): string {
@@ -209,7 +199,7 @@ describe("Interac through BMO Instant Payments (request money)", () => {
     const made = createOrder({
       locationId: "loc-ndg-somerled",
       orderType: "PICKUP",
-      lines: [{ itemId: PITA, quantity: 2, notes: "", selections: pitaCombo() }],
+      lines: [{ itemId: "crepe", quantity: 2, notes: "", selections: { ...crepeOptions } }],
       customer: {
         customerId: null,
         takatakCustomerId: null,
