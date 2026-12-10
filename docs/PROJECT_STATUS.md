@@ -1,6 +1,6 @@
 # O'Crêpe — état du projet
 
-Dernière vérification : **2026-12-10 16 h 53 HNE (America/Toronto)**  
+Dernière vérification : **2026-12-10 17 h 04 HNE (America/Toronto)**  
 Dépôt : [takatakca/OCREPE.CA](https://github.com/takatakca/OCREPE.CA) · Branche de travail : `taktak/clone-pppmtl` · PR [#3](https://github.com/takatakca/OCREPE.CA/pull/3).
 
 ## Décision de statut
