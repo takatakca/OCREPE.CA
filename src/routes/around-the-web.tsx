@@ -28,12 +28,12 @@ export const Route = createFileRoute("/around-the-web")({
       {
         name: "description",
         content:
-          "Every place O'Crêpe shows up online: Google, review platforms, directories, social accounts, delivery marketplaces.",
+          "Find the official O'Crêpe menu and contact information for our Montréal kitchens.",
       },
       { property: "og:title", content: "Talking About O'Crêpe — Around the Web" },
       {
         property: "og:description",
-        content: "A single directory of O'Crêpe's real online presence, current and historic.",
+        content: "Find the O'Crêpe menu, kitchen addresses and hours in Montréal.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: CANONICAL },
@@ -115,7 +115,13 @@ function AroundTheWebPage() {
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
-        <AroundHero />
+        {everything.length > 0 || legacy.length > 0 ? (
+          <AroundHero />
+        ) : (
+          <h1 className="font-display text-5xl uppercase leading-none sm:text-7xl">
+            {t("Find O'Crêpe", "Retrouvez O'Crêpe", "Encuentra O'Crêpe")}
+          </h1>
+        )}
 
         {googleSummary && (
           <Reveal as="section" className="mt-16 scroll-mt-24">
@@ -170,42 +176,44 @@ function AroundTheWebPage() {
           actionLabel={t("Order here", "Commander ici")}
         />
 
-        <Reveal as="section" className="mt-16">
-          <h2 className="font-display text-2xl uppercase leading-none">
-            {t("Every O'Crêpe link, in one place", "Tous les liens O'Crêpe, au même endroit")}
-          </h2>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            {everything.map((r) => (
-              <PresenceIndexLink key={r.id} record={r} />
-            ))}
-          </ul>
-        </Reveal>
+        {everything.length > 0 && (
+          <Reveal as="section" className="mt-16">
+            <h2 className="font-display text-2xl uppercase leading-none">
+              {t("Every O'Crêpe link, in one place", "Tous les liens O'Crêpe, au même endroit")}
+            </h2>
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+              {everything.map((r) => (
+                <PresenceIndexLink key={r.id} record={r} />
+              ))}
+            </ul>
+          </Reveal>
+        )}
 
         <Reveal as="section" className="mt-16 border border-border bg-card p-6 sm:p-10">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
             <div className="min-w-0">
               <h2 className="font-display text-3xl uppercase leading-none sm:text-4xl">
-                {t("Skip the middle step", "Sautez l'intermédiaire")}
+                {t("Menu and locations", "Menu et succursales", "Menú y sucursales")}
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {t(
-                  "Ordering straight from O'Crêpe keeps the menu, the prices and the crew all in one place.",
-                  "Commander directement chez O'Crêpe garde le menu, les prix et l'équipe au même endroit.",
+                  "Browse our desserts and cold drinks, or find the address and hours for your neighbourhood.",
+                  "Consultez nos desserts et nos breuvages froids, ou trouvez l’adresse et les heures de votre succursale.",
                 )}
               </p>
             </div>
             <div className="grid gap-2 sm:grid-cols-2 lg:w-[26rem]">
               <Link
-                to="/order"
+                to="/menu"
                 className="press-tap inline-flex items-center justify-center bg-primary px-5 py-3.5 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
               >
-                {t("Start an order", "Commander")}
+                {t("Browse the menu", "Voir le menu", "Ver el menú")}
               </Link>
               <Link
                 to="/locations"
                 className="press-tap inline-flex items-center justify-center border border-border px-5 py-3.5 font-display text-lg uppercase leading-none focus-ppp"
               >
-                {t("Find a O'Crêpe", "Trouver un O'Crêpe")}
+                {t("Find a location", "Trouver une succursale", "Encontrar una sucursal")}
               </Link>
             </div>
           </div>
