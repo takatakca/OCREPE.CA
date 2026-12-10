@@ -1,3 +1,10 @@
+> **AVERTISSEMENT — documentation héritée de PPP Pizzeria, non applicable telle quelle à O'Crêpe.**
+> Ce fichier est conservé comme référence historique du dépôt source. Ses URLs `pppmtl.com`, noms/IDs de magasin, identifiants marchands, titres de commande, comptes, variables, UUID Coolify et procédures ne sont PAS ceux d'O'Crêpe. Ne les copiez pas, ne créez aucune connexion et ne basculez aucun service à partir de ce guide. État O'Crêpe vérifié le 2026-12-10 : aucun déploiement applicatif confirmé; liens de commande externes désactivés; configuration de paiement non vérifiée. Consultez d'abord `BLOCKERS.md`, `docs/PROJECT_STATUS.md` et `docs/DEPLOYMENT.md`. Toute activation nécessite une validation distincte de Matt.
+
+Interac/BMO/Twilio — runbook PPP historique; aucun compte, contrat, secret ou flux de transfert Interac/BMO n'est vérifié pour O'Crêpe.
+
+---
+
 # Interac e-Transfer — owner guide
 
 Owner decisions 2026-10-31 / 2026-11-01: customers in Québec can pay by Interac e-Transfer instead of debit; the
