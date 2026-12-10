@@ -1,35 +1,23 @@
-# Franchise brands on one app
+# Marque O'Crêpe — périmètre de ce dépôt
 
-One codebase, one Clover register, one menu, one cart, one checkout. The domain a visitor opens picks the brand;
-the brand only changes the front of the site.
+Mise à jour : 2026-12-10. Ce dépôt sert **uniquement O'Crêpe**. Le code de la plateforme d'origine a été cloné, mais les noms, routes, hôtes, merchant IDs et identifiants d'autres franchises ne sont pas des données O'Crêpe.
 
-## How it works
+## Configuration canonique
 
-- `src/config/brands.ts`: every brand (domain, name, logo mark, colours, words, its 10–12 dishes as Clover ids,
-  kitchens, store links on the delivery apps). `resolveBrandId(host)` maps the host to a brand; anything unknown
-  is PPP. `pppmtl.com` keeps PPP's own home page.
-- Franchise home (`/`): a delivery-app style store page (`src/components/franchise/brand-store.tsx`).
-  "Commander en ligne" comes first: the Clover Online Ordering page when `VITE_CLOVER_ONLINE_ORDERING_URL` is set,
-  else the site's own `/order` (paid on Clover Hosted Checkout). Then the live Uber Eats / DoorDash pages, then the phone.
-- `/marques`: all restaurants of one kitchen (`?cuisine=ndg` or `st-leonard`). `/marques/<brand id>` opens a brand
-  on the same site, so one cart holds dishes of several brands (one Clover payment). Its canonical is the brand's
-  own domain.
-- AI and search: `/llms.txt` (per domain; PPP's lists every brand), schema.org (Restaurant per kitchen, Menu with
-  prices, opening hours, sameAs Google profile + live store pages), `/robots.txt` and `/sitemap.xml` per domain.
-- Previews: `<host with dashes>.31-220-96-134.sslip.io` (Coolify), `preview.<domain>`, `<brand id>.localhost`.
-  They send `X-Robots-Tag: noindex` and robots.txt `Disallow: /`.
-- Rules kept by the tests (`src/lib/brand/__tests__/brands.test.ts`): 10–12 dishes with a photo per brand,
-  Po Poulet = Saint-Léonard only and DoorDash 27982486 never appears, no "ghost/virtual/delivery-only" wording.
+- `src/config/brands.ts` : unique marque `ocrepe`, domaine `ocrepe.ca`, cuisines NDG et Saint-Léonard.
+- `src/config/business.ts` : adresse, téléphone, courriel, heures et présence Google/social; les profils non confirmés restent `null`.
+- `src/config/locations.ts` / `src/config/integration-locations.ts` : succursales et fournisseurs.
+- `src/data/menu.ts` : articles O'Crêpe; tout article doit être mappé à un ID Clover réel.
 
-## Change a brand
+## Règles
 
-Edit its block in `src/config/brands.ts` (an order link shows only with `live: true`), run `npx vitest run`, commit.
-Keep `private/google/MENUS_PAR_MARQUE.md` (owner's PC) in step so Google shows the same dishes.
+- Toute requête inconnue résout vers O'Crêpe parce qu'il s'agit de l'unique marque. Ne pas afficher de page multi-marque ni renvoyer vers PPP.
+- Un bouton d'application de livraison n'apparaît que si le lien de cette cuisine est confirmé et son indicateur `live` est vrai. Les liens actuels sont tous inactifs.
+- Aucun ID, photo, avis, note, horaire ou URL d'une autre franchise ne peut être réutilisé.
+- Les aperçus doivent rester `noindex`; ne pas modifier les DNS ou les domaines.
+- Les changements de menu et de prix doivent venir du catalogue maître O'Crêpe confirmé par Matt et du Clover approprié.
+- « Breuvage » est le terme français demandé; ne pas réintroduire « boisson ».
 
-## Host it (Coolify, one app for every domain)
+## Statut
 
-- Build: `NITRO_PRESET=node-server` then `vite build` (bun.lock: Nixpacks uses bun). Start: `node .output/server/index.mjs`,
-  port 3000. Server variables: see `docs/integrations/clover.md` §4. Optional build variable:
-  `VITE_CLOVER_ONLINE_ORDERING_URL`.
-- Domains: first the sslip previews, then each real domain after its DNS A record points to the VPS
-  (mail records untouched).
+Deux cuisines sont configurées. Hochelaga reste retiré. Les profils Google et sociaux et les liens d'ordre externes ne sont pas confirmés. Les photos officielles et l'export logo final restent à valider. Voir BLOCKERS.md.
