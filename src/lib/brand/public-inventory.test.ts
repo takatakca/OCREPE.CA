@@ -4,7 +4,7 @@ import inventory from "@/data/clover/inventory.snapshot.json";
 import { menuItems, publicMenuItems, itemsInCategory } from "@/data/menu";
 import { menuRepository } from "@/lib/menu-repository";
 import { reconcileSavedCart } from "@/lib/cart";
-import { NDG_LOCATION_ID, canOrder, locationBySlug } from "@/config/locations";
+import { NDG_LOCATION_ID, canOrder, dailyHours, locationBySlug } from "@/config/locations";
 
 describe("O'Crêpe storefront boundaries", () => {
   it("keeps out-of-brand product ids and options out of direct links and collections", () => {
@@ -56,6 +56,17 @@ describe("O'Crêpe storefront boundaries", () => {
     const restored = reconcileSavedCart(lines, menuRepository.getItem, NDG_LOCATION_ID);
     expect(restored.removed).toBe(1);
     expect(restored.lines.map((l) => l.itemId)).toEqual(["pepsi"]);
+  });
+
+  it("publishes daily hours only when all seven days agree", () => {
+    for (const slug of ["ndg", "saint-leonard"]) {
+      const location = locationBySlug(slug)!;
+      expect(dailyHours(location)).toEqual({ opens: "11:00", closes: "23:00" });
+      expect(dailyHours({ ...location, openingHours: null })).toBeNull();
+      expect(
+        dailyHours({ ...location, openingHours: { ...location.openingHours, sunday: [] } }),
+      ).toBeNull();
+    }
   });
 
   it("distinguishes a listed kitchen from a verified ordering location", () => {

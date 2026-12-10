@@ -199,23 +199,19 @@ export function PPPProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<Store>(() => {
+    const selectLocation = (id: string | null) => {
+      const loc = id && locationById(id);
+      if (!loc || !canOrder(loc) || !locations.some((l) => l.id === loc.id)) return;
+      track("location_selected", { locationId: loc.id });
+      persist({ ...state, locationId: loc.id, selectedLocationId: loc.id });
+    };
     return {
       ...state,
       setLang: (lang) => persist({ ...state, lang, preferredLanguage: lang }),
       setPreferredLanguage: (lang) => persist({ ...state, lang, preferredLanguage: lang }),
       tr: (key) => translate(state.lang, key),
-      setLocationId: (locationId) => {
-        const loc = locationId && locationById(locationId);
-        if (!loc || !canOrder(loc) || !locations.some((l) => l.id === loc.id)) return;
-        track("location_selected", { locationId: loc.id });
-        persist({ ...state, locationId: loc.id, selectedLocationId: loc.id });
-      },
-      setSelectedLocationId: (selectedLocationId) => {
-        const loc = selectedLocationId && locationById(selectedLocationId);
-        if (!loc || !canOrder(loc) || !locations.some((l) => l.id === loc.id)) return;
-        track("location_selected", { locationId: loc.id });
-        persist({ ...state, locationId: loc.id, selectedLocationId: loc.id });
-      },
+      setLocationId: selectLocation,
+      setSelectedLocationId: selectLocation,
       setMode: (mode) => {
         track("order_mode_selected", { mode });
         persist({ ...state, mode });

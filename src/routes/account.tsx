@@ -1,3 +1,4 @@
+import { AccountUnavailable } from "@/components/account/account-unavailable";
 import { createFileRoute } from "@tanstack/react-router";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -35,6 +36,8 @@ export const Route = createFileRoute("/account")({
 function AccountPage() {
   const { t } = usePPP();
   const { status, customer, accountsAvailable } = useCustomerSession();
+
+  if (!accountsAvailable) return <AccountUnavailable />;
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">

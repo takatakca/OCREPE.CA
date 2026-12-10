@@ -1,10 +1,11 @@
+import { AccountUnavailable } from "@/components/account/account-unavailable";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MailCheck } from "lucide-react";
 import { AuthShell } from "@/components/account/auth-shell";
 import { Field } from "@/components/account/field";
 import { usePPP } from "@/context/ppp-store";
-import { authRepository } from "@/lib/customer/repositories";
+import { authRepository, backendEnabled } from "@/lib/customer/repositories";
 import { emailError, maskEmail } from "@/lib/customer/validation";
 import { canonicalUrl } from "@/config/site";
 
@@ -34,6 +35,8 @@ function ForgotPasswordPage() {
   const [pending, setPending] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
+
+  if (!backendEnabled) return <AccountUnavailable />;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();

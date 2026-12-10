@@ -7,7 +7,13 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
-import { canOrder, comingSoonLocations, openLocations, pastLocations } from "@/config/locations";
+import {
+  canOrder,
+  dailyHours,
+  comingSoonLocations,
+  openLocations,
+  pastLocations,
+} from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/locations/")({
@@ -42,7 +48,7 @@ function LocationsPage() {
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("Our locations", "Nos emplacements")}
+          {t("Our locations", "Nos succursales", "Nuestras sucursales")}
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
@@ -53,7 +59,7 @@ function LocationsPage() {
         </p>
 
         <Section
-          title={t("Open now", "Ouverts")}
+          title={t("Montréal kitchens", "Cuisines à Montréal", "Cocinas de Montreal")}
           locations={openLocations}
           badgeClass="border-primary text-accent"
         />
@@ -101,7 +107,9 @@ function Section({
                 className={`shrink-0 border px-2 py-0.5 text-[0.55rem] font-bold uppercase tracking-widest ${badgeClass}`}
               >
                 {l.lifecycleStatus === "open"
-                  ? t("Open", "Ouvert")
+                  ? canOrder(l)
+                    ? t("Menu", "Menu", "Menú")
+                    : t("Contact", "Contact", "Contacto")
                   : l.lifecycleStatus === "coming_soon"
                     ? t("Coming soon", "Bientôt")
                     : t("Closed", "Fermé")}
@@ -113,14 +121,20 @@ function Section({
                 {l.address}, {l.city} ({l.province})
               </span>
             </p>
+            {dailyHours(l) && (
+              <p className="mt-2 text-sm">
+                {t("Every day", "Tous les jours", "Todos los días")} · {dailyHours(l)?.opens}–
+                {dailyHours(l)?.closes}
+              </p>
+            )}
             <Link
               to="/locations/$slug"
               params={{ slug: l.slug }}
               className="mt-3 inline-block border border-border px-4 py-2 text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
             >
               {canOrder(l)
-                ? t("Order / details", "Commander / détails")
-                : t("View details", "Voir les détails")}
+                ? t("Menu and details", "Menu et détails", "Menú y detalles")
+                : t("Phone and directions", "Téléphone et itinéraire", "Teléfono y direcciones")}
             </Link>
           </li>
         ))}

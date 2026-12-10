@@ -163,7 +163,11 @@ function PPPOwnFooter() {
                     to="/order"
                     className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
                   >
-                    {t("O'Crêpe Direct", "O'Crêpe Direct")}
+                    {t(
+                      "Plan an NDG order",
+                      "Préparer une commande à NDG",
+                      "Preparar un pedido en NDG",
+                    )}
                   </Link>
                 </li>
                 {locationChannels.length > 0 ? (
@@ -185,7 +189,13 @@ function PPPOwnFooter() {
                   })
                 ) : (
                   <li className="text-sm text-muted-foreground">
-                    {t("O'Crêpe Direct only", "O'Crêpe Direct seulement", "Solo O'Crêpe Direct")}
+                    <Link to="/locations" className="underline underline-offset-4 focus-ppp">
+                      {t(
+                        "Hours and directions",
+                        "Horaires et itinéraires",
+                        "Horarios y direcciones",
+                      )}
+                    </Link>
                   </li>
                 )}
               </ul>
