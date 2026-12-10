@@ -1,7 +1,14 @@
 # BLOCKERS — O'Crêpe (ocrepe.ca)
 
 Un blocage = ce qui bloque, qui peut débloquer, ce que le site fait en attendant.
-Mis à jour : 2026-12-10 05 h 50 HNE — Taktak (Claude). Fusionne les blocages de la branche `taktak/clone-pppmtl` (clone de pppmtl, PR #3) et ceux de `main` (agent ChatGPT / TAKATAK MARKETING, relevés du 2026-12-09 16 h 43). Voir aussi `docs/AGENT_HANDOFF.md`.
+Mis à jour : **2026-12-10 16 h 53 HNE (America/Toronto)** — ChatGPT. Les constats antérieurs restent conservés comme historique daté; voir `docs/AGENT_HANDOFF.md` pour la passe actuelle.
+
+## Vérification de cette passe — 2026-12-10 16 h 53 HNE
+
+- PR #3 reste draft/non fusionnée. CI #48592760394 est passée sur le SHA de code `72fcc724a844d42d8304c4236667538573fece30`, avec les deux jobs qualité et PostgreSQL 16 verts. Les commits suivants de cette passe portent seulement sur la documentation; la CI finale après ces mises à jour doit encore être lue avant de déclarer la branche validée.
+- Le site public `https://ocrepe.ca/` montre encore « Notre nouveau site arrive bientôt » et le renvoi ON2GO (lecture publique du 2026-12-10). L'historique de sonde HTTP du même jour rapporte HTTPS 200 sur la page de transition et `/healthz` 404. Aucun SHA de serveur applicatif n'est disponible; statut NON LIVE.
+- La cible Coolify, l'intégrité applicative du VPS et la base de données de production n'ont pas été vérifiées avec un accès propriétaire. Aucun déploiement n'a été exécuté.
+- La documentation PPP importée a été identifiée et marquée comme historique/non applicable; le guide Clover et les documents de pilotage sont maintenant propres à O'Crêpe.
 
 ## Ce que Matt doit fournir ou décider (liste exacte)
 
@@ -26,7 +33,7 @@ Mis à jour : 2026-12-10 05 h 50 HNE — Taktak (Claude). Fusionne les blocages 
 | --- | --- | --- |
 | B-8 | Domaine ocrepe.ca — **vérifié en direct le 2026-12-10 (10 h 46 UTC, curl via le proxy)** : HTTPS 200, nginx/1.27.5, `last-modified` 2026-11-25, page de transition « Notre nouveau site arrive bientôt » (`noindex`). `/healthz` = 404 : le site React n'est pas en ligne. DNS : ocrepe.ca et www → 209.145.49.63. | Hébergement / Matt | Page de transition seulement. |
 | B-7c | **Serveur Contabo (31.220.96.134, aussi on2go.ca)** — sonde du 2026-12-10 : répond en HTTP 503 avec une page « Site not available » (page par défaut d'un proxy inverse, apparence Coolify) ; avec l'en-tête Host `ocrepe.ca` il redirige (307) vers https://ocrepe.ca/. HTTPS direct sur l'IP : sans réponse. Donc le serveur est vivant et un proxy répond, mais aucune application O'Crêpe n'y est routée. Le DNS d'ocrepe.ca ne pointe pas vers cette IP. Intégrité des données, Coolify et variables : non vérifiables sans accès propriétaire. | Matt / propriétaire VPS-Coolify | Aucun déploiement. |
-| B-10 | **Google Drive** : le connecteur de cette session est lié à `promohavana.ca@gmail.com`, pas à `takatak.ca@gmail.com`. Le catalogue v3 et les notes de Matt n'y sont pas visibles ; je n'ai pas pu les relire. Une note d'état a été déposée à la racine du Drive connecté. | Reconnecter le bon compte. |
+| B-10 | **Google Drive indisponible dans cette session** : aucun connecteur Drive autorisé n'est exposé ici; les notes et le catalogue ne peuvent donc pas être lus/écrits dans Drive. Les notes de projet continuent dans GitHub. Ne pas supposer qu'un fichier Drive a été mis à jour. | Workspace admin / Matt si une copie Drive est requise. | Notes officielles gardées dans GitHub, aucun accès Drive revendiqué. |
 
 ## Résolus par la directive de Matt ou par le travail de cette branche
 
