@@ -49,7 +49,9 @@ export function BrandMark({ brand, className = "" }: { brand: Brand; className?:
   if (brand.id === "ocrepe") {
     return (
       <img
-        src="/brand/ocrepe-logo.png"
+        src="/brand/ocrepe-logo.webp"
+        width={519}
+        height={432}
         alt="O'Crêpe"
         className={`bg-black object-contain p-1 ${className}`}
         loading="lazy"

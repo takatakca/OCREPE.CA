@@ -6,7 +6,7 @@ import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
-import { CallbackSheet } from "@/components/support/callback-sheet";
+import { CallbackEmailLink } from "@/components/support/callback-email-link";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { canonicalUrl } from "@/config/site";
 
@@ -146,12 +146,12 @@ function PhoneOrderPage() {
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 {t(
-                  "Leave your details and ask for a callback. Callbacks are coming soon — calling the restaurant is still the fastest way to order.",
-                  "Laissez vos coordonnées et demandez un rappel. Les rappels arrivent bientôt — appeler le restaurant reste le plus rapide.",
+                  "Include your phone number and a good time to call in your email. For an order, call the restaurant directly.",
+                  "Indiquez dans votre courriel votre numéro de téléphone et le meilleur moment pour vous rappeler. Pour commander, appelez directement le restaurant.",
                 )}
               </p>
               <div className="mt-4">
-                <CallbackSheet defaultReason="phone_order" defaultLocationSlug={location.slug} />
+                <CallbackEmailLink location={location.neighborhood} />
               </div>
               <div className="mt-6 border-t border-border pt-4">
                 <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">

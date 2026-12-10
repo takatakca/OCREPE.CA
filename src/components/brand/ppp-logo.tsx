@@ -2,9 +2,9 @@ import { useBrand } from "@/context/brand";
 import { brandMarkSvg } from "@/components/brand/brand-mark";
 
 /**
- * The brand mark of the site being visited. O'Crêpe's logo is public/brand/ocrepe-logo.png (ONE constant below), cropped from the Canva logo sheet.
+ * The brand mark of the site being visited. O'Crêpe's logo is public/brand/ocrepe-logo.webp (ONE constant below), cropped from the Canva logo sheet.
  */
-const LOGO_SRC = "/brand/ocrepe-logo.png";
+const LOGO_SRC = "/brand/ocrepe-logo.webp";
 
 export type PPPLogoVariant = "header" | "footer" | "appIcon" | "promo" | "account";
 
@@ -40,6 +40,8 @@ export function PPPLogo({
       {isPPP ? (
         <img
           src={LOGO_SRC}
+          width={519}
+          height={432}
           alt="O'Crêpe"
           loading={variant === "header" ? "eager" : "lazy"}
           decoding="async"

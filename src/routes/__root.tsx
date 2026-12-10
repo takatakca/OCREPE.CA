@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { homeSeo } from "@/config/site";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PPPProvider, usePPP } from "../context/ppp-store";
@@ -147,19 +148,11 @@ function pppHead() {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "O'Crêpe NDG | Crêpes, Gaufres & Gâteaux" },
-      {
-        name: "description",
-        content:
-          "Order O'Crêpe (Notre-Dame-de-Grâce) for pickup or delivery. Crêpes, waffles, cakes, O'Crêpe Rewards and gift cards.",
-      },
+      { title: homeSeo.title },
+      { name: "description", content: homeSeo.description },
       { name: "author", content: "O'Crêpe" },
-      { property: "og:title", content: "O'Crêpe NDG | Crêpes, Gaufres & Gâteaux" },
-      {
-        property: "og:description",
-        content:
-          "Order pickup or delivery from 6284 Av. Somerled, Notre-Dame-de-Grâce, and earn O'Crêpe Rewards.",
-      },
+      { property: "og:title", content: homeSeo.title },
+      { property: "og:description", content: homeSeo.description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0a0a0a" },

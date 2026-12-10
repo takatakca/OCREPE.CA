@@ -15,7 +15,7 @@ import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
-import { CallbackSheet } from "@/components/support/callback-sheet";
+import { CallbackEmailLink } from "@/components/support/callback-email-link";
 import { OrderTimeline } from "@/components/order/order-timeline";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { trackExternalOrder, trackProviderSelected } from "@/lib/analytics";
@@ -250,7 +250,7 @@ function TrackPage() {
                 >
                   {t("Place a O'Crêpe Direct order", "Passer une commande O'Crêpe Direct")}
                 </Link>
-                <CallbackSheet defaultReason="order_issue" />
+                <CallbackEmailLink />
               </div>
             </div>
           )}
@@ -307,7 +307,7 @@ function TrackPage() {
                   <Phone className="h-4 w-4 text-primary" />
                   {t("Phone ordering info", "Infos pour commander par téléphone")}
                 </Link>
-                <CallbackSheet defaultReason="order_issue" />
+                <CallbackEmailLink />
               </div>
             </div>
           )}

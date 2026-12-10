@@ -133,6 +133,10 @@ export const pppBusiness = {
 export const businessSameAs = [pppBusiness.website, ...currentBrandSameAs];
 
 /** Restaurant / LocalBusiness JSON-LD built only from confirmed fields. */
+export function brandEmailLink(subject: string) {
+  return `mailto:${pppBusiness.email}?subject=${encodeURIComponent(subject)}`;
+}
+
 export function businessJsonLd() {
   return {
     "@context": "https://schema.org",

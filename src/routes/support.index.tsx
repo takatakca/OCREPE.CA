@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LifeBuoy, MapPin, MessageCircleQuestion, Phone } from "lucide-react";
 import { AskPPP } from "@/components/support/ask-ppp";
-import { CallbackSheet } from "@/components/support/callback-sheet";
+import { CallbackEmailLink } from "@/components/support/callback-email-link";
 import { SupportRouter } from "@/components/support/support-router";
 import { usePPP } from "@/context/ppp-store";
 import { restaurantLocations } from "@/config/locations";
@@ -133,7 +133,7 @@ function SupportIndexPage() {
             {t("Find a location's phone number", "Trouver le numéro d'un emplacement")}
           </Link>
           <div className="mt-4">
-            <CallbackSheet />
+            <CallbackEmailLink />
           </div>
         </div>
       </section>

@@ -26,8 +26,7 @@ import { PromoTicker } from "@/components/marketing/promo-ticker";
 import { FranchiseCareers } from "@/components/home/franchise-careers";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
-import { businessJsonLd, pppBusiness } from "@/config/business";
-import { canonicalUrl } from "@/config/site";
+import { canonicalUrl, homeSeo } from "@/config/site";
 import { useBrand } from "@/context/brand";
 import { currentBrand, currentOrigin } from "@/lib/brand/current";
 import { brandJsonLd } from "@/lib/brand/schema";
@@ -66,24 +65,18 @@ export const Route = createFileRoute("/")({
 function pppHomeHead() {
   return {
     meta: [
-      { title: "O'Crêpe | Crêpes, Waffles & Cakes in NDG" },
-      {
-        name: "description",
-        content:
-          "Order pickup or delivery from O'Crêpe in Notre-Dame-de-Grâce, 6284 Av. Somerled. Crêpes, waffles, cakes and cold beverages, open 11 a.m. to 11 p.m. every day.",
-      },
-      { property: "og:title", content: "O'Crêpe NDG | Crêpes · Gaufres · Gâteaux" },
-      {
-        property: "og:description",
-        content:
-          "Recherche vocale et texte, cueillette ou livraison, récompenses O'Crêpe — 6284 av. Somerled, Notre-Dame-de-Grâce, ouvert de 11 h à 23 h.",
-      },
+      { title: homeSeo.title },
+      { name: "description", content: homeSeo.description },
+      { property: "og:title", content: homeSeo.title },
+      { property: "og:description", content: homeSeo.description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: canonicalUrl("/") },
     ],
     links: [{ rel: "canonical", href: canonicalUrl("/") }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(businessJsonLd()) }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(brandJsonLd(currentBrand())) },
+    ],
   };
 }
 

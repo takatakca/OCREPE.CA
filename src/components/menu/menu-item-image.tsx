@@ -115,7 +115,9 @@ export function MenuItemImage({
           onLoad={() => markStatus("loaded")}
           onError={() => markStatus("broken")}
           className={`h-full w-full transition-opacity duration-300 ${
-            fit === "contain" ? "object-contain p-1.5" : "object-cover"
+            fit === "contain" || src.startsWith("/menu/ocrepe/")
+              ? "object-contain p-1.5"
+              : "object-cover"
           } ${status === "loaded" ? "opacity-100" : "opacity-0"}`}
         />
       )}

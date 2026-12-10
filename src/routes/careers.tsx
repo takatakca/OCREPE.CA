@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { brandEmailLink, pppBusiness } from "@/config/business";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, ChefHat, Truck, Users, Wrench } from "lucide-react";
+import { ChefHat, Truck, Users, Wrench } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
@@ -9,7 +9,6 @@ import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { Reveal } from "@/components/motion/reveal";
 import { usePPP } from "@/context/ppp-store";
-import { pppBusiness } from "@/config/business";
 import crew from "@/assets/ocrepe-gaufre.webp";
 import { canonicalUrl } from "@/config/site";
 
@@ -73,13 +72,6 @@ const roles = [
 
 function CareersPage() {
   const { t, lang } = usePPP();
-  const [submitted, setSubmitted] = useState(false);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [role, setRole] = useState(roles[0]!.en.t);
-
-  const applyHref = pppBusiness.legacyExternalMenuUrl ? null : null;
-
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
       <PPPHeader />
@@ -163,65 +155,19 @@ function CareersPage() {
               {t("Send us your application", "Envoyez-nous votre candidature")}
             </h2>
           </Reveal>
-          {submitted ? (
-            <Reveal delay={80} className="mt-6 border border-border bg-card p-6">
-              <p className="font-display text-2xl uppercase">
-                {t("Thanks — we'll be in touch.", "Merci — nous vous contacterons.")}
-              </p>
-            </Reveal>
-          ) : (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSubmitted(true);
-              }}
-              className="mt-6 grid gap-3"
-            >
-              <input
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder={t("Full name", "Nom complet")}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              />
-              <input
-                required
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={t("Email", "Courriel")}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              />
-              <select
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              >
-                {roles.map((r) => (
-                  <option key={r.en.t} value={r.en.t}>
-                    {lang === "fr" ? r.fr.t : r.en.t}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="submit"
-                className="press-tap mt-1 bg-primary py-3.5 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
-              >
-                {t("Submit application", "Envoyer la candidature")}
-              </button>
-              {applyHref && (
-                <a
-                  href={applyHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-1 flex items-center justify-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground focus-ppp"
-                >
-                  {t("Or apply externally", "Ou postuler ailleurs")}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              )}
-            </form>
-          )}
+          <p className="mt-4 text-sm text-muted-foreground">
+            {t(
+              "Email us with the role and location you are interested in. You can attach your résumé.",
+              "Indiquez le poste et la succursale qui vous intéressent dans votre courriel. Vous pouvez joindre votre CV.",
+              "Indica el puesto y la sucursal que te interesan. Puedes adjuntar tu currículum.",
+            )}
+          </p>
+          <a
+            href={brandEmailLink(t("Job application", "Candidature", "Solicitud de empleo"))}
+            className="inline-flex min-h-11 items-center break-all text-primary underline underline-offset-4 focus-ppp"
+          >
+            {pppBusiness.email}
+          </a>
         </section>
       </main>
       <PPPFooter />

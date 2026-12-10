@@ -134,6 +134,14 @@ export const publicCategories: MenuCategory[] = categories.filter((c) => dishCat
  */
 const popularSet = new Set(mostOrderedItemIds);
 
+// Product artwork matched to the brand's master catalogue v3 by Clover item ID.
+const brandMenuPhotos: Record<string, string> = {
+  FM3GRQBRXJT5M: "/menu/ocrepe/crepe.webp",
+  PKW78B88KZHPY: "/menu/ocrepe/gateau-nutella.webp",
+  "9PZ89C9Y5VJA0": "/menu/ocrepe/gateau-oreo.webp",
+  E7T25Y1XPHN3A: "/menu/ocrepe/gateau-ferrero-rocher.webp",
+};
+
 /**
  * Every site item carries its Clover item's real price, options, photo and availability (`withClover`); the
  * names, categories and placement stay the site's own.
@@ -142,6 +150,7 @@ export const menuItems: MenuItem[] = generatedItems.map((generated) => {
   const i = withClover(generated);
   return {
     ...i,
+    image: (i.cloverItemId && brandMenuPhotos[i.cloverItemId]) || i.image,
     badges: [
       ...(popularSet.has(i.id) ? (["popular"] as const) : []),
       ...(i.compareAtPrice ? (["deal"] as const) : []),

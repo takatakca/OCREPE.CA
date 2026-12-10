@@ -6,7 +6,6 @@ import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
-import { StayInTheLoop } from "@/components/marketing/stay-in-the-loop";
 import { pppSocials } from "@/components/home/follow-ppp";
 import { GoogleGlyph } from "@/components/brand/social-icons";
 import { usePPP } from "@/context/ppp-store";
@@ -18,16 +17,15 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/connect")({
   head: () => ({
     meta: [
-      { title: "Find O'Crêpe Online | NDG Montréal" },
+      { title: "Find O'Crêpe | Montréal" },
       {
         name: "description",
-        content:
-          "Order O'Crêpe in NDG direct, or on Uber Eats, DoorDash and Skip. Follow O'Crêpe on Instagram, TikTok, Facebook and X, and find us on Google.",
+        content: "Find the menu, contact information and directions for O'Crêpe in Montréal.",
       },
       { property: "og:title", content: "Find O'Crêpe Online" },
       {
         property: "og:description",
-        content: "Every way to order, follow and reach O'Crêpe at 6284 Av. Somerled, NDG.",
+        content: "Explore the menu and find directions to O'Crêpe in Montréal.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/connect") },
@@ -42,6 +40,12 @@ function ConnectPage() {
   const { t } = usePPP();
   const { googleProfile, address, phone } = pppBusiness;
 
+  const directories = [
+    { name: "Google", href: externalPresence.discovery.google },
+    { name: "Birdeye", href: externalPresence.discovery.birdeye },
+    { name: "Restoenligne", href: externalPresence.discovery.restoEnLigne },
+  ].flatMap((d) => (d.href ? [{ name: d.name, href: d.href }] : []));
+
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
       <PPPHeader />
@@ -52,8 +56,8 @@ function ConnectPage() {
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
-            "Order O'Crêpe in Notre-Dame-de-Grâce for pickup or delivery — direct with O'Crêpe, or on Uber Eats, DoorDash and Skip.",
-            "Commandez O'Crêpe à Notre-Dame-de-Grâce pour cueillette ou livraison — direct avec O'Crêpe, ou sur Uber Eats, DoorDash et Skip.",
+            "Browse our menu or find directions to our Montréal locations.",
+            "Consultez notre menu ou trouvez l’itinéraire vers nos succursales de Montréal.",
           )}
         </p>
 
@@ -93,53 +97,52 @@ function ConnectPage() {
           </div>
         </section>
 
-        <section className="mt-8">
-          <h2 className="font-display text-3xl uppercase leading-none">{t("Social", "Réseaux")}</h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {pppSocials.map((s) => (
-              <li key={s.id}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackSocialLink(s.id)}
-                  aria-label={`Visit O'Crêpe on ${s.name}`}
-                  className="group inline-flex items-center gap-2 border border-border px-5 py-3 transition-transform duration-200 hover:scale-[1.08] hover:border-primary focus-ppp"
-                >
-                  <s.Icon className="h-5 w-5 text-primary" />
-                  <span className="font-display text-lg uppercase leading-none">{s.name}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
+        {pppSocials.length > 0 && (
+          <section className="mt-8">
+            <h2 className="font-display text-3xl uppercase leading-none">
+              {t("Social", "Réseaux")}
+            </h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {pppSocials.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackSocialLink(s.id)}
+                    aria-label={`Visit O'Crêpe on ${s.name}`}
+                    className="group inline-flex items-center gap-2 border border-border px-5 py-3 transition-transform duration-200 hover:scale-[1.08] hover:border-primary focus-ppp"
+                  >
+                    <s.Icon className="h-5 w-5 text-primary" />
+                    <span className="font-display text-lg uppercase leading-none">{s.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="mt-8 grid gap-2 lg:grid-cols-2">
-          <div className="border border-border bg-card p-5">
-            <h2 className="font-display text-3xl uppercase leading-none">
-              {t("Reviews & discovery", "Avis et répertoires")}
-            </h2>
-            {googleProfile.rating != null && (
-              <p className="mt-2 flex items-center gap-2 text-sm">
-                <Star className="h-4 w-4 fill-accent text-accent" />
-                {googleProfile.rating?.toFixed(1)} ·{" "}
-                {t(
-                  `${googleProfile.reviewCount} Google reviews`,
-                  `${googleProfile.reviewCount} avis Google`,
-                )}
-                <span className="text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-                  {t("synced", "màj")} {googleProfile.lastSyncedAt}
-                </span>
-              </p>
-            )}
-            <ul className="mt-4 grid gap-2">
-              {[
-                { name: "Google", href: externalPresence.discovery.google },
-                { name: "Birdeye", href: externalPresence.discovery.birdeye },
-                { name: "Restoenligne", href: externalPresence.discovery.restoEnLigne },
-              ]
-                .flatMap((d) => (d.href ? [{ name: d.name, href: d.href }] : []))
-                .map((d) => (
+          {(googleProfile.rating != null || directories.length > 0) && (
+            <div className="border border-border bg-card p-5">
+              <h2 className="font-display text-3xl uppercase leading-none">
+                {t("Reviews & discovery", "Avis et répertoires")}
+              </h2>
+              {googleProfile.rating != null && (
+                <p className="mt-2 flex items-center gap-2 text-sm">
+                  <Star className="h-4 w-4 fill-accent text-accent" />
+                  {googleProfile.rating?.toFixed(1)} ·{" "}
+                  {t(
+                    `${googleProfile.reviewCount} Google reviews`,
+                    `${googleProfile.reviewCount} avis Google`,
+                  )}
+                  <span className="text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                    {t("synced", "màj")} {googleProfile.lastSyncedAt}
+                  </span>
+                </p>
+              )}
+              <ul className="mt-4 grid gap-2">
+                {directories.map((d) => (
                   <li key={d.name}>
                     <a
                       href={d.href}
@@ -152,8 +155,9 @@ function ConnectPage() {
                     </a>
                   </li>
                 ))}
-            </ul>
-          </div>
+              </ul>
+            </div>
+          )}
 
           <div className="border border-border bg-card p-5">
             <h2 className="font-display text-3xl uppercase leading-none">
@@ -209,7 +213,12 @@ function ConnectPage() {
         </section>
 
         <section className="mt-8">
-          <StayInTheLoop />
+          <Link
+            to="/offers"
+            className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-ppp"
+          >
+            {t("View current offers", "Voir les offres en cours", "Ver las ofertas vigentes")}
+          </Link>
         </section>
       </main>
       <PPPFooter />

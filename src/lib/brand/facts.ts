@@ -174,7 +174,9 @@ export function brandSeo(brand: Brand): { title: string; description: string } {
         ? `${cap(brand.titleHead)} ouvert tous les jours jusqu’à ${formatTime(sl.closes, "fr")}, à Saint-Léonard (Montréal)`
         : `${cap(brand.titleHead)} à Saint-Léonard (Montréal)`;
   const order = ndg
-    ? `Commandez en ligne, cueillette${hasDelivery(brand) ? " ou livraison" : ""}.`
+    ? CLOVER_ONLINE_ORDERING_URL
+      ? `Commandez en ligne, cueillette${hasDelivery(brand) ? " ou livraison" : ""}.`
+      : "Consultez le menu ou appelez le restaurant."
     : hasDelivery(brand)
       ? "Pour emporter ou en livraison."
       : "Commandez par téléphone, pour emporter.";
@@ -273,7 +275,8 @@ export function llmsTxt(brand: Brand): string {
   lines.push("", "## Commander");
   if (brand.kitchens.some((k) => k.kitchen === "ndg")) {
     const primary = primaryOrderUrl(origin);
-    lines.push(`- Commande en ligne directe (Clover, cueillette à NDG) : ${primary.url}`);
+    if (primary.external)
+      lines.push(`- Commande en ligne directe (Clover, cueillette à NDG) : ${primary.url}`);
   }
   for (const { kitchen: id } of brand.kitchens) {
     for (const link of liveLinks(brand, id)) {

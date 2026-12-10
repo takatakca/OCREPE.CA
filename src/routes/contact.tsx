@@ -9,7 +9,8 @@ import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
 import { locationSocial, restaurantLocations } from "@/config/locations";
-import { CallbackSheet } from "@/components/support/callback-sheet";
+import { CallbackEmailLink } from "@/components/support/callback-email-link";
+import { brandEmailLink, pppBusiness } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/contact")({
@@ -36,9 +37,6 @@ export const Route = createFileRoute("/contact")({
 
 type Topic = "location" | "general";
 type GeneralTopic = "brand" | "franchise" | "careers" | "press";
-
-/** Owner-supplied legacy support inbox — kept as a labeled fallback only. */
-const LEGACY_OWNER_EMAIL = "on2go.ca@gmail.com";
 
 function ContactPage() {
   const { t } = usePPP();
@@ -75,7 +73,7 @@ function ContactPage() {
               )}
             </p>
             <div className="mt-4">
-              <CallbackSheet />
+              <CallbackEmailLink />
             </div>
           </div>
         </section>
@@ -273,18 +271,14 @@ function ContactPage() {
                 </p>
 
                 <a
-                  href={`mailto:${LEGACY_OWNER_EMAIL}`}
+                  href={brandEmailLink(
+                    t(generalLabels[generalTopic].en, generalLabels[generalTopic].fr),
+                  )}
                   className="press-tap mt-4 inline-flex items-center gap-2 bg-primary px-4 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
                 >
                   <Mail className="h-4 w-4" />
-                  {LEGACY_OWNER_EMAIL}
+                  {pppBusiness.email}
                 </a>
-                <p className="mt-2 text-[0.65rem] uppercase tracking-widest text-muted-foreground">
-                  {t(
-                    "Temporary inbox on file for O'Crêpe — a dedicated O'Crêpe email will replace it once confirmed.",
-                    "Boîte courriel temporaire au dossier pour O'Crêpe — un courriel dédié O'Crêpe la remplacera une fois confirmé.",
-                  )}
-                </p>
               </div>
             </div>
           )}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { brandEmailLink, pppBusiness } from "@/config/business";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, MapPin } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
@@ -99,12 +99,6 @@ const pillars = [
 
 function FranchisePage() {
   const { t, lang } = usePPP();
-  const [submitted, setSubmitted] = useState(false);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [city, setCity] = useState("");
-  const [message, setMessage] = useState("");
-
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
       <PPPHeader />
@@ -213,56 +207,21 @@ function FranchisePage() {
               {t("Tell us about your market", "Parlez-nous de votre marché")}
             </h2>
           </Reveal>
-          {submitted ? (
-            <Reveal delay={80} className="mt-6 border border-border bg-card p-6">
-              <p className="font-display text-2xl uppercase">
-                {t("Thanks — we'll be in touch.", "Merci — nous vous contacterons.")}
-              </p>
-            </Reveal>
-          ) : (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSubmitted(true);
-              }}
-              className="mt-6 grid gap-3"
-            >
-              <input
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder={t("Full name", "Nom complet")}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              />
-              <input
-                required
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={t("Email", "Courriel")}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              />
-              <input
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                placeholder={t("City / region of interest", "Ville / région d'intérêt")}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              />
-              <textarea
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder={t("Tell us about yourself", "Parlez-nous de vous")}
-                rows={4}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              />
-              <button
-                type="submit"
-                className="press-tap mt-1 bg-primary py-3.5 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
-              >
-                {t("Submit inquiry", "Envoyer la demande")}
-              </button>
-            </form>
-          )}
+          <p className="mt-4 text-sm text-muted-foreground">
+            {t(
+              "Email us with the city or neighbourhood you have in mind and your questions about franchising.",
+              "Écrivez-nous en précisant la ville ou le quartier envisagé et vos questions sur la franchise.",
+              "Escríbenos con la ciudad o el barrio que tienes en mente y tus preguntas sobre la franquicia.",
+            )}
+          </p>
+          <a
+            href={brandEmailLink(
+              t("Franchise inquiry", "Demande de franchise", "Consulta sobre franquicias"),
+            )}
+            className="inline-flex min-h-11 items-center break-all text-primary underline underline-offset-4 focus-ppp"
+          >
+            {pppBusiness.email}
+          </a>
         </section>
       </main>
       <PPPFooter />

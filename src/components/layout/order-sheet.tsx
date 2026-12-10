@@ -134,9 +134,6 @@ export function OrderSheet() {
               <span className="block font-display text-2xl uppercase leading-none text-primary-foreground">
                 {t("Order direct with O'Crêpe", "Commander direct avec O'Crêpe")}
               </span>
-              <span className="mt-1 block text-xs uppercase tracking-widest text-primary-foreground/80">
-                {t("Best price · earn points", "Meilleur prix · gagnez des points")}
-              </span>
             </span>
             <Sparkles className="h-5 w-5 shrink-0 text-primary-foreground" />
           </button>
@@ -161,33 +158,37 @@ export function OrderSheet() {
             </a>
           )}
 
-          <p className="mt-6 text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-            {t("Or order with a delivery app", "Ou commandez avec une app de livraison")}
-          </p>
-          <ul className="mt-2 grid gap-2 sm:grid-cols-3">
-            {orderingChannels.map((c) => (
-              <li key={c.id}>
-                <a
-                  href={c.orderingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackExternalOrder(c.id)}
-                  aria-label={`${c.labelEn} — ${c.name}`}
-                  className="press-tap group flex h-full flex-col gap-3 border border-border p-3 transition-all hover:-translate-y-0.5 hover:border-primary focus-ppp"
-                >
-                  <img
-                    src={c.logo ?? ""}
-                    alt={c.name}
-                    className="h-8 w-auto self-start transition-transform group-hover:-translate-y-0.5"
-                  />
-                  <span className="flex items-center gap-1 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground">
-                    {c.name}
-                    <ArrowUpRight className="h-3 w-3" />
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          {orderingChannels.length > 0 && (
+            <>
+              <p className="mt-6 text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+                {t("Or order with a delivery app", "Ou commandez avec une app de livraison")}
+              </p>
+              <ul className="mt-2 grid gap-2 sm:grid-cols-3">
+                {orderingChannels.map((c) => (
+                  <li key={c.id}>
+                    <a
+                      href={c.orderingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackExternalOrder(c.id)}
+                      aria-label={`${c.labelEn} — ${c.name}`}
+                      className="press-tap group flex h-full flex-col gap-3 border border-border p-3 transition-all hover:-translate-y-0.5 hover:border-primary focus-ppp"
+                    >
+                      <img
+                        src={c.logo ?? ""}
+                        alt={c.name}
+                        className="h-8 w-auto self-start transition-transform group-hover:-translate-y-0.5"
+                      />
+                      <span className="flex items-center gap-1 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground">
+                        {c.name}
+                        <ArrowUpRight className="h-3 w-3" />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </div>
       <DeliveryAddressSheet

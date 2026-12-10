@@ -45,6 +45,7 @@ describe("O'Crêpe is the only brand in this repository", () => {
     expect(text).not.toMatch(/hochelaga/i);
     expect(text).not.toMatch(/ppp|pizzeria|pppmtl/i);
     expect(text).not.toContain("27982486");
+    expect(text).not.toContain("33596721"); // Inactive Hochelaga store, never Saint-Léonard.
   });
 
   it("never calls the brand a ghost, virtual or delivery-only kitchen", () => {

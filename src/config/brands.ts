@@ -253,7 +253,7 @@ export const BRANDS: Brand[] = [
           note: "hidden",
         },
       ],
-      [{ platform: "doordash", store: "33596721", live: false, note: "inactive" }],
+      [],
     ),
     phone: null,
     email: null,
