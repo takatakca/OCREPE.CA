@@ -1,5 +1,13 @@
 # O'Crêpe — déploiement et vérification
 
+## Contrôle public du 10 décembre 2026 à 18 h 46 HNE
+
+Le DNS public pointe vers VPS2 et l’API des applications Coolify refuse la lecture anonyme (HTTP 401). La ressource reste à identifier. [Relève détaillée](AGENT_HANDOFF.md).
+
+Après un déploiement autorisé, exécuter `python3 scripts/verify-public-release.py <SHA-complet>` avec le SHA indépendant de la version attendue sur la branche de production. La sonde en lecture seule vérifie le statut, le service et la révision exacte de `/healthz` ainsi que l’accueil, le menu, les succursales, le contact et la commande sur les deux domaines HTTPS. Une redirection canonique peut changer de domaine entre ces deux noms si le chemin reste identique. La sonde ne passe aucune commande. Un succès laisse à vérifier les parcours interactifs, les journaux, les données et les intégrations.
+
+## État antérieur
+
 Mise à jour : **2026-12-10 17 h 14 HNE (America/Toronto)**.
 
 ## État actuel : aucun déploiement vérifié
