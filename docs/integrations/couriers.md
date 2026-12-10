@@ -1,3 +1,10 @@
+> **AVERTISSEMENT — documentation héritée de PPP Pizzeria, non applicable telle quelle à O'Crêpe.**
+> Ce fichier est conservé comme référence historique du dépôt source. Ses URLs `pppmtl.com`, noms/IDs de magasin, identifiants marchands, titres de commande, comptes, variables, UUID Coolify et procédures ne sont PAS ceux d'O'Crêpe. Ne les copiez pas, ne créez aucune connexion et ne basculez aucun service à partir de ce guide. État O'Crêpe vérifié le 2026-12-10 : aucun déploiement applicatif confirmé; liens de commande externes désactivés; configuration de paiement non vérifiée. Consultez d'abord `BLOCKERS.md`, `docs/PROJECT_STATUS.md` et `docs/DEPLOYMENT.md`. Toute activation nécessite une validation distincte de Matt.
+
+Connecteurs DoorDash/Uber/Skip et dispatch — runbook PPP historique; aucune clé, intégration transporteur ni procédure d'expédition O'Crêpe n'est confirmée.
+
+---
+
 # Couriers for website delivery orders: DoorDash, Uber, Skip, own driver
 
 > **Pour le propriétaire (FR)** — Quand un client paie une livraison sur pppmtl.com (repas + 5 $ de livraison +
