@@ -215,7 +215,7 @@ function ConnectPage() {
         <section className="mt-8">
           <Link
             to="/offers"
-            className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-ppp"
+            className="inline-flex min-h-11 items-center text-accent underline underline-offset-4 focus-ppp"
           >
             {t("View current offers", "Voir les offres en cours", "Ver las ofertas vigentes")}
           </Link>

@@ -125,11 +125,10 @@ function AboutPage() {
                 <dl className="mt-6 flex flex-wrap items-stretch gap-x-6 gap-y-3 border-t border-border pt-4">
                   {[{ n: openCount, l: t("Open now", "Ouverts") }].map((s) => (
                     <div key={s.l} className="min-w-[5.5rem]">
-                      <dt className="sr-only">{s.l}</dt>
-                      <dd className="font-display text-3xl leading-none sm:text-4xl">{s.n}</dd>
-                      <p className="mt-1 text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground">
+                      <dt className="mt-1 text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground">
                         {s.l}
-                      </p>
+                      </dt>
+                      <dd className="font-display text-3xl leading-none sm:text-4xl">{s.n}</dd>
                     </div>
                   ))}
                 </dl>
@@ -140,10 +139,7 @@ function AboutPage() {
               <div className="clip-rise relative aspect-[4/3] overflow-hidden border border-border sm:aspect-[5/4]">
                 <img
                   src={storefront}
-                  alt={t(
-                    "A O'Crêpe storefront lit up at night in Montréal",
-                    "Une devanture O'Crêpe éclairée le soir à Montréal",
-                  )}
+                  alt={t("A waffle from the O'Crêpe menu", "Une gaufre du menu O'Crêpe")}
                   loading="eager"
                   className="h-full w-full object-cover"
                   style={layer(1)}
@@ -225,7 +221,12 @@ function AboutPage() {
 
             {/* overlapping editorial food composition */}
             <Reveal delay={120} className="relative min-w-0">
-              <div className="no-scrollbar -mx-3 flex max-w-[100vw] gap-3 overflow-x-auto px-3 lg:mx-0 lg:block lg:w-full lg:px-0">
+              <div
+                role="region"
+                tabIndex={0}
+                aria-label={t("Menu photos", "Photos du menu", "Fotos del menú")}
+                className="focus-ppp no-scrollbar -mx-3 flex max-w-[100vw] gap-3 overflow-x-auto px-3 lg:mx-0 lg:block lg:w-full lg:px-0"
+              >
                 <figure className="food-pop relative w-[70vw] shrink-0 overflow-hidden border border-border sm:w-80 lg:w-[78%]">
                   <img
                     src={foodPizza}

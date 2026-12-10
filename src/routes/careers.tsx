@@ -164,7 +164,7 @@ function CareersPage() {
           </p>
           <a
             href={brandEmailLink(t("Job application", "Candidature", "Solicitud de empleo"))}
-            className="inline-flex min-h-11 items-center break-all text-primary underline underline-offset-4 focus-ppp"
+            className="inline-flex min-h-11 items-center break-all text-accent underline underline-offset-4 focus-ppp"
           >
             {pppBusiness.email}
           </a>

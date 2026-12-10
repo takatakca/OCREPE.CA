@@ -107,7 +107,7 @@ function FranchisePage() {
             href={brandEmailLink(
               t("Franchise inquiry", "Demande de franchise", "Consulta sobre franquicias"),
             )}
-            className="inline-flex min-h-11 items-center break-all text-primary underline underline-offset-4 focus-ppp"
+            className="inline-flex min-h-11 items-center break-all text-accent underline underline-offset-4 focus-ppp"
           >
             {pppBusiness.email}
           </a>

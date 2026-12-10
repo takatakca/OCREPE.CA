@@ -22,7 +22,8 @@ export const Route = createFileRoute("/locations/")({
       { property: "og:title", content: "O'Crêpe Locations" },
       {
         property: "og:description",
-        content: "Find an open O'Crêpe, see what's coming soon, and read our location history.",
+        content:
+          "Find the addresses and daily hours for our Notre-Dame-de-Grâce and Saint-Léonard kitchens.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/locations") },
@@ -54,7 +55,7 @@ function LocationsPage() {
         <Section
           title={t("Open now", "Ouverts")}
           locations={openLocations}
-          badgeClass="border-primary text-primary"
+          badgeClass="border-primary text-accent"
         />
         <Section
           title={t("Coming soon", "Bientôt ouvert")}

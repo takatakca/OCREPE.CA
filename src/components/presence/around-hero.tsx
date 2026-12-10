@@ -48,11 +48,10 @@ export function AroundHero() {
               key={s.label}
               className="border-l border-border pl-3 first:border-l-0 first:pl-0 sm:pl-4"
             >
-              <dt className="sr-only">{s.label}</dt>
-              <dd className="font-display text-4xl leading-none">{s.value}</dd>
-              <p className="mt-1 text-[0.55rem] font-bold uppercase tracking-[0.25em] text-muted-foreground">
+              <dt className="mt-1 text-[0.55rem] font-bold uppercase tracking-[0.25em] text-muted-foreground">
                 {s.label}
-              </p>
+              </dt>
+              <dd className="font-display text-4xl leading-none">{s.value}</dd>
             </div>
           ))}
         </dl>
@@ -62,10 +61,7 @@ export function AroundHero() {
         <div className="relative overflow-hidden border border-border" style={layer(0.4)}>
           <img
             src={storefrontNight}
-            alt={t(
-              "The O'Crêpe storefront in Notre-Dame-de-Grâce at night",
-              "La devanture d'O'Crêpe à Notre-Dame-de-Grâce, le soir",
-            )}
+            alt={t("A waffle from the O'Crêpe menu", "Une gaufre du menu O'Crêpe")}
             loading="eager"
             decoding="async"
             className="aspect-[4/3] w-full object-cover sm:aspect-[16/10]"
