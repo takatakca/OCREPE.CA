@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ScamWarning } from "@/components/security/scam-warning";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Printer, RefreshCw } from "lucide-react";
 import { OrderTimeline } from "@/components/order/order-timeline";
@@ -146,6 +147,7 @@ function OrderReceiptPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 pt-24 pb-24 sm:px-6 lg:pt-32">
+      <ScamWarning />
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <Link
           to="/orders"

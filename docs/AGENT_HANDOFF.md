@@ -1,11 +1,18 @@
 # AGENT_HANDOFF — O'Crêpe (ocrepe.ca)
 
-Dernière mise à jour : 2026-12-06 — Taktak (Claude). Branche taktak/clone-pppmtl, tête 094e117, PR #3. Les autres documents de `docs/` (PROJECT_STATUS, TASK_QUEUE, DEPLOYMENT, DECISIONS…) viennent de pppmtl : l'architecture reste valable, mais leurs données PPP (noms, secrets `PPPMTL_*`, adresses) ne s'appliquent pas à O'Crêpe.
+Dernière mise à jour : 2026-12-09 20 h 50 HNE — Taktak (Claude). Branche `taktak/clone-pppmtl`, PR #3 (brouillon) ; `origin/main` (a2ea879, travail de l'agent ChatGPT / TAKATAK MARKETING) fusionné dans la branche sans réécrire l'historique. Les autres documents de `docs/` (PROJECT_STATUS, TASK_QUEUE, DEPLOYMENT, DECISIONS…) viennent de pppmtl : l'architecture reste valable, mais leurs données PPP (noms, secrets `PPPMTL_*`, adresses) ne s'appliquent pas à O'Crêpe.
+
+## Réconciliation avec `main` (2026-12-09)
+
+- `main` contenait une v1 Vite/React (catalogue v3 complet, 198 fiches) et 40 commits de notes. Ils sont fusionnés ici : le code v1 est remplacé par le clone de pppmtl (directive de Matt : copie conforme) ; les notes de `main` sont reprises dans `BLOCKERS.md` et `WORKLOG.md`. `catalogue-ci.yml` (npm) est retiré au profit de `ci.yml` (bun).
+- Règle de l'issue #1 toujours en vigueur : **aucun déploiement** tant que le serveur Contabo n'est pas validé (infrastructure confirmée par Contabo ; intégrité applicative et Coolify non vérifiées).
+- Ajouté : alerte fraude « appel en cours » (connexion, paiement, confirmation de commande).
+- Google Drive : connecteur lié à `promohavana.ca@gmail.com` dans cette session ; notes de Matt et catalogue maître v3 non relus.
 
 ## Vérifié dans cette session
 
-- `tsc --noEmit` OK ; `vitest` 286 réussis / 14 ignorés (32 fichiers) ; `eslint` 0 erreur ; `NITRO_PRESET=node-server vite build` OK.
-- Serveur construit lancé en local : `/`, `/menu`, `/offers`, `/rewards`, `/order`, `/contact`, `/about`, `/locations`, `/connect`, `/help`, `/gift-cards`, `/account`, `/marques`, `/healthz`, `/llms.txt`, `/sitemap.xml` répondent 200 ; aucune occurrence de ppp, pizza, poutine, poulet, Hochelaga, 6280, « boisson » dans les pages HTML.
+- `tsc --noEmit` OK ; `vitest` 288 réussis / 14 ignorés (37 fichiers, après fusion et ajout de l'alerte fraude) ; `eslint` 0 erreur ; `NITRO_PRESET=node-server vite build` OK.
+- Serveur construit lancé en local : `/`, `/menu`, `/offers`, `/rewards`, `/order`, `/contact`, `/about`, `/locations`, `/connect`, `/help`, `/gift-cards`, `/account`, `/marques`, `/healthz`, `/llms.txt`, `/sitemap.xml` répondent 200 (+ `/checkout`, `/account/sign-in`) ; `/healthz` = service `ocrepe` ; aucune occurrence de ppp, pizza, poutine, poulet, Hochelaga, 6280, « boisson » dans les pages HTML.
 - **Non vérifié** : déploiement, ocrepe.ca en direct, paiement Clover réel, PostgreSQL réel, liens de plateformes.
 
 ## Données O'Crêpe (source : directive de Matt)

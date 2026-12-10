@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ScamWarning } from "@/components/security/scam-warning";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, Bike, CreditCard, Landmark, Lock, Phone, ShoppingBag } from "lucide-react";
@@ -390,6 +391,7 @@ function CheckoutPage() {
 
   return (
     <div className="min-h-dvh bg-background">
+      <ScamWarning />
       <PPPHeader />
       <main className="mx-auto max-w-6xl px-4 pt-20 pb-36 sm:px-6 lg:pt-28 lg:pb-24">
         <Link

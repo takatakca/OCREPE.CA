@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ScamWarning } from "@/components/security/scam-warning";
 import { Link } from "@tanstack/react-router";
 import { usePPP } from "@/context/ppp-store";
 import { menuRepository } from "@/lib/menu-repository";
@@ -37,6 +38,7 @@ export function AuthShell({
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
+      <ScamWarning />
       <PPPHeader />
       <main className="mx-auto grid max-w-[110rem] gap-0 px-0 pt-14 lg:grid-cols-[1fr_1fr] lg:pt-24">
         {/* Desktop brand panel */}
