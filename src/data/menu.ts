@@ -135,7 +135,7 @@ export const publicCategories: MenuCategory[] = categories.filter((c) => dishCat
 const popularSet = new Set(mostOrderedItemIds);
 
 // Product artwork matched to the brand's master catalogue v3 by Clover item ID.
-const brandMenuPhotos: Record<string, string> = {
+export const brandMenuPhotos: Readonly<Record<string, string>> = {
   FM3GRQBRXJT5M: "/menu/ocrepe/crepe.webp",
   PKW78B88KZHPY: "/menu/ocrepe/gateau-nutella.webp",
   "9PZ89C9Y5VJA0": "/menu/ocrepe/gateau-oreo.webp",
