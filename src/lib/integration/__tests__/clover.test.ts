@@ -1,8 +1,10 @@
 import { createHmac } from "node:crypto";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cloverItemMap } from "@/config/clover-item-map";
 import { generatedItems } from "@/data/catalog.generated";
-import { menuItems } from "@/data/menu";
+import { brandMenuPhotos, menuItems } from "@/data/menu";
 import { cloverSlotFor, cloverSnapshot } from "@/data/clover/overlay";
 import { cloverPhotoIds } from "@/data/clover/photos.generated";
 import {
@@ -211,7 +213,7 @@ describe("site slot -> Clover item map", () => {
     expect(cloverItemMap).toHaveLength(generatedItems.length);
   });
 
-  it("gives every site item its real Clover price, options and (when there is one) photo", () => {
+  it("gives every site item its real Clover price, options and photo with O’Crêpe brand overrides", () => {
     for (const item of menuItems) {
       const clover = cloverSnapshot.items.find((c) => c.id === cloverSlotFor(item.id))!;
       expect(item.cloverItemId).toBe(clover.id);
@@ -219,8 +221,13 @@ describe("site slot -> Clover item map", () => {
       expect(item.compareAtPrice).toBeNull();
       expect(item.modifierGroups?.length).toBe(siteGroupsFor(cloverSnapshot, clover.id).length);
       if (cloverPhotoIds.includes(clover.id)) {
-        expect(item.image).toBe(`/menu/clover/${clover.id}-1200.webp`);
+        expect(item.image).toBe(brandMenuPhotos[clover.id] ?? `/menu/clover/${clover.id}-1200.webp`);
       }
+    }
+    for (const [cloverId, image] of Object.entries(brandMenuPhotos)) {
+      expect(cloverPhotoIds).toContain(cloverId);
+      const relativePath = image.startsWith("/") ? image.slice(1) : image;
+      expect(existsSync(resolve(process.cwd(), "public", relativePath))).toBe(true);
     }
     expect(cloverPhotoIds.length).toBeGreaterThanOrEqual(160);
   });
