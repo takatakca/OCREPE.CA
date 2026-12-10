@@ -102,6 +102,13 @@ function OrderPage() {
 
   const activeName = categories.find((c) => c.id === activeCategory);
   const popular = useMemo(() => menuRepository.getPopularItems(locationId, 10), [locationId]);
+  const hasDeals = useMemo(
+    () =>
+      categories.some((c) =>
+        menuRepository.getItemsInCategory(c.id, locationId).some((i) => i.compareAtPrice != null),
+      ),
+    [categories, locationId],
+  );
 
   return (
     <div className="min-h-dvh bg-background pb-28 lg:pb-0">
@@ -283,13 +290,13 @@ function OrderPage() {
         </div>
 
         <div className="mt-2 flex gap-1.5">
-          {(
-            [
-              ["all", t("All", "Tout")],
-              ["popular", t("Most ordered", "Plus commandés")],
-              ["deals", t("On sale", "En rabais")],
-            ] as const
-          ).map(([id, label]) => (
+          {[
+            ["all", t("All", "Tout")] as const,
+            ...(popular.length > 0
+              ? [["popular", t("Most ordered", "Plus commandés")] as const]
+              : []),
+            ...(hasDeals ? [["deals", t("On sale", "En rabais")] as const] : []),
+          ].map(([id, label]) => (
             <button
               key={id}
               onClick={() => setFilter(id)}

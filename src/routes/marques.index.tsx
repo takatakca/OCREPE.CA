@@ -20,7 +20,7 @@ export const Route = createFileRoute("/marques/")({
   head: ({ match }) => {
     const kitchen: KitchenId = defaultKitchen(currentBrand(), match.search.cuisine);
     const k = KITCHENS[kitchen];
-    const title = `Tous nos restaurants · ${k.labelFr}, Montréal`;
+    const title = `Notre restaurant · ${k.labelFr}, Montréal`;
     const description = `Les restaurants de notre cuisine ${k.area} (${k.street}, ${k.city}) : un seul panier, une seule commande.`;
     return {
       meta: [

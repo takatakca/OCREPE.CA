@@ -2,6 +2,10 @@
 
 Dernière mise à jour : 2026-12-09 20 h 50 HNE — Taktak (Claude). Branche `taktak/clone-pppmtl`, tête poussée 6daab65 (fusion de main incluse), PR #3 (brouillon, mergeable) ; `origin/main` (a2ea879, travail de l'agent ChatGPT / TAKATAK MARKETING) fusionné dans la branche sans réécrire l'historique. Les autres documents de `docs/` (PROJECT_STATUS, TASK_QUEUE, DEPLOYMENT, DECISIONS…) viennent de pppmtl : l'architecture reste valable, mais leurs données PPP (noms, secrets `PPPMTL_*`, adresses) ne s'appliquent pas à O'Crêpe.
 
+## Audit du site construit — 2026-12-10 12 h HNE
+
+Serveur node-server local, exploration à partir du sitemap et des liens internes : 23 pages en 200, 56 ressources statiques sans erreur, /robots.txt, /llms.txt, /healthz, manifeste sans mention PPP/pizza/poutine/Hochelaga. Corrigé : puces de recherche d'autres marques (accueil, recherche), rail « Plus commandés » vide sur /menu (masqué tant qu'aucun best-seller O'Crêpe n'existe), onglets « Plus commandés » / « En rabais » vides sur /order (masqués si vides), titre et texte de /marques pour une marque unique. Aucune décision de Matt touchée. ocrepe.ca en direct : inchangé (page de transition, /healthz 404).
+
 ## État vérifié en direct — 2026-12-10 05 h 50 HNE
 
 - ocrepe.ca : HTTPS 200 (nginx/1.27.5, last-modified 2026-11-25), page de transition ; `/healthz` 404 ; DNS 209.145.49.63. Site React non LIVE.

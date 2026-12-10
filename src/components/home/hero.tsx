@@ -14,9 +14,9 @@ const cravings = [
   { en: "Crêpes", fr: "Crêpes" },
   { en: "Waffles", fr: "Gaufres" },
   { en: "Cakes", fr: "Gâteaux" },
-  { en: "Shawarma", fr: "Shawarma" },
-  { en: "Burger", fr: "Burger" },
-  { en: "Combos", fr: "Combos" },
+  { en: "Cheesecake", fr: "Cheesecake" },
+  { en: "Slush", fr: "Slush" },
+  { en: "Drinks", fr: "Breuvages" },
 ];
 
 export function Hero() {

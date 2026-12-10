@@ -555,18 +555,25 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
           {t("Our kitchens", "Nos cuisines")}
         </p>
         <h1 className="mt-1 font-display text-4xl uppercase leading-none sm:text-6xl">
-          {t("All our restaurants", "Tous nos restaurants")}
+          {brands.length > 1
+            ? t("All our restaurants", "Tous nos restaurants")
+            : t("Our restaurant", "Notre restaurant")}
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
-          {kitchen === "ndg"
+          {brands.length <= 1
             ? t(
-                "One kitchen, many restaurants: add dishes from several of them to the same cart and pay once.",
-                "Une cuisine, plusieurs restaurants : ajoutez des plats de plusieurs d’entre eux au même panier et payez une seule fois.",
+                "Order directly from our kitchen, for pickup or by phone.",
+                "Commandez directement à notre cuisine, pour ramassage ou par téléphone.",
               )
-            : t(
-                "Order from these restaurants on the delivery apps or by phone.",
-                "Commandez ces restaurants sur les applications de livraison ou par téléphone.",
-              )}
+            : kitchen === "ndg"
+              ? t(
+                  "One kitchen, many restaurants: add dishes from several of them to the same cart and pay once.",
+                  "Une cuisine, plusieurs restaurants : ajoutez des plats de plusieurs d’entre eux au même panier et payez une seule fois.",
+                )
+              : t(
+                  "Order from these restaurants on the delivery apps or by phone.",
+                  "Commandez ces restaurants sur les applications de livraison ou par téléphone.",
+                )}
         </p>
 
         <div

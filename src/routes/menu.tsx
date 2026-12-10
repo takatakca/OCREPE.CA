@@ -148,7 +148,9 @@ function MenuPage() {
           className="no-scrollbar sticky top-14 z-40 flex gap-1.5 overflow-x-auto border-t border-border bg-background/95 px-3 py-2 backdrop-blur-xl sm:px-6 lg:top-24"
         >
           {[
-            { id: "most-ordered", label: t("Most ordered", "Plus commandés") },
+            ...(popular.length > 0
+              ? [{ id: "most-ordered", label: t("Most ordered", "Plus commandés") }]
+              : []),
             ...categories.map((c) => ({ id: c.id, label: localizedName(c, lang) })),
           ].map((c) => (
             <a
@@ -171,27 +173,29 @@ function MenuPage() {
         </div>
 
         <div data-rail-root>
-          <MenuRail
-            id="most-ordered"
-            kicker={
-              <>
-                <Flame className="h-3.5 w-3.5" />
-                {t("Ordered again and again", "Commandé encore et encore")}
-              </>
-            }
-            title={t("Most ordered", "Les plus commandés")}
-            count={t(`${popular.length} products`, `${popular.length} produits`)}
-          >
-            {popular.map((item, i) => (
-              <ProductCard
-                key={item.id}
-                item={item}
-                index={i}
-                onOpen={setActive}
-                badge={t("Popular", "Populaire")}
-              />
-            ))}
-          </MenuRail>
+          {popular.length > 0 ? (
+            <MenuRail
+              id="most-ordered"
+              kicker={
+                <>
+                  <Flame className="h-3.5 w-3.5" />
+                  {t("Ordered again and again", "Commandé encore et encore")}
+                </>
+              }
+              title={t("Most ordered", "Les plus commandés")}
+              count={t(`${popular.length} products`, `${popular.length} produits`)}
+            >
+              {popular.map((item, i) => (
+                <ProductCard
+                  key={item.id}
+                  item={item}
+                  index={i}
+                  onOpen={setActive}
+                  badge={t("Popular", "Populaire")}
+                />
+              ))}
+            </MenuRail>
+          ) : null}
 
           {categories.map((c) => {
             const items = menuRepository.getItemsInCategory(c.id, locationId);
