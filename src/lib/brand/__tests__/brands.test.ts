@@ -128,6 +128,21 @@ describe("O'Crêpe data (Matt's directive)", () => {
     expect(about).toContain("450-999-4999");
   });
 
+  it("publishes a menu only for the location with a verified catalogue", () => {
+    const graph = brandJsonLd(ocrepe)["@graph"];
+    expect(graph).toContainEqual(
+      expect.objectContaining({
+        url: "https://ocrepe.ca/locations/ndg",
+        hasMenu: { "@id": "https://ocrepe.ca/#menu" },
+      }),
+    );
+    const saintLeonard = graph.find(
+      (node) => "url" in node && node.url === "https://ocrepe.ca/locations/saint-leonard",
+    );
+    expect(saintLeonard).toBeDefined();
+    expect(saintLeonard).not.toHaveProperty("hasMenu");
+  });
+
   it("links no marketplace store until one is live", () => {
     for (const k of ocrepe.kitchens) for (const link of k.orderLinks) expect(link.live).toBe(false);
   });

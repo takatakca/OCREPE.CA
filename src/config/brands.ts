@@ -43,6 +43,7 @@ export type OrderLink =
 
 export interface Kitchen {
   id: KitchenId;
+  locationSlug: string;
   labelEn: string;
   labelFr: string;
   area: string;
@@ -140,6 +141,7 @@ export const CLOVER_ONLINE_ORDERING_URL: string | null =
 export const KITCHENS: Record<KitchenId, Kitchen> = {
   ndg: {
     id: "ndg",
+    locationSlug: "ndg",
     labelEn: "NDG",
     labelFr: "NDG",
     area: "Notre-Dame-de-Grâce",
@@ -151,6 +153,7 @@ export const KITCHENS: Record<KitchenId, Kitchen> = {
   },
   "st-leonard": {
     id: "st-leonard",
+    locationSlug: "saint-leonard",
     labelEn: "Saint-Léonard",
     labelFr: "Saint-Léonard",
     area: "Saint-Léonard",

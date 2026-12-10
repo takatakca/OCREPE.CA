@@ -6,7 +6,7 @@ export const SITE_URL = "https://ocrepe.ca";
 export const homeSeo = {
   title: "O'Crêpe | Crêpes & waffles in NDG and Saint-Léonard",
   description:
-    "Explore crêpes, waffles and cakes at O'Crêpe in Montréal. Find the menu, addresses and opening hours for Notre-Dame-de-Grâce and Saint-Léonard.",
+    "Explore crêpes, waffles and cakes at O'Crêpe in Montréal. Find the NDG menu and the addresses and hours of our NDG and Saint-Léonard kitchens.",
 };
 
 /**

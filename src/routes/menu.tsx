@@ -24,13 +24,12 @@ export const Route = createFileRoute("/menu")({
       {
         name: "description",
         content:
-          "Browse crêpes, waffles, cakes, cheesecake and cold beverages at O'Crêpe in Notre-Dame-de-Grâce and Saint-Léonard.",
+          "Browse the published O'Crêpe menu for Notre-Dame-de-Grâce, with crêpes, waffles, cakes and cold beverages.",
       },
       { property: "og:title", content: "O'Crêpe Menu | Montréal" },
       {
         property: "og:description",
-        content:
-          "See the desserts, drinks, prices and available options at our two Montréal locations.",
+        content: "See the desserts, drinks, prices and options on the Notre-Dame-de-Grâce menu.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -129,7 +128,7 @@ function MenuPage() {
             </p>
             <div className="mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
               <h1 className="min-w-0 font-display text-3xl uppercase leading-none sm:text-6xl">
-                {t("The full O'Crêpe menu", "Le menu O'Crêpe complet")}
+                {t("O'Crêpe NDG menu", "Menu O'Crêpe NDG", "Menú de O'Crêpe NDG")}
               </h1>
               <button
                 onClick={() => openSearch()}

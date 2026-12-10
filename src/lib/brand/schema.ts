@@ -19,6 +19,7 @@ import {
   itemForClover,
   primaryOrderUrl,
 } from "@/lib/brand/facts";
+import { locationBySlug } from "@/config/locations";
 import type { MenuItem } from "@/data/menu";
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -64,6 +65,7 @@ export function brandJsonLd(brand: Brand) {
 
   const restaurants = brand.kitchens.map(({ kitchen: id, googleCid }) => {
     const k = KITCHENS[id];
+    const location = locationBySlug(k.locationSlug);
     const links = liveLinks(brand, id).map((l) => orderLinkUrl(l, "fr"));
     return {
       "@type": "Restaurant",
@@ -72,7 +74,7 @@ export function brandJsonLd(brand: Brand) {
       ...(brand.alternateNames?.length ? { alternateName: brand.alternateNames } : {}),
       description: brandSeo(brand).description,
       keywords: brandKeywords(brand).join(", "),
-      url: `${origin}/`,
+      url: `${origin}/locations/${k.locationSlug}`,
       telephone: phone.e164,
       ...(heroImages.length ? { image: heroImages } : {}),
       servesCuisine: ["Fast food", ...brand.cuisine.fr],
@@ -99,7 +101,7 @@ export function brandJsonLd(brand: Brand) {
             ],
           }
         : {}),
-      hasMenu: { "@id": `${origin}/#menu` },
+      ...(location?.menuScope === "verified" ? { hasMenu: { "@id": `${origin}/#menu` } } : {}),
       acceptsReservations: false,
       ...(googleCid ? { hasMap: googleMapsUrl(googleCid) } : {}),
       sameAs: [...(googleCid ? [googleMapsUrl(googleCid)] : []), ...links],

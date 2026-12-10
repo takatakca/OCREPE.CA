@@ -33,7 +33,7 @@ export const Route = createFileRoute("/order")({
       {
         name: "description",
         content:
-          "Choose crêpes, waffles, cakes and cold beverages from the O'Crêpe menu for Notre-Dame-de-Grâce or Saint-Léonard.",
+          "Choose crêpes, waffles, cakes and cold beverages from the published O'Crêpe Notre-Dame-de-Grâce menu.",
       },
       { property: "og:title", content: "Plan Your Order | O'Crêpe Montréal" },
       {
