@@ -1,6 +1,6 @@
 # O'Crêpe — état du projet
 
-Dernière vérification : **2026-12-10 17 h 04 HNE (America/Toronto)**  
+Dernière vérification : **2026-12-10 17 h 06 HNE (America/Toronto)**  
 Dépôt : [takatakca/OCREPE.CA](https://github.com/takatakca/OCREPE.CA) · Branche de travail : `taktak/clone-pppmtl` · PR [#3](https://github.com/takatakca/OCREPE.CA/pull/3).
 
 ## Décision de statut
@@ -8,8 +8,8 @@ Dépôt : [takatakca/OCREPE.CA](https://github.com/takatakca/OCREPE.CA) · Branc
 **NON LIVE — NON TERMINÉ.** Le code de la nouvelle application est sur une branche de PR brouillon. Il n'est ni fusionné dans `main`, ni confirmé comme déployé sur le domaine. Ne pas annoncer « prêt à commander » ou « en production ».
 
 - Production observée : [ocrepe.ca](https://ocrepe.ca/) affiche encore « Notre nouveau site arrive bientôt » et un lien vers ON2GO (vérifié par lecture publique le 10 décembre 2026). Une vérification directe antérieure le 10 décembre rapporte HTTPS 200 sur cette page de transition et `/healthz = 404`; le lecteur web de cette session n'a pas pu ouvrir `/healthz`. Aucun SHA de runtime n'est prouvé.
-- Source applicative : PR #3 ouverte, **draft**, non fusionnée, dernier SHA applicatif testé `0deccf6f68dbaf065aa58923f106044f83fca8b3`.
-- CI finale de la passe documentaire : [run 48658210669](https://github.com/takatakca/OCREPE.CA/actions/runs/48658210669), événement `pull_request`, terminé `success` sur le SHA exact `0deccf6f68dbaf065aa58923f106044f83fca8b3`. Les deux jobs ont réussi : TypeScript/lint/tests/build Nitro; PostgreSQL 16 migrations 0001–0004, rôle limité, RLS/paiements atomiques/leases et tests de commandes durables/dispatch. C'est une preuve CI, pas une preuve de staging ou de production.
+- Source applicative : PR #3 ouverte, **draft**, non fusionnée, dernier SHA documentaire testé `96c46b850d31ae725473c0612aaf6cf9a5972dd2`.
+- CI finale après le nettoyage documentaire : [run 48658661585](https://github.com/takatakca/OCREPE.CA/actions/runs/48658661585), événement `pull_request`, terminé `success` sur le SHA exact `96c46b850d31ae725473c0612aaf6cf9a5972dd2`. Les deux jobs ont réussi : TypeScript/lint/tests/build Nitro; PostgreSQL 16 migrations 0001–0004, rôle limité, RLS/paiements atomiques/leases et tests de commandes durables/dispatch. C'est une preuve CI, pas une preuve de staging ou de production.
 - Audit local rapporté dans WORKLOG/AGENT_HANDOFF (10 décembre, 12 h HNE) : 23 routes HTML en 200, 56 ressources statiques sans erreur; navigation et éléments vides corrigés; tsc, lint, tests et build réussis. Non reproduit dans cette session et non assimilé à un test public.
 - Données codées : O'Crêpe seul, deux cuisines (NDG 6284 av. Somerled; Saint-Léonard 5839 rue Jean-Talon E), 11 h–23 h, téléphone 450-999-4999, dix articles du menu O'Crêpe, liens d'applis désactivés. Ces données restent soumises aux confirmations listées dans BLOCKERS.md.
 
