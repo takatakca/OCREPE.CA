@@ -40,12 +40,17 @@ describe("O'Crêpe is the only brand in this repository", () => {
     }
   });
 
-  it("uses the catalogue artwork for the four matched desserts and the Clover photo for waffles", () => {
+  it("uses the catalogue artwork for all ten public menu items", () => {
     expect(itemForClover("FM3GRQBRXJT5M")?.image).toBe("/menu/ocrepe/crepe.webp");
     expect(itemForClover("PKW78B88KZHPY")?.image).toBe("/menu/ocrepe/gateau-nutella.webp");
     expect(itemForClover("9PZ89C9Y5VJA0")?.image).toBe("/menu/ocrepe/gateau-oreo.webp");
     expect(itemForClover("E7T25Y1XPHN3A")?.image).toBe("/menu/ocrepe/gateau-ferrero-rocher.webp");
-    expect(itemForClover("4RZHQEWZ5EZ8W")?.image).toBe("/menu/clover/4RZHQEWZ5EZ8W-1200.webp");
+    expect(itemForClover("4RZHQEWZ5EZ8W")?.image).toBe("/menu/ocrepe/gaufre.webp");
+    expect(itemForClover("9BH4C37D32D98")?.image).toBe("/menu/ocrepe/cheesecake-oreo.webp");
+    expect(itemForClover("XBC44J0XGW846")?.image).toBe("/menu/ocrepe/slush.webp");
+    expect(itemForClover("SVDF5RFFFHAPY")?.image).toBe("/menu/ocrepe/orange-crush.webp");
+    expect(itemForClover("6CE1CW5KW31MT")?.image).toBe("/menu/ocrepe/coca-cola.webp");
+    expect(itemForClover("JX7E4HAPBSHAA")?.image).toBe("/menu/ocrepe/pepsi.webp");
   });
 
   it("carries no other brand's name, store or Hochelaga", () => {

@@ -140,6 +140,12 @@ export const brandMenuPhotos: Readonly<Record<string, string>> = {
   PKW78B88KZHPY: "/menu/ocrepe/gateau-nutella.webp",
   "9PZ89C9Y5VJA0": "/menu/ocrepe/gateau-oreo.webp",
   E7T25Y1XPHN3A: "/menu/ocrepe/gateau-ferrero-rocher.webp",
+  "4RZHQEWZ5EZ8W": "/menu/ocrepe/gaufre.webp",
+  "9BH4C37D32D98": "/menu/ocrepe/cheesecake-oreo.webp",
+  XBC44J0XGW846: "/menu/ocrepe/slush.webp",
+  SVDF5RFFFHAPY: "/menu/ocrepe/orange-crush.webp",
+  "6CE1CW5KW31MT": "/menu/ocrepe/coca-cola.webp",
+  JX7E4HAPBSHAA: "/menu/ocrepe/pepsi.webp",
 };
 
 /**
