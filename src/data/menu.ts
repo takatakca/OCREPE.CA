@@ -150,7 +150,6 @@ export const menuItems: MenuItem[] = generatedItems.map((generated) => {
   const i = withClover(generated);
   return {
     ...i,
-    image: (i.cloverItemId && brandMenuPhotos[i.cloverItemId]) || i.image,
     badges: [
       ...(popularSet.has(i.id) ? (["popular"] as const) : []),
       ...(i.compareAtPrice ? (["deal"] as const) : []),
@@ -160,9 +159,12 @@ export const menuItems: MenuItem[] = generatedItems.map((generated) => {
 });
 
 /** What the O'Crêpe site SHOWS and searches: its own dishes only (src/config/brands.ts). */
-export const publicMenuItems: MenuItem[] = menuItems.filter(
-  (i) => i.cloverItemId != null && OCREPE_DISHES.has(i.cloverItemId),
-);
+export const publicMenuItems: MenuItem[] = menuItems
+  .filter((item) => item.cloverItemId != null && OCREPE_DISHES.has(item.cloverItemId))
+  .map((item) => {
+    const artwork = item.cloverItemId && brandMenuPhotos[item.cloverItemId];
+    return artwork ? { ...item, image: artwork } : item;
+  });
 
 /** No O'Crêpe promotion has been confirmed (BLOCKERS.md), so no offer is invented. */
 export const offers: Offer[] = [];

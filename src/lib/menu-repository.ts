@@ -89,7 +89,8 @@ export const staticMenuRepository: MenuRepository = {
   getItems: (locationId) => availableItems(locationId),
   getItemsInCategory: (categoryId, locationId) =>
     availableItems(locationId).filter((i) => i.categoryId === categoryId),
-  getItem: (itemId) => allItems.find((i) => i.id === itemId) ?? null,
+  getItem: (itemId) =>
+    staticItems.find((i) => i.id === itemId) ?? allItems.find((i) => i.id === itemId) ?? null,
   getModifierGroups: (itemId) => allItems.find((i) => i.id === itemId)?.modifierGroups ?? [],
   getCollections: () => [
     {

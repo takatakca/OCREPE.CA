@@ -40,6 +40,14 @@ describe("O'Crêpe is the only brand in this repository", () => {
     }
   });
 
+  it("uses the catalogue artwork for the four matched desserts and the Clover photo for waffles", () => {
+    expect(itemForClover("FM3GRQBRXJT5M")?.image).toBe("/menu/ocrepe/crepe.webp");
+    expect(itemForClover("PKW78B88KZHPY")?.image).toBe("/menu/ocrepe/gateau-nutella.webp");
+    expect(itemForClover("9PZ89C9Y5VJA0")?.image).toBe("/menu/ocrepe/gateau-oreo.webp");
+    expect(itemForClover("E7T25Y1XPHN3A")?.image).toBe("/menu/ocrepe/gateau-ferrero-rocher.webp");
+    expect(itemForClover("4RZHQEWZ5EZ8W")?.image).toBe("/menu/clover/4RZHQEWZ5EZ8W-1200.webp");
+  });
+
   it("carries no other brand's name, store or Hochelaga", () => {
     const text = JSON.stringify([BRANDS, KITCHENS, restaurantLocations, pppBusiness]);
     expect(text).not.toMatch(/hochelaga/i);
