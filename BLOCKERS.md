@@ -63,3 +63,11 @@ Mis à jour : 2026-12-11 09:06 HNE — PR #4, CI finale et retest live.
 - Les blocages d'accès et de décision restent inchangés : Drive désactivé administrativement; VPS/Coolify runtime non vérifié; Merchant Portal DoorDash non accessible; Clover merchant/test environment absent; adresse/heures/prix et promotion litigieux non confirmés; exports Canva officiels manquants.
 - Aucun déploiement, aucune fusion, aucun changement commercial; ORDER_LINKS reste null et Hochelaga reste exclu. Statut général PARTIEL — PAS LIVE. Voir docs/PREDEPLOYMENT-CHECKLIST.md.
 
+
+
+## État final de synchronisation — 2026-12-11 09:12 HNE
+
+- PR #4 reste ouverte en brouillon, non fusionnée et non déployée. Synchronisation de main vers la branche par un commit de merge normal `7bb807aab8c38ac31e83b79b8b1effa587e359af`; comparaison `main...feat/bilingual-storefront-seo-2026-12-11` : 41 commits en avance, 0 en retard; merge base = main `7cd6b1f`. GitHub confirme `mergeable=true` / `mergeable_state=clean`.
+- CI après synchronisation : Catalogue CI #71 (48799533635, push) et #72 (48799543240, pull_request) terminés success. Job verify : npm ci, npm test (21/21), npm run build et npm run verify:build tous success.
+- Ce statut GitHub n'enlève aucun blocage de production : `ocrepe.ca` sert encore la page d'attente; VPS/Coolify, accès DoorDash Merchant, Clover preview, décisions propriétaires et assets officiels restent nécessaires. Google Drive demeure DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false et le journal n'a pas été écrit.
+- Aucun merge de la PR vers main, déploiement, achat, commande, paiement, email, reset ou suppression.

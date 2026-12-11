@@ -98,3 +98,15 @@ The repository contains a Vite + React + TypeScript brand website, but the publi
 - Retest public : apex affiche encore la page d'attente; www, robots.txt et sitemap.xml n'ont pas pu être lus par l'outil Web. Ce build reste non LIVE.
 - Drive reste DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucun journal Drive n'a été lu ou modifié. VPS/Coolify, DoorDash Merchant, Clover preview, confirmations commerciales et exports Canva demeurent les blocages listés dans docs/PREDEPLOYMENT-CHECKLIST.md.
 - Aucun merge, déploiement, achat, commande, paiement, email, reset ni suppression.
+
+
+## Addendum final — 2026-12-11 09:12 HNE — branche synchronisée, non LIVE
+
+- La PR #4 a été synchronisée avec le main actuel par commit Git normal `7bb807aab8c38ac31e83b79b8b1effa587e359af` (parents : ancienne tête de branche `9658419` et main `7cd6b1f`). Aucun reset ni rebase forcé. La branche est maintenant à jour : `main...branche` = 41 commits d'avance, 0 en retard; merge base = main. État GitHub PR : open, draft, non fusionnée, `mergeable=true`, `mergeable_state=clean`.
+- CI sur le commit de synchronisation : Catalogue CI #71 (48799533635, push) et #72 (48799543240, pull_request) tous deux success. Chaque job a achevé npm ci, npm test (21/21), npm run build et npm run verify:build.
+- Retest public : `https://ocrepe.ca/` affiche encore « Notre nouveau site arrive bientôt » avec un renvoi ON2GO. Le navigateur n'a pas pu lire `www.ocrepe.ca`, `/robots.txt` ni `/sitemap.xml`; ces éléments restent non vérifiés.
+- Google Drive : découverte actuelle = DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Impossible de lire ou écrire le journal; Workspace admin requis.
+- Restent pour 100% LIVE : accès vérifié et contrôle d'intégrité/backup/rollback VPS-Coolify; autorisation explicite de release; confirmations Matt sur données commerciales; accès marchand pour DoorDash et Clover preview sans transaction; exports Canva approuvés et contenu produit bilingue validé; après déploiement, tests desktop/mobile/accessibilité/PageSpeed, DNS/TLS/canonical, robots/sitemap live et parcours de commande certifié.
+- Aucune commande, transaction, achat, paiement, modification des prix/adresses/horaires, activation de lien de commande, email, suppression, reset ou déploiement.
+
+**Décision : PARTIEL — code et pipeline validés, PR proprement fusionnable mais encore en brouillon; production non LIVE.**
