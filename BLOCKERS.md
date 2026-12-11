@@ -43,3 +43,16 @@ Mis à jour : 2026-12-09 16:43 HNE — re-vérification domaine, CI et accès Dr
 - Application/runtime post-restauration non vérifiés : absence d'accès VPS/Coolify. CI vert = validation du code, pas validation production.
 - Drive : toujours DISABLED_BY_ADMIN / NOT_AVAILABLE; recherche Library O'Crêpe sans résultat. Notes écrites dans GitHub seulement.
 - Aucun prix, aucune succursale, aucun lien de commande modifié; Hochelaga demeure inactif; aucun déploiement ni email TERMINÉ.
+
+
+## Addendum — préparation vitrine bilingue et déploiement (2026-12-11)
+
+- B-9 — langues : partiellement débloqué dans une branche, pas en production. La branche feat/bilingual-storefront-seo-2026-12-11 prépare l'interface et les pages principales en FR/EN, avec URL locales et sélecteur de langue. Le catalogue maître produits reste volontairement en français (noms, catégories, descriptions) jusqu'à l'approbation d'une version bilingue; la page anglaise le précise. Aucun changement sur main ni sur ocrepe.ca tant que la branche n'est pas revue/fusionnée et déployée avec autorisation.
+- SEO source — prêt à vérifier, non LIVE. Métadonnées localisées, canonical, OG, hreflang, JSON-LD Organization/Restaurant/WebSite/WebPage, sitemap et robots sont générés/présents dans la branche. Vérifier le build statique et le serveur qui doit servir les documents dist/<route>/index.html; l'état LIVE reste inconnu tant qu'il n'est pas déployé.
+- Tests — CI déclenchée, verdict en attente lors de la dernière note. Run 48724041888 (#53) sur le commit e0c190a651bc30ca166e87367c7a03fc607e54b4 est en cours à l'instant de la note. Ne pas annoncer tests verts avant conclusion GitHub Actions.
+- Pré-déploiement — accès/proofs manquants : l'opérateur autorisé doit vérifier l'intégrité du VPS restauré, la ressource Coolify exacte, le build/output dist, les domaines, reverse proxy, DNS/TLS, sauvegarde et rollback. Aucun redémarrage, reset ou déploiement depuis cette branche.
+- DoorDash : besoin de confirmation du merchant/store ID, de la branche/adresse, du rattachement de catalogue et du statut Pizzeria/shared kitchen dans le Merchant Portal; aucun changement public effectué.
+- Clover : identifier l'établissement associé à /online-ordering/6280 vs NDG canonique 6284; besoin d'une prévisualisation/test marchand autorisé sans commande réelle. ORDER_LINKS=null maintenu.
+- Google Drive : toujours DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; administrateur Workspace doit réactiver le connecteur et les permissions du journal de marque avant lecture/écriture. Pas de contournement.
+- Données toujours bloquées : prix de base Poutine Steak et (2) FROMAGE FETA; offre spéciale Bol −50 %; divergences NDG/horaires/gaufre; Hochelaga exclu tant que Matt ne le réactive pas explicitement. Les valeurs canoniques du dépôt ne sont pas modifiées.
+- Détail et critères : docs/PREDEPLOYMENT-CHECKLIST.md. Statut général reste PARTIEL — NOT LIVE-CERTIFIED.
