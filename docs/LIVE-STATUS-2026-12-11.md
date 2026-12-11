@@ -89,3 +89,16 @@ The repository contains a Vite + React + TypeScript brand website, but the publi
 7. Only after those blockers are cleared: release through the approved deployment path, run live smoke checks, PageSpeed, mobile/accessibility and channel-specific QA, then update the completion status.
 
 **Disposition: PARTIAL — NOT 100% LIVE. No completion email.**
+
+
+## Addendum — 2026-12-11 00:59 HNE — préparation FR/EN, sans déploiement
+
+La branche feat/bilingual-storefront-seo-2026-12-11 a préparé une vitrine FR/EN, les dix routes statiques, des métadonnées par page et langue, hreflang, Open Graph, JSON-LD, robots et sitemap. PR #4 est ouverte en brouillon vers main : https://github.com/takatakca/OCREPE.CA/pull/4. Elle n'est pas fusionnée.
+
+**Validation dépôt :** GitHub Actions run #69 (48724614866) sur commit 77f619cc76248c111cb92e88197e0afbb014670e : npm ci, npm test 21/21, npm run build et npm run verify:build terminés avec succès. La vérification du bundle confirme dix documents statiques, leurs canonicals/langues/hreflang/JSON-LD, robots.txt et sitemap.xml. Le run de vérification PR #70 est encore en cours au moment de la note.
+
+**Validation production :** retest Web du 2026-12-11 sur https://ocrepe.ca/ et https://www.ocrepe.ca/ : les deux continuent d'afficher « Notre nouveau site arrive bientôt » avec renvoi ON2GO. Les versions live de robots.txt et sitemap.xml ne sont pas accessibles par l'outil Web utilisé; ne pas affirmer qu'elles sont publiées. Le code de la branche n'est donc pas LIVE.
+
+Les blocages P0 restent : vérifier VPS/Contabo/Coolify et l'intégrité applicative avant tout déploiement; confirmer données d'adresse/heures/prix par Matt; confirmer compte/catalogue DoorDash depuis le Merchant Portal; résoudre identité Clover 6280 vs adresse canonique 6284 et obtenir un aperçu marchand sans commande ni paiement. B-10 Drive reste bloqué administrativement : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; journal Google Drive non lu ni écrit. Aucun email, merge, déploiement, commande, paiement, reset ou suppression.
+
+**Décision : PARTIEL — code de branche validé par CI, site public non déployé. Ne pas envoyer TERMINÉ.**
