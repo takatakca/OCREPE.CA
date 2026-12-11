@@ -1,5 +1,5 @@
-import { BRAND, HOURS, LOCATIONS, PHONE } from "../config/business";
-import { pathForRoute, type Locale } from "./i18n";
+import { BRAND, HOURS, LOCATIONS, PHONE } from "../config/business.ts";
+import { pathForRoute, type Locale } from "./i18n.ts";
 import type { Route } from "./router";
 
 export const SEO_ROUTES: readonly Route[] = ["/", "/menu", "/emplacements", "/commander", "/mentions-legales"];
