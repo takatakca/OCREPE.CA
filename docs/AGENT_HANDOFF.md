@@ -1,62 +1,106 @@
 # AGENT_HANDOFF — O'Crêpe (ocrepe.ca)
 
-Dernière mise à jour : 2026-12-09 02:10 HNE — ChatGPT.
+## 10 décembre 2026 à 19 h 29 HNE — Correctifs publiés sur la PR nº 3, production NON FINALISÉE
 
-## État vérifié (repris sans repartir de zéro)
-- Dépôt : `takatakca/OCREPE.CA`, branche `main`.
-- Notes précédentes relues : `WORKLOG.md`, `BLOCKERS.md`, `README.md`, `COMPANY-INFORMATION.md` v3, ce handoff et issue #1.
-- Issue #1 « Build the brand website — brief » est fermée (state_reason: not_planned) et dit explicitement : construire dans le dépôt seulement, ne pas déployer tant que le serveur Contabo (ticket 16240531435) n'est pas restauré.
-- Code actuel : `src/config/business.ts` (2 emplacements, NDG + Saint-Léonard; heures canoniques 11 h–23 h; commande directe null), `src/data/menu.json` (catalogue v3, 198 fiches), `src/components/MenuView.tsx`, pages et garde-fous.
-- 2026-12-09 : libellé du tarif plateforme corrigé de « Livraison (DoorDash) » à « Livraison (plateforme) » tant qu'aucun lien partenaire n'est confirmé. Test ajouté dans `test/canonical.test.tsx` pour empêcher l'affirmation d'un partenaire actif.
-- Commit code : `b15902b4cca60d17bc1e638bcfec6066f5e6867a`; commit test : `2a151f0b055f82466234cdec236a278d93e84521`.
-- GitHub Actions run `48249279393` sur commit `2a151f0` : succès confirmé. Étapes npm ci, npm test et npm run build terminées avec succès.
-- Domaine vérifié : https://ocrepe.ca/ affiche toujours « Notre nouveau site arrive bientôt » et renvoie vers ON2GO; le site React du dépôt n'est pas LIVE.
-- Fiche ON2GO publique : https://on2go.ca/restaurants/ocrepe/ ; elle donne pour NDG 6280 av. Somerled, 16 h 30–3 h 15 et un bouton Clover https://www.clover.com/online-ordering/6280. Le canon du dépôt est 6284 av. Somerled, 11 h–23 h. ON2GO indique que ses fiches sont un instantané à confirmer. Clover nécessite JavaScript et le parcours de commande n'a pas été testé. Saint-Léonard est indiqué « pas encore sur les applis de livraison ». Ne pas activer le lien sans confirmation Matt/agent livraison.
-- Connecteur Google Drive : `DISABLED_BY_ADMIN`, politique `NOT_AVAILABLE`; recherche de fichiers Library O'Crêpe sans résultat. Impossible de lire ou écrire le journal Drive dans cette session.
-- Aucun paiement, aucun déploiement, aucun envoi externe. Aucun courriel « TERMINÉ » : projet incomplet.
+**Point de départ.** La [PR nº 3](https://github.com/takatakca/OCREPE.CA/pull/3) reste en brouillon. Le point de départ était `68066af9e9bc43b5d0ec4ce46c3b337944c96ed4`. La branche main est à `a2ea8797cb6ad43fa065ce7e32678e9a5c51b5e1`. Les deux accueils HTTPS renvoient la même page d’attente de 1 889 octets, avec noindex. Les huit chemins suivis renvoient 404 sur chaque domaine à 19 h 09 et à 19 h 29. La sonde de 19 h 23 a de nouveau obtenu 404 sur les deux /healthz. [ON2GO](https://on2go.ca/restaurants/ocrepe/) renvoie à [Clover 6280](https://www.clover.com/online-ordering/6280) et conserve les divergences d’adresse, d’horaires et de prix déjà recensées. Il reste à établir la cause de ces écarts.
 
-## Règles du groupe
-LIVE seulement (aucun mode test) · aucun WordPress · aucun MongoDB · aucune base de données (si un jour requise : PostgreSQL sur Coolify seulement) · aucun achat · aucun envoi externe sans le oui de Matt par item · données canoniques via `src/config/business.ts`. Aucun déploiement tant que le serveur Contabo n'est pas restauré et que les consignes d'autorisation ne sont pas remplies.
+**Menu et panier.** [Le correctif 57577ed2](https://github.com/takatakca/OCREPE.CA/commit/57577ed2eca08b1cc1f223b4eaf1859f3d7e0faa) restreint les options de l’API publique aux groupes de la fiche. Sur l’instantané, 10 articles, 10 groupes et 28 choix dont 20 payants restent visibles. Les 15 suggestions écartées comprenaient la gaufre à 963 cents, le Diet Pepsi et la poutine. La fiche de gaufre reste à 1 300 cents. Les 178 produits sources sont intacts. La normalisation, la réponse publique et la vérification du panier refusent désormais un article dont un minimum obligatoire ne peut pas être satisfait. Aucun changement de tarif, de marchand ou d’activation des commandes.
 
-## Recherche concurrentielle — constats et idées sûres
-- Tourisme Montréal cite Crêperie du Marché : galettes de sarrasin bio, 100 % sans gluten, ingrédients locaux et saisonniers, repas et desserts, livraison/à emporter.
-- Tourisme Montréal décrit Spanel : galettes de sarrasin et recettes salées signatures inspirées de quartiers montréalais.
-- Opportunités sans inventer le menu : photos officielles Canva; navigation du catalogue avec recherche/catégories (déjà présente); présenter des options de garniture uniquement si elles sont confirmées par catalogue officiel; commande directe fiable par emplacement; preuves sociales vérifiées; expérience mobile soignée. Ne pas annoncer « sans gluten » ni produits locaux pour O'Crêpe sans preuve.
+**Hébergement.** [Le contrôle 0c9499cd](https://github.com/takatakca/OCREPE.CA/commit/0c9499cdaa7140da3c64784d9c8f37bcf8bea891) ajoute un contrôle en lecture seule de la cible VPS2 et des déploiements récents, utilisable sans déclencher de publication. Le workflow de secours exige que le webhook vise l’application dédiée et que la révision approuvée soit présente dans Coolify et sur les deux domaines. Les cinq pages sont vérifiées sur chacun. Aucun déclenchement ni changement de configuration. La page de connexion Coolify répond, mais la liste des applications exige une authentification (401). La piste de la ressource partagée `static-sites` reste à confirmer.
+
+**Contrôles de branche.** Après le rétablissement de l’écriture GitHub, l’arbre publié a été comparé au code local. La [CI nº 41](https://github.com/takatakca/OCREPE.CA/actions/runs/48681838641) du SHA `0c9499cdaa7140da3c64784d9c8f37bcf8bea891` a réussi les deux travaux. Les journaux confirment les 10 tests Python de publication, la compilation Nitro, TypeScript, 301 tests applicatifs et, dans le travail séparé, 14 tests d’intégration PostgreSQL 16. ESLint signale 21 avertissements et aucune erreur. Les quatre migrations et les trois contrôles SQL ont réussi sur la base isolée. Les interruptions des essais locaux Vitest et TypeScript ont été couvertes par cette CI. Rien ne certifie encore les données restaurées ou les services de production.
+
+**Reprise.** Ne pas réappliquer les correctifs. Dans une session authentifiée [Coolify VPS2](https://coolify.takatak.ca/), repérer les deux domaines et distinguer la page d’attente de l’application dédiée. Contrôler le dépôt, la branche, l’image, la file et les journaux, puis PostgreSQL, la sauvegarde restaurable et le retour arrière. La [procédure en lecture seule](https://github.com/takatakca/OCREPE.CA/blob/0c9499cdaa7140da3c64784d9c8f37bcf8bea891/docs/DEPLOYMENT.md) est prête. Confirmer l’établissement affiché dans Clover au 5839 rue Jean-Talon Est et la correspondance NDG 6284, le périmètre du menu et les règles de prix par canal. Conserver les autres validations de BLOCKERS.md. Après publication autorisée, exécuter la sonde sur le SHA final de main puis revérifier les parcours publics.
+
+[Journal Drive](https://docs.google.com/document/d/174DCIQcLJWlEi8z368mFDuy_IuFYrJpdhD-nu3r0VG8/edit?usp=drivesdk). Aucune fusion ni publication du site. Aucun achat, paiement ou envoi externe. Aucune commande réelle ni approbation Gmail. Avis « TERMINÉ — O'Crêpe » NON ENVOYÉ.
+
+## 10 décembre 2026 à 18 h 46 HNE — O’Crêpe reste NON FINALISÉ
+
+**Production.** Les deux domaines renvoient la même page de transition HTTP 200, avec `noindex` et un lien vers ON2GO. Sur chacun, les huit GET `/menu`, `/order`, `/locations`, `/contact`, `/healthz`, `/robots.txt`, `/sitemap.xml` et `/en/` donnent 404. Nouvelle vérification de `/healthz` sur les deux noms à 18 h 45, toujours 404. Aucune révision publique attestée.
+
+**Hébergement.** Le DNS public donne la même adresse IPv4 pour ocrepe.ca et coolify.takatak.ca. www.ocrepe.ca est un CNAME de ocrepe.ca. Le registre du groupe identifie cette adresse comme VPS2. Les anciennes fiches Drive mentionnent MochaHost. La résolution DNS ne suffit pas à identifier la ressource de déploiement. Après plusieurs délais dépassés, `GET /api/v1/applications` de Coolify répond HTTP 401 sans session authentifiée. Aucun accès aux ressources, aux sauvegardes ni à PostgreSQL de production. Ne modifier ni DNS ni routage sur la seule base de cette correspondance.
+
+**PR [nº 3](https://github.com/takatakca/OCREPE.CA/pull/3), en brouillon.** [5c9617fe](https://github.com/takatakca/OCREPE.CA/commit/5c9617fe65b4dfb5390c0b1a1884e8daf96dafac) restreint les liens directs, les paniers restaurés, le contrôle serveur, les options et l’API publique Clover aux dix produits de la marque. L’inventaire de travail conserve ses 178 articles. Saint-Léonard reste joignable par téléphone et itinéraire, sans sélection pour le panier NDG. Les fiches affichent les horaires vérifiés de 11 h à 23 h et les publient dans les données structurées. Les adresses hors zone ne sont plus orientées vers des plateformes non confirmées. La prévisualisation de cette révision rejette une poutine, un panier mixte Pepsi et Diet Pepsi, et un Pepsi demandé à Saint-Léonard. Aucun appel de création de commande.
+
+[c0b05218](https://github.com/takatakca/OCREPE.CA/commit/c0b05218a7fd96c3c60738eee5cf09736b26feda) affiche le téléphone et le lien du menu sur les quatre parcours de compte quand l’intégration TAKATAK est désactivée. La récupération de mot de passe n’y collecte plus de courriel. Le service de comptes demeure désactivé. La liste des cuisines affiche les horaires au lieu d’annoncer une ouverture en temps réel. [CI nº 38](https://github.com/takatakca/OCREPE.CA/actions/runs/48674464653) et [CI nº 39](https://github.com/takatakca/OCREPE.CA/actions/runs/48675196314) réussies. Sur `c0b05218a7fd96c3c60738eee5cf09736b26feda`, 297 tests applicatifs et 14 tests PostgreSQL réussis, compilation et TypeScript réussis, ESLint sans erreur avec 21 avertissements. Les quatre migrations et trois contrôles SQL ont aussi été exécutés en local sur PostgreSQL 16.16 isolé.
+
+**Données commerciales.** [ON2GO](https://on2go.ca/restaurants/ocrepe/) affiche 6280 à NDG, 16 h–3 h, et 9 h–21 h à Saint-Léonard. Le maître O’Crêpe donne le 6284 avenue Somerled et le 5839 rue Jean-Talon Est, 11 h–23 h pour les deux. La gaufre est à 9,63 $ sur ON2GO contre 13,00 $ dans le maître, le gâteau Oréo à 8,00 $ contre 7,99 $. Le [catalogue de main](https://github.com/takatakca/OCREPE.CA/blob/a2ea8797cb6ad43fa065ce7e32678e9a5c51b5e1/src/data/menu.json) consigne les coefficients du 7 décembre pour le ramassage en ligne (×1,15) et la livraison (×1,20). Leur application au paiement et aux suppléments reste à valider, y compris l’arrondi du gâteau Oréo. Aucune modification des montants, des marchands ou des ventes.
+
+**Prochaine action.** Dans une session Coolify authentifiée sur VPS2, retrouver la ressource par ses deux domaines et vérifier dépôt, branche, dernière image, SHA servi, file et logs. Contrôler restauration, sauvegarde restaurable, procédure de retour arrière et base O’Crêpe. Confirmer ensuite les marchands par adresse, le périmètre des 10 ou 198 articles et les tarifs. Poursuivre les validations de langues, confidentialité, comptes, offres, visuels et profils recensées dans BLOCKERS.md. Après publication autorisée, exécuter `python3 scripts/verify-public-release.py <SHA-déployé-de-40-caractères>` et reprendre les tests clients sur les deux domaines. Les tests de branche ne certifient ni base réelle ni paiement.
+
+[Journal Drive](https://docs.google.com/document/d/174DCIQcLJWlEi8z368mFDuy_IuFYrJpdhD-nu3r0VG8/edit?usp=drivesdk). Aucune approbation Gmail O’Crêpe repérée lors de la recherche ciblée. Aucun achat, paiement, commande réelle ou envoi externe. Avis « TERMINÉ — O'Crêpe » NON ENVOYÉ.
+
+## Reprise du 10 décembre 2026 à 17 h 34 HNE
+
+**NON FINALISÉ.** Le domaine public et son alias servent en HTTP 200 la transition « Notre nouveau site arrive bientôt » avec `noindex`. Les GET `/menu`, `/order`, `/locations`, `/contact`, `/healthz`, `/sitemap.xml`, `/robots.txt` et `/en/` renvoient 404. La page renvoie vers ON2GO, qui affiche 6280 à NDG. Aucun SHA de production O’Crêpe établi.
+
+**Menu.** Les dix prix de base concordent entre le catalogue maître Drive et les identifiants de l’instantané Clover. Dix visuels WebP 516 × 387 ont été contrôlés individuellement et associés aux dix articles. Les originaux Clover restent disponibles. Le logo 519 px a une variante légère pour les petits écrans. L’export haute résolution reste ouvert. [Images du menu](https://github.com/takatakca/OCREPE.CA/commit/bbfd0520f1348cd472630e1a1a61dd4b53b1f386).
+
+**Contact et commande.** Les pages Carrières, Franchise et Rappel préparent un courriel à l’adresse officielle que le visiteur peut envoyer lui-même. L’inscription à l’infolettre qui perdait les adresses et les confirmations de réception fictives ont été retirées. Les deux cuisines sont identifiées sur le site. Le registre publie le menu des dix fiches uniquement pour NDG. Saint-Léonard possède sa fiche de coordonnées, sans catalogue ni marchand en ligne validé. La fiche DoorDash nº 27986646 nomme NDG au 6284 avenue Somerled. La nº 33596721 nomme le 3583 rue Sainte-Catherine Est et a été retirée de Saint-Léonard. Aucune plateforme n’a été activée. [NDG](https://www.doordash.com/store/27986646/) · [Fiche Sainte-Catherine Est](https://www.doordash.com/store/33596721/).
+
+**Prévisualisation vérifiée.** 21 pages, 23 destinations de liens internes et 87 ressources examinées, zéro erreur. Dix fiches produit ouvertes et refermées avec Échap. La recherche « Oreo » renvoie des résultats. Les 21 pages testées à 320, 390 et 1 440 px, soit 63 combinaisons, conservent un titre principal unique sans débordement horizontal. Axe WCAG 2.0/2.1 A/AA à 390 px ne détecte plus de violation sur les 21 pages après les corrections de contraste, de listes de définitions et de navigation clavier. Lighthouse mobile de `/menu` mesure 98/100 en performance, 100/100 en accessibilité et 100/100 en SEO. LCP 2,0 s. En Brotli, le JavaScript principal passe de 367 087 à 97 399 octets et le CSS de 140 254 à 18 139. Les mesures concernent la prévisualisation Node.
+
+**Vérification du code.** Révision applicative `8cc1afc5856f9c2ab57f739bcff4499c6200ab01`. TypeScript et la compilation Nitro Node ont réussi. Vitest a exécuté 291 tests avec succès et en a réservé 14 aux suites PostgreSQL. ESLint a signalé 21 avertissements et zéro erreur. Les deux travaux de la CI nº 33 ont réussi, dont PostgreSQL 16. La CI nº 35 de la révision actuelle est en file à 17 h 34 HNE. [Code de la PR, 8cc1afc5](https://github.com/takatakca/OCREPE.CA/commit/8cc1afc5856f9c2ab57f739bcff4499c6200ab01) · [CI nº 35](https://github.com/takatakca/OCREPE.CA/actions/runs/48662921411) · [CI nº 33 réussie](https://github.com/takatakca/OCREPE.CA/actions/runs/48661979307).
+
+**Concurrent direct.** La Crêperie du Marché publie pour chaque crêpe son nom et ses ingrédients, avec des liens de commande et de contact. Le menu et les coordonnées O’Crêpe sont accessibles en prévisualisation, mais le site public conserve la page d’attente. [Menu du concurrent](https://creperiedumarche.com/nos-crepes/) · [Analyse du projet](COMPETITOR-ANALYSIS.md).
+
+**Reprise exacte.** Ouvrir la ressource Coolify liée aux deux domaines, noter application, dépôt, branche et SHA servi, puis contrôler l’intégrité de la restauration et la base PostgreSQL de production. Les listes GitHub Deployments et Environments sont vides. Vérifier ensuite les marchands Clover par succursale, la portée commerciale de 10 ou 198 fiches et les règles de prix par canal. Les confirmations des textes de confidentialité, langues, offres et comptes sociaux restent dans `BLOCKERS.md`. Après publication, comparer le SHA de `/healthz` au SHA déployé et revérifier les deux domaines, le menu, les succursales, le téléphone, les parcours de contact et les liens de commande sans transaction. Aucune approbation Gmail O’Crêpe repérée. Avis « TERMINÉ — O'Crêpe » NON ENVOYÉ.
+
+Les notes de reprise sont dans `docs/AGENT_HANDOFF.md`, l’audit dans `docs/FINALIZATION-AUDIT-2026-12-10.md` et le suivi commercial dans `BLOCKERS.md`. Le journal Drive relu se trouve sous **O'Crêpe / 6. Site web, hébergement & serveur / O’Crêpe — Journal de finalisation du 10 décembre 2026**.
+
+## Historique des passes antérieures
+
+
+Dernière mise à jour : **2026-12-10 17 h 14 HNE (America/Toronto)**  
+Dépôt : `takatakca/OCREPE.CA` · Branche : `taktak/clone-pppmtl` · PR [#3](https://github.com/takatakca/OCREPE.CA/pull/3), brouillon, non fusionnée.
+
+## État d'exécution
+
+**NON LIVE — NON TERMINÉ.** Aucune modification n'a été faite sur `main`, aucune fusion, aucun déploiement, aucun appel Clover réel et aucune commande réelle. Le domaine public [ocrepe.ca](https://ocrepe.ca/) présente encore « Notre nouveau site arrive bientôt » et renvoie au service ON2GO. Une sonde directe consignée le 10 décembre indique HTTPS 200 sur cette page de transition et `/healthz = 404`; le lecteur public de cette session a confirmé le texte de transition, mais n'a pas pu ouvrir le endpoint de santé. Aucun SHA de runtime n'est prouvé.
+
+## Branche et CI
+
+- La PR #3 clone la base de l'application PPP pour l'isoler en une seule marque O'Crêpe. Elle reste en brouillon et son contenu doit être validé avant merge.
+- SHA évalué après la correction de la distinction photos Clover / photos publiques O'Crêpe et le dernier ajustement mobile/contraste : `27fa8eb29f4e4aa202d8f447934fc14e9a84c3b0`.
+- CI finale [run 48659838669 (#26)](https://github.com/takatakca/OCREPE.CA/actions/runs/48659838669), événement `pull_request`, completed/success sur ce SHA exact.
+- Job qualité : installation Bun, build Nitro Node, TypeScript, ESLint et suite de tests tous verts.
+- Job PostgreSQL : migrations 0001–0004, rôle limité, tenant isolation, paiements atomiques, leases/outbox et tests de commandes durables/dispatch sur PostgreSQL 16 éphémère tous verts.
+- Le test Clover distingue maintenant les photos de base du catalogue (`menuItems`) des quatre overrides réservés aux articles publics O'Crêpe (`publicMenuItems`), et vérifie la présence des actifs. Le commit `27fa8eb2` ajoute aussi l'ajustement mobile/contraste et la vérification des deux sources d'images. Le run #26 est vert. Un run vert sur la branche n'est pas une preuve de production.
+
+## Notes maîtresses à lire avant toute action
+
+1. `BLOCKERS.md` — blocages Matt, faits connus et conduite provisoire.
+2. `WORKLOG.md` — historique chronologique, une ligne par tâche.
+3. `docs/PROJECT_STATUS.md` — état réel vs source/CI.
+4. `docs/TASK_QUEUE.md` — priorités restantes.
+5. `docs/DEPLOYMENT.md` — seule procédure de déploiement/rollback propre à O'Crêpe.
+6. `docs/DECISIONS.md` — décisions du propriétaire et choix ouverts.
+7. `docs/DB_ROLLOUT.md` et `docs/IDENTITY_INTEGRATION.md` — limites PostgreSQL et identité.
+
+Les fichiers `docs/integrations/couriers.md`, `foodhub.md`, `interac.md`, `cash-verified-accounts.md` et l'ancien handoff Clover viennent du dépôt PPP : une bannière les marque maintenant comme documentation historique, non applicable telle quelle à O'Crêpe. Le guide `docs/integrations/clover.md` a été réécrit pour l'état O'Crêpe.
+
+## Travail de cette passe
+
+- Relecture de la documentation de la branche et de la PR/CI avant toute modification.
+- Remplacement des anciens PROJECT_STATUS, TASK_QUEUE, DEPLOYMENT, DECISIONS, DB_ROLLOUT et IDENTITY_INTEGRATION de provenance PPP par des notes O'Crêpe.
+- Correction de `.env.example` : exemple d'URL PostgreSQL générique sans identifiants, tenant par défaut `ocrepe`, référence aux gates O'Crêpe plutôt qu'aux issues PPP.
+- Marquage de guides d'intégration hérités pour empêcher l'utilisation de clés, merchant IDs, domaines, UUID Coolify et opérations PPP.
+- Comparatif concurrentiel rafraîchi dans `docs/COMPETITOR-ANALYSIS.md`.
+- Aucun code applicatif n'a été modifié pendant cette passe documentaire.
+
+## Données O'Crêpe en source
+
+Marque unique `ocrepe`, téléphone 450-999-4999; cuisines déclarées NDG 6284 av. Somerled (H3X 2B6) et Saint-Léonard 5839 rue Jean-Talon E (H1S 1M4); heures déclarées 11 h–23 h; dix articles dans le menu de la branche; vocabulaire « breuvage ». DoorDash/Uber Eats/Skip restent `live: false`; URL Clover Online Ordering non confirmée; Hochelaga reste retiré.
 
 ## Prochaine action exacte
-1. Attendre la décision Matt / agent livraison sur la fiche Clover NDG (6280 vs canon 6284), l'URL directe par emplacement et la confirmation du parcours. Tant que non résolu : `ORDER_LINKS = null`.
-2. Obtenir les exports PNG Canva approuvés pour la bannière jaune/titre et les produits.
-3. Matt confirme les prix de base Poutine Steak et feta, ainsi que la règle site du Bol Choix du Chef.
-4. Matt/Pierre confirment les horaires/adresses officiels vs l'instantané ON2GO, les langues et tout retour éventuel d'Hochelaga (code postal contradictoire).
-5. Administrateur Workspace réactive Google Drive pour relire le journal maître et y écrire l'état de mission.
-6. Restauration infrastructure Contabo confirmée par le fournisseur; au 2026-12-09 16:43 HNE, l'intégrité applicative restaurée, Coolify et le service O'Crêpe ne sont toujours pas vérifiés faute d'accès propriétaire. Dernière représentation publique accessible : page de transition, source crawl de 4 jours; pas de contrôle HTTP temps réel. Ensuite, déployer selon les consignes d'autorisation et tester le site public desktop/mobile.
-7. Valider Loi 25 avec Pierre; traiter inscriptions/rabais/aide seulement sur sources et instructions approuvées.
-8. Envoyer le courriel TERMINÉ uniquement quand le site public est réellement déployé et les vérifications finales sont passées.
+
+Garder PR #3 brouillon. Matt/propriétaire doit confirmer la bonne cible Coolify et l'intégrité applicative du serveur restauré, puis donner l'accès propriétaire pour vérifier la base, le domaine et la sauvegarde/rollback. Il doit aussi trancher les prix/règles ×1,15/×1,20/DUO/TRIO/COMBO, le périmètre 10 vs 198 articles, l'adresse NDG 6284 vs 6280, les liens de commande et les médias/profils. Tant que ces blocages demeurent, ne pas fusionner ni déployer. Le mandat interdit commandes et paiements réels, même pour une smoke test.
+
+La passe antérieure ne disposait pas de Drive. L’accès du fil de 16 h 52 a permis de relire les sources et de publier le journal dans le dossier de la marque.
 
 — ChatGPT
 
-## Addendum — 2026-12-09 02:12 HNE
-- Corrected public copy: `MenuView` now says « Livraison (plateforme) » rather than DoorDash; `Order` explicitly says this site does not yet accept online orders. Tests guard both claims. CI run `48249478270` on `9609ee8` completed successfully: `npm ci`, `npm test`, `npm run build`. README update `2707d2a` also passed CI `48249426001`.
-- README now lists only the two currently configured public locations; Hochelaga is explicitly held pending Matt's decision and postcode reconciliation.
-- Gmail evidence for Contabo ticket `16240531435`: Contabo's 2026-11-01 reply says rescue mode was active but support could not inspect the server without the rescue credentials; customer was asked to test SSH and provide the exact error. A 2026-12-04 coordination note says « Contabo corrected » after Matt entered a password, but does not explicitly certify this O'Crêpe ticket/server restored. Do not infer restoration from that note.
-- Google Drive remains unavailable to this session: connector state `DISABLED_BY_ADMIN` / `NOT_AVAILABLE`; Library search yielded no O'Crêpe notes. A Gmail supervision note reports Drive reconnected in other sessions/accounts, but that access is not available here.
-- Public ON2GO O'Crêpe listing conflicts with canonical details: NDG 6280 Somerled / 16:30–03:15 vs canonical O'Crêpe 6284 / 11:00–23:00. Clover URL observed at `https://www.clover.com/online-ordering/6280`, but do not publish it until the branch identity and ordering flow are confirmed.
-- Current hard stop remains issue #1: no deployment until the Contabo host is restored. No payment, no deployment, no external send. No « TERMINÉ » email until the actual site is deployed and verified.
 
+## Relevé de finalisation — 2026-12-10 17 h 24 HNE (America/Toronto)
 
-## Addendum — 2026-12-09 09:05 HNE
-- **Drive :** nouvelle vérification Plugin Management; Google Drive reste DISABLED_BY_ADMIN / NOT_AVAILABLE, non installé. Seul Workspace admin peut rétablir l'accès; je n'ai ni lecture ni écriture Drive dans cette session.
-- **Contabo :** le fil Gmail du ticket 16240531435 apporte une confirmation fournisseur plus forte que le résumé précédent : le 3 nov. Contabo confirme VM vmi3621936 RUNNING, réseau routé et SSH atteint après restauration du backup de 59,43 Go; le 6 nov. Contabo confirme le VPS en ligne et VNC joignable (ticket connexe 16240547103), et le 8 nov. VNC joignable (ticket 16240549787). Le ticket 16240531435 a été fermé le 6 nov. Matt rapporte ensuite « Contabo corrigé » après saisie du mot de passe. **Conclusion précise : restauration/accès infrastructure confirmés; intégrité des données internes, état Coolify et fonctionnement applicatif O'Crêpe non vérifiés.** Contabo indique que l'intégrité interne relève du client. Pas de déploiement tant que l'accès propriétaire n'a pas permis cette validation.
-- **Prix relus dans le JSON maître v3 :** Poutine Steak 7,56 $ (plateforme 9,07 $, pickup 8,69 $) et (2) FROMAGE FETA 2,79 $ (plateforme 3,35 $, pickup 3,21 $) ont priceNeedsReview=true; ils demeurent masqués/non confirmés. Bol Choix du Chef : salade régulière 6,99 $, César 8,99 $, grecque 10,99 $; les tarifs calculés plateforme/pickup sont respectivement 8,39/8,04, 10,79/10,34, 13,19/12,64. Aucune preuve que la promotion Spécial Bol −50 % doit être appliquée au site : ne pas l'activer.
-- **Adresse/horaires/Hochelaga :** ON2GO liste NDG 6280 Av Somerled, 16:30–03:15, bouton Clover; Saint-Léonard 5839 Rue Jean-Talon E, 09:00–23:00, pas d'app de livraison. La page de marque pppmtl.com annonce aussi NDG 6280, 16:00–03:00 et Hochelaga 3583 Rue Sainte-Catherine E, H1W 2E6. Ces sources publiques se contredisent avec le canon interne 6284 av. Somerled, 11:00–23:00, deux succursales actives; l'ordre historique de Matt de retirer Hochelaga reste prioritaire jusqu'à confirmation explicite. Aucun lien Clover activé; ORDER_LINKS = null.
-- **CI :** run GitHub Actions 48249716126 sur 3591d0d9 terminé success; npm ci, npm test, npm run build verts.
-- **Suite :** Workspace admin pour Drive; Matt confirme prix Poutine Steak/feta, règle Bol −50 %, adresse/heures NDG et statut Hochelaga; accès propriétaire VPS/Coolify pour vérifier intégrité restaurée et application; liens et parcours commande par succursale; puis tests visuels desktop/mobile, Loi 25, exports Canva et déploiement selon autorisation. Aucun paiement, transaction, déploiement ni envoi externe; email TERMINÉ non envoyé.
-
-
-## Addendum — 2026-12-09 16:43 HNE
-- **Notes relues avant intervention :** WORKLOG.md, BLOCKERS.md, docs/AGENT_HANDOFF.md dans le dépôt GitHub. Google Drive re-testé via Plugin Management : connecteur Google Drive toujours DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; recherche Library O'Crêpe (requête exacte puis courte) sans résultat. Impossible de relire ou écrire le journal Drive dans cette session; Workspace admin requis.
-- **Domaine :** https://ocrepe.ca/ réouvert. La dernière représentation publique accessible indique OCRÊPE, « Notre nouveau site arrive bientôt » et un renvoi ON2GO. Limite : la source indique un crawl de quatre jours; la tentative d'URL cache-busting est inaccessible et la résolution DNS directe échoue dans l'environnement. Il ne s'agit donc pas d'une vérification HTTP temps réel. Le site React n'est pas vérifié en production.
-- **CI la plus récente :** GitHub Actions Catalogue CI #26, run 48320152688, commit aa3189f9f2368bb9f1dd06742b41c424f470c1b4, completed/success. Job verify, npm ci, npm test, npm run build tous success. Le run précédent 48249716126 reste également success.
-- **Intégrité runtime :** non vérifiée malgré la restauration infrastructure confirmée par Contabo; aucun accès propriétaire au VPS/Coolify ici. La CI valide le code, pas le runtime, la base de données, les variables ou l'état de l'application restaurée.
-- **Non-actions respectées :** aucun déploiement; aucun prix Poutine Steak/feta/Bol publié; aucun détail NDG/Saint-Léonard/Hochelaga modifié; Hochelaga non réactivé; ORDER_LINKS non modifié; aucun email TERMINÉ.
-- **Suite :** Workspace admin réactive Drive; Matt/propriétaire fournit accès VPS/Coolify pour inspection applicative; effectuer ensuite un contrôle HTTP et visuel réellement frais de ocrepe.ca et de l'application restaurée, sans déployer avant les vérifications/autorisation nécessaires.
+Le relevé détaillé est [`FINALIZATION-AUDIT-2026-12-10.md`](FINALIZATION-AUDIT-2026-12-10.md). HEAD PR #3 : `67fa2cd896606cd4634e3860a1d173df4ff1b937`; CI #30 SUCCESS sur `6c568d8`, CI #33 PENDING sur le HEAD courant. Le domaine affiche encore la page de transition; runtime SHA et /healthz sain non prouvés. NDG seule cuisine avec menu vérifié et commande directe; Saint-Léonard est explicitement not-published. ON2GO diverge du canon NDG (6280 / 16:30–3:15 contre 6284 / 11–23). Aucun merge, déploiement ni paiement n'a été fait.
