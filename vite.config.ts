@@ -1,9 +1,9 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import type { Plugin } from "vite";
-import { BRAND, HOURS, LOCATIONS, PHONE } from "./src/config/business";
-import { pathForRoute, type Locale } from "./src/lib/i18n";
-import { buildJsonLd, pageMetadata, SEO_ROUTES } from "./src/lib/seo";
+import { BRAND, HOURS, LOCATIONS, PHONE } from "./src/config/business.ts";
+import { pathForRoute, type Locale } from "./src/lib/i18n.ts";
+import { buildJsonLd, pageMetadata, SEO_ROUTES } from "./src/lib/seo.ts";
 
 function escapeHtml(value: string): string {
   return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -43,6 +43,7 @@ function renderSeo(html: string, locale: Locale, route: (typeof SEO_ROUTES)[numb
 
 function seoPages(): Plugin {
   return {
+    enforce: "post",
     name: "ocrepe-bilingual-seo-pages",
     transformIndexHtml(html) {
       return renderSeo(html, "fr", "/");
