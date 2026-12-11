@@ -1,7 +1,7 @@
 # BLOCKERS — O'Crêpe (ocrepe.ca)
 
 Format : un blocage = une ligne d'identifiant, ce qui bloque, qui peut débloquer, ce que le site fait en attendant.
-Mis à jour : 2026-12-09 16:43 HNE — re-vérification domaine, CI et accès Drive.
+Mis à jour : 2026-12-11 09:06 HNE — PR #4, CI finale et retest live.
 
 | ID | Blocage | Qui débloque | Comportement actuel du site |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Mis à jour : 2026-12-09 16:43 HNE — re-vérification domaine, CI et accès Dr
 | B-6 | **Prix Bol Choix du Chef / promotion −50 %** : trois bases dans le JSON (salade régulière 6,99 $, César 8,99 $, grecque 10,99 $); règle du site et offre Spécial Bol −50 % non réconciliées. Ne pas appliquer automatiquement le rabais. | Matt | Prix catalogue existants conservés; promotion −50 % non annoncée ni appliquée. |
 | B-7 | **Restauration Contabo — récupération infrastructure confirmée, intégrité applicative non vérifiée.** Pour le ticket 16240531435, Contabo confirme le 2026-11-03 VM RUNNING, réseau routé et SSH atteint après réinstallation/restauration du backup 59,43 Go; le 2026-11-06, VPS online et VNC joignable. Tickets connexes 16240547103 et 16240549787 confirment VPS online/VNC (06/11 et 08/11). Ticket 16240531435 fermé le 06/11. Contabo ne certifie pas l’intégrité interne des données/configurations. | Matt / hébergement (vérifier les données restaurées, Coolify et service O’Crêpe) | Restauration infrastructure/accès confirmée; aucun déploiement effectué avant vérification applicative. |
 | B-8 | **Domaine ocrepe.ca : dernier relevé public accessible = page de transition**, texte « Notre nouveau site arrive bientôt » et renvoi ON2GO. Relecture effectuée le 2026-12-09, mais source web indiquée comme crawl de 4 jours; le contrôle réseau direct de cette session échoue sur la résolution DNS. Donc aucune preuve HTTP temps réel ni confirmation de mise en production du site React. | Taktak / hébergement | Dernière représentation publique connue = page de transition; état HTTP instantané non certifié; site React non vérifié LIVE. |
-| B-9 | **Langues** : dépôt actuel français; pas de traduction anglaise/espagnole approuvée. | Matt | Site fr-CA seulement. |
+| B-9 | **Langues** : interface FR/EN préparée dans la branche feat/bilingual-storefront-seo-2026-12-11 et PR #4, pas encore en production; noms, catégories et descriptions du catalogue restent français jusqu'à validation du catalogue bilingue; aucune version ES approuvée. | Matt | Interface EN disponible dans la branche seulement; contenu produit FR clairement signalé; pas encore live. |
 | B-10 | **Journal Google Drive non consultable / non modifiable depuis cette session** : le connecteur Google Drive disponible ici retourne `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`; recherche Library O'Crêpe sans résultat. Une supervision Gmail du 2026-12-08 rapporte une reconnexion Drive dans d'autres sessions/comptes, mais cette autorisation n'est pas exposée dans la session actuelle. | Administrateur Google Workspace / Matt (autoriser Google Drive pour cette session ou fournir l'accès/les liens du dossier O'Crêpe) | Journal de travail mis à jour dans GitHub uniquement; aucune prétention d'écriture Drive. |
 | B-11 | **Divergences publiques adresse/heures et commande** : ON2GO affiche NDG 6280 Somerled / 16 h 30–3 h 15 + Clover; Saint-Léonard 5839 Jean-Talon E / 9 h–23 h / sans app livraison. pppmtl.com/marques/ocrepe affiche aussi NDG 6280 / 16 h–3 h et Hochelaga 3583 Sainte-Catherine E / H1W 2E6. Ces fiches publiques sont contradictoires avec le maître projet (NDG 6284, heures 11 h–23 h, deux succursales). ON2GO précise que ses données sont un instantané à confirmer. | Matt / Pierre (adresse, heures, statut Hochelaga, lien et parcours par emplacement) | Conserver le canon du dépôt; ORDER_LINKS = null; ne pas publier Clover ni réintroduire Hochelaga. |
 | B-12 | **Intégrité applicative post-restauration non vérifiée** : Contabo a confirmé l'infrastructure/SSH/VNC et fermé le ticket 16240531435, mais aucun accès VPS/Coolify n'est disponible dans cette session pour contrôler fichiers restaurés, services, variables, base de données ou application. CI GitHub verte ne prouve pas l'intégrité du runtime en production. | Matt / propriétaire VPS-Coolify | Aucun déploiement ni redémarrage; site public reste la page de transition selon le dernier relevé accessible. |
@@ -53,3 +53,21 @@ Mis à jour : 2026-12-09 16:43 HNE — re-vérification domaine, CI et accès Dr
 - Google Drive toujours administrativement indisponible (DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false); aucun accès pour lecture/écriture du journal. Workspace admin requis.
 - VPS/Coolify, DoorDash Merchant Portal et Clover test environment restent indisponibles/non certifiés; conflits commerciaux et prix signalés restent non résolus. Hochelaga absent, ORDER_LINKS null.
 - La PR est un paquet de code/docs prêt à reviewer; ne pas merger/déployer avant confirmations et autorisation distincte. Statut : PARTIEL — CI verte sur branche, production non LIVE.
+
+
+## Addendum — 2026-12-11 00:58 HNE : build vérifié, production toujours bloquée
+
+- La branche feat/bilingual-storefront-seo-2026-12-11 contient désormais le contenu interface FR/EN et la génération des dix documents statiques, SEO page/langue, JSON-LD, robots et sitemap. Les noms, descriptions et catégories du catalogue restent français explicitement dans EN; ne pas inventer une traduction de produits.
+- **CI confirmée verte :** Catalogue CI run #64 (48724496038), commit 4ac2f8b1922ae2388d9ad441293addb5b026038d : npm ci, tests 21/21, npm run build, verify:build tous success. verify:build inspecte le HTML réellement produit pour les 10 pages, canonical/lang/OG/hreflang/JSON-LD, robots et sitemap. Il s'agit d'une preuve de build de branche, pas de production.
+- **Live reste bloqué :** le retest Web d'aujourd'hui sur apex et www rend encore la page de transition. robots.txt et sitemap live n'ont pas pu être lus; ne pas prétendre qu'ils servent déjà.
+- Les blocages d'accès et de décision restent inchangés : Drive désactivé administrativement; VPS/Coolify runtime non vérifié; Merchant Portal DoorDash non accessible; Clover merchant/test environment absent; adresse/heures/prix et promotion litigieux non confirmés; exports Canva officiels manquants.
+- Aucun déploiement, aucune fusion, aucun changement commercial; ORDER_LINKS reste null et Hochelaga reste exclu. Statut général PARTIEL — PAS LIVE. Voir docs/PREDEPLOYMENT-CHECKLIST.md.
+
+
+
+## État final de synchronisation — 2026-12-11 09:12 HNE
+
+- PR #4 reste ouverte en brouillon, non fusionnée et non déployée. Synchronisation de main vers la branche par un commit de merge normal `7bb807aab8c38ac31e83b79b8b1effa587e359af`; comparaison `main...feat/bilingual-storefront-seo-2026-12-11` : 41 commits en avance, 0 en retard; merge base = main `7cd6b1f`. GitHub confirme `mergeable=true` / `mergeable_state=clean`.
+- CI après synchronisation : Catalogue CI #71 (48799533635, push) et #72 (48799543240, pull_request) terminés success. Job verify : npm ci, npm test (21/21), npm run build et npm run verify:build tous success.
+- Ce statut GitHub n'enlève aucun blocage de production : `ocrepe.ca` sert encore la page d'attente; VPS/Coolify, accès DoorDash Merchant, Clover preview, décisions propriétaires et assets officiels restent nécessaires. Google Drive demeure DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false et le journal n'a pas été écrit.
+- Aucun merge de la PR vers main, déploiement, achat, commande, paiement, email, reset ou suppression.
