@@ -43,3 +43,13 @@ Mis à jour : 2026-12-09 16:43 HNE — re-vérification domaine, CI et accès Dr
 - Application/runtime post-restauration non vérifiés : absence d'accès VPS/Coolify. CI vert = validation du code, pas validation production.
 - Drive : toujours DISABLED_BY_ADMIN / NOT_AVAILABLE; recherche Library O'Crêpe sans résultat. Notes écrites dans GitHub seulement.
 - Aucun prix, aucune succursale, aucun lien de commande modifié; Hochelaga demeure inactif; aucun déploiement ni email TERMINÉ.
+
+
+## Addendum — 2026-12-11 00:59 HNE : PR de vitrine FR/EN prête en revue
+
+- PR #4 — https://github.com/takatakca/OCREPE.CA/pull/4 — brouillon, branche feat/bilingual-storefront-seo-2026-12-11 vers main; **non fusionnée et non déployée**.
+- CI push de la tête 77f619cc76248c111cb92e88197e0afbb014670e : run 48724614866 (#69) success; npm ci, npm test (21/21), npm run build, npm run verify:build success. verify:build vérifie les 10 pages, metadata canonical/langue/OG/hreflang, JSON-LD, robots et sitemap. La validation PR #70 demeure en cours à l'instant de la note.
+- Retest public : apex et www continuent à présenter la page de transition. Le domaine n'utilise pas encore les pages générées dans la branche. Aucun statut 100% LIVE.
+- Google Drive toujours administrativement indisponible (DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false); aucun accès pour lecture/écriture du journal. Workspace admin requis.
+- VPS/Coolify, DoorDash Merchant Portal et Clover test environment restent indisponibles/non certifiés; conflits commerciaux et prix signalés restent non résolus. Hochelaga absent, ORDER_LINKS null.
+- La PR est un paquet de code/docs prêt à reviewer; ne pas merger/déployer avant confirmations et autorisation distincte. Statut : PARTIEL — CI verte sur branche, production non LIVE.
