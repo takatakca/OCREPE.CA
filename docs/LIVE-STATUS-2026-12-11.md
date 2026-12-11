@@ -89,3 +89,12 @@ The repository contains a Vite + React + TypeScript brand website, but the publi
 7. Only after those blockers are cleared: release through the approved deployment path, run live smoke checks, PageSpeed, mobile/accessibility and channel-specific QA, then update the completion status.
 
 **Disposition: PARTIAL — NOT 100% LIVE. No completion email.**
+
+
+## Synchronisation documentaire et revalidation — 2026-12-11 09:06 HNE
+
+- Cette branche reprend les trois mises à jour documentaires plus récentes de main (commits 0fc377f, 11fb130 et 7cd6b1f) dans WORKLOG.md, BLOCKERS.md et docs/LIVE-STATUS-2026-12-11.md, tout en conservant les ajouts FR/EN déjà réalisés.
+- Les contrôles Catalogue CI #69 (48724614866, push) et #70 (48724641573, PR) sont terminés success; npm ci, 21/21 tests, build et verify:build sont tous verts sur la tête 77f619cc observée avant synchronisation. Une nouvelle CI est attendue pour les commits documentaires de synchronisation.
+- Retest public : apex affiche encore la page d'attente; www, robots.txt et sitemap.xml n'ont pas pu être lus par l'outil Web. Ce build reste non LIVE.
+- Drive reste DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucun journal Drive n'a été lu ou modifié. VPS/Coolify, DoorDash Merchant, Clover preview, confirmations commerciales et exports Canva demeurent les blocages listés dans docs/PREDEPLOYMENT-CHECKLIST.md.
+- Aucun merge, déploiement, achat, commande, paiement, email, reset ni suppression.
