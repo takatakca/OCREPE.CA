@@ -313,6 +313,28 @@ describe("Clover inventory rules", () => {
     expect(inv.modifierGroups[0]!.modifiers.map((m) => m.slug)).toEqual(["ail", "bbq"]);
   });
 
+  it("does not waive a required minimum when Clover returns an empty or partial group", () => {
+    const item = (id: string) => ({
+      id,
+      name: "Crêpe",
+      categories: { elements: [{ id: "desserts" }] },
+      modifierGroups: { elements: [{ id }] },
+    });
+    const inv = normalizeCloverInventory(
+      {
+        categories: [{ id: "desserts", name: "Desserts" }],
+        items: [item("empty"), item("partial"), item("optional")],
+        modifierGroups: [
+          { id: "empty", minRequired: 1, modifiers: { elements: [] } },
+          { id: "partial", minRequired: 2, modifiers: { elements: [{ name: "Chocolat" }] } },
+          { id: "optional", minRequired: 0, modifiers: { elements: [] } },
+        ],
+      },
+      { source: "test" },
+    );
+    expect(inv.items.map((row) => row.available)).toEqual([false, false, true]);
+  });
+
   it("shows customers plain group names, not Clover's staff hints", () => {
     expect(displayGroupName("SAUCE INCLUS (ASSIETTE+PITA)")).toBe("Sauce incluse");
     expect(displayGroupName("Extra Fromage Pizza #1 (+4.16 $)")).toBe("Extra Fromage Pizza");

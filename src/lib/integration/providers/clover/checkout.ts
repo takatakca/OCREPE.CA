@@ -15,7 +15,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { checkSelections, chosenOptions, type LineSelections } from "@/lib/modifiers";
 import type { CloverTaxRate } from "@/lib/pricing";
 import type { CloverInventory } from "./catalog";
-import { siteGroupsFor } from "./site-groups";
+import { requiredChoicesAvailable, siteGroupsFor } from "./site-groups";
 
 /* ----------------------------------------------------------- pricing */
 
@@ -73,6 +73,9 @@ export function priceCloverCart(
     }
     const quantity = line.quantity;
     const siteGroups = siteGroupsFor(inventory, item.id);
+    if (!requiredChoicesAvailable(item.modifierGroupIds, groups, siteGroups)) {
+      return { ok: false, code: "item_unavailable", detail: item.name };
+    }
     const check = checkSelections(siteGroups, line.selections ?? {});
     if (!check.ok) {
       const what = [

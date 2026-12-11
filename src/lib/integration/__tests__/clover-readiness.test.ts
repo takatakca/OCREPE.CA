@@ -81,6 +81,34 @@ describe("Clover payment safety gate", () => {
     expect(result).toMatchObject({ ok: false, code: "provider_error" });
   });
 
+  it("never quotes a crêpe if Clover cannot satisfy its required coulis selection", () => {
+    const inventory = structuredClone(cloverSnapshot);
+    const sauces = inventory.modifierGroups.find((g) => g.id === "YY8JDRMXJ8M0R")!;
+    const first = sauces.modifiers[0]!;
+    const quote = () =>
+      priceCloverCart(
+        [
+          {
+            siteItemId: "crepe",
+            quantity: 1,
+            notes: "",
+            selections: { [sauces.id]: first.slug },
+          },
+        ],
+        inventory,
+        () => "FM3GRQBRXJT5M",
+      );
+    expect(quote()).toMatchObject({ ok: true, subtotal: 1000 });
+    for (const option of sauces.modifiers.slice(1)) option.available = false;
+    expect(quote().ok).toBe(true);
+    sauces.min = 2;
+    sauces.max = 2;
+    expect(quote()).toMatchObject({ ok: false, code: "item_unavailable" });
+    sauces.min = 1;
+    first.available = false;
+    expect(quote()).toMatchObject({ ok: false, code: "item_unavailable" });
+  });
+
   it("rejects fractional, non-finite and oversized quantities at the Clover price boundary", () => {
     for (const quantity of [0, -1, 1.5, NaN, Infinity, 51]) {
       const result = priceCloverCart(

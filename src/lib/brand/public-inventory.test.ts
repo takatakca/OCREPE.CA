@@ -44,6 +44,47 @@ describe("O'Crêpe storefront boundaries", () => {
     expect([empty.items, empty.categories, empty.modifierGroups]).toEqual([[], [], []]);
   });
 
+  it("keeps the crêpe's required sauce and extras without the shared cross-sells", () => {
+    const result = publicInventory(inventory);
+    const crepe = result.items.find((item) => item.id === "FM3GRQBRXJT5M")!;
+    expect(crepe.available).toBe(true);
+    expect(crepe.modifierGroupIds).toEqual(["YY8JDRMXJ8M0R", "78K7EG5T4BDXC", "9DTW0KXSA47BJ"]);
+    expect(result.modifierGroups.find((g) => g.id === "YY8JDRMXJ8M0R")).toMatchObject({
+      min: 1,
+      max: 1,
+      modifiers: [{ price: 0 }, { price: 0 }, { price: 0 }],
+    });
+    expect(result.modifierGroups.some((g) => /sugg/i.test(g.name))).toBe(false);
+    const choices = result.modifierGroups.flatMap((g) => g.modifiers.map((m) => m.slug));
+    for (const slug of ["gaufre", "poutine-steak", "diet-pepsi"]) {
+      expect(choices).not.toContain(slug);
+    }
+    expect(result.items.find((item) => item.id === "4RZHQEWZ5EZ8W")?.price).toBe(1300);
+  });
+
+  it("keeps selection limits feasible and marks items with no required choices unavailable", () => {
+    const live = structuredClone(inventory);
+    const extras = live.modifierGroups.find((g) => g.id === "78K7EG5T4BDXC")!;
+    extras.modifiers[0]!.available = false;
+    const sauce = live.modifierGroups.find((g) => g.id === "YY8JDRMXJ8M0R")!;
+    for (const m of sauce.modifiers) m.available = false;
+    const before = structuredClone(live);
+    const result = publicInventory(live);
+    expect(live).toEqual(before);
+    expect(result.modifierGroups.find((g) => g.id === extras.id)).toMatchObject({
+      min: 0,
+      max: 2,
+      modifiers: extras.modifiers.slice(1),
+    });
+    expect(result.modifierGroups.some((g) => g.id === sauce.id)).toBe(false);
+    for (const id of ["FM3GRQBRXJT5M", "4RZHQEWZ5EZ8W"]) {
+      const dish = result.items.find((item) => item.id === id)!;
+      expect(dish.available).toBe(false);
+      expect(dish.modifierGroupIds).not.toContain(sauce.id);
+    }
+    expect(result.items.find((item) => item.id === "XBC44J0XGW846")?.available).toBe(true);
+  });
+
   it("drops a hidden item from a restored cart but keeps its valid neighbour", () => {
     const lines = ["diet-pepsi", "pepsi"].map((itemId) => ({
       itemId,
