@@ -72,3 +72,13 @@ LIVE seulement (aucun mode test) · aucun WordPress · aucun MongoDB · aucune b
 - Google Drive reste DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucun journal Drive accessible; pas d'écriture Drive.
 - Toujours bloqué pour 100% LIVE : confirmation commerciale Matt (adresse/horaire NDG et Saint-Léonard, prix gaufre, Bol, Hochelaga), preuve du bon établissement et catalogue DoorDash, environnement Clover test sans transaction, accès VPS/Coolify pour vérifier intégrité/ressource/configuration/rollback, accès Drive Workspace admin, exports Canva approuvés et retests manuels mobile/accessibilité/PageSpeed après déploiement autorisé.
 - Ne pas fusionner/mettre en production avant revue et feu vert propriétaire selon issue #1. Aucun email, commande, paiement, reset ou action destructive.
+
+
+## Addendum — 2026-12-11 00:58 HNE : vérification finale de branche
+
+- CI finale verte : Catalogue CI #64, run 48724496038, commit 4ac2f8b1922ae2388d9ad441293addb5b026038d. npm ci, npm test (21/21), npm run build, npm run verify:build success.
+- verify:build inspecte les 10 fichiers dist générés : routes FR/EN, lang/canonical/og/hreflang, JSON-LD et deux restaurants canoniques seulement, sitemap (10 URLs) et robots. Avertissement d'imports TypeScript corrigé dans un commit ultérieur; le dernier run vert contient ces extensions explicites.
+- Branche feat/bilingual-storefront-seo-2026-12-11 non fusionnée/non déployée. Le domaine apex et www a été retesté après modifications de code : les deux hôtes montrent toujours « Notre nouveau site arrive bientôt ». Cela confirme que la production n'utilise pas le code de la branche.
+- Google Drive toujours administrativement désactivé; journal Drive non lu/non écrit. Workspace admin nécessaire.
+- Le reste des blocages demeure : accès propriétaire VPS/Coolify pour intégrité du runtime/restauration, domaine/DNS/TLS/rollback; DoorDash merchant store ID et mapping de menu; Clover établissement (6280 vs 6284) et test sans achat; décisions Matt sur prix/heures et status Hochelaga; exports Canva.
+- Ne pas merger/déployer avant vérification du serveur et feu vert explicite du propriétaire. Pas d'email, transaction, commande, paiement, reset ou suppression.
