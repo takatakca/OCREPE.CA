@@ -74,3 +74,12 @@ After code review, owner approvals, VPS/Coolify integrity verification, and expl
 7. Call the project 100% LIVE only when the deployed commit is served on the domain, all required flows/data are verified, and no P0 remains open.
 
 **No deployment, merchant edits, real order, payment, reset, or email is authorized by this checklist.**
+
+
+## 8. Dernier état de validation de la branche — 2026-12-11
+
+- GitHub Actions Catalogue CI run #64 (48724496038), commit 4ac2f8b1922ae2388d9ad441293addb5b026038d : succès complet.
+- Étapes vérifiées : npm ci, npm test (21 tests), npm run build, npm run verify:build.
+- verify:build inspecte les 10 documents statiques FR/EN construits, leurs lang/canonical/Open Graph/hreflang/JSON-LD, les deux seuls emplacements canoniques, robots et sitemap.
+- Ce résultat valide le bundle produit sur la branche; il ne valide ni le VPS/Coolify ni le site public. Le retest public apex + www renvoie encore la page « Notre nouveau site arrive bientôt ».
+- La branche n'est pas fusionnée et aucun déploiement n'a été fait. Le statut LIVE reste bloqué par les sections 2 à 6.
