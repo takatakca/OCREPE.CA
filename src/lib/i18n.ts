@@ -17,7 +17,7 @@ export const COPY = {
     menuPricingNote: "Prix de référence : prix en succursale selon l’affiche, ramassage ×1,15 et plateformes ×1,20. Les prix finaux et la disponibilité doivent être confirmés auprès du canal concerné.",
     catalogueLanguageNote: "Les noms de produits, catégories et descriptions du catalogue sont conservés dans leur langue source française.",
     searchLabel: "Rechercher dans le menu", searchPlaceholder: "Rechercher un produit", noResults: "Aucun produit ne correspond à votre recherche.",
-    pickupLabel: "Ramassage (référence catalogue)", platformLabel: "Plateforme tierce (référence catalogue)",
+    pickupLabel: "Ramassage (référence catalogue)", platformLabel: "Livraison (plateforme)",
     orderTitle: "Commander", onlineUnavailable: "La commande en ligne n’est pas activée sur ce site pour le moment.",
     orderInstructions: "Appelez-nous ou rendez-vous en succursale. Aucun panier ni paiement n’est traité sur ce site.",
     phoneOrder: "Appeler le", pickupHeading: "Nos adresses",
