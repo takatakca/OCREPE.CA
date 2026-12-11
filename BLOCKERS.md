@@ -56,3 +56,12 @@ Mis à jour : 2026-12-09 16:43 HNE — re-vérification domaine, CI et accès Dr
 - Google Drive : toujours DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; administrateur Workspace doit réactiver le connecteur et les permissions du journal de marque avant lecture/écriture. Pas de contournement.
 - Données toujours bloquées : prix de base Poutine Steak et (2) FROMAGE FETA; offre spéciale Bol −50 %; divergences NDG/horaires/gaufre; Hochelaga exclu tant que Matt ne le réactive pas explicitement. Les valeurs canoniques du dépôt ne sont pas modifiées.
 - Détail et critères : docs/PREDEPLOYMENT-CHECKLIST.md. Statut général reste PARTIEL — NOT LIVE-CERTIFIED.
+
+
+## Addendum — 2026-12-11 00:58 HNE : build vérifié, production toujours bloquée
+
+- La branche feat/bilingual-storefront-seo-2026-12-11 contient désormais le contenu interface FR/EN et la génération des dix documents statiques, SEO page/langue, JSON-LD, robots et sitemap. Les noms, descriptions et catégories du catalogue restent français explicitement dans EN; ne pas inventer une traduction de produits.
+- **CI confirmée verte :** Catalogue CI run #64 (48724496038), commit 4ac2f8b1922ae2388d9ad441293addb5b026038d : npm ci, tests 21/21, npm run build, verify:build tous success. verify:build inspecte le HTML réellement produit pour les 10 pages, canonical/lang/OG/hreflang/JSON-LD, robots et sitemap. Il s'agit d'une preuve de build de branche, pas de production.
+- **Live reste bloqué :** le retest Web d'aujourd'hui sur apex et www rend encore la page de transition. robots.txt et sitemap live n'ont pas pu être lus; ne pas prétendre qu'ils servent déjà.
+- Les blocages d'accès et de décision restent inchangés : Drive désactivé administrativement; VPS/Coolify runtime non vérifié; Merchant Portal DoorDash non accessible; Clover merchant/test environment absent; adresse/heures/prix et promotion litigieux non confirmés; exports Canva officiels manquants.
+- Aucun déploiement, aucune fusion, aucun changement commercial; ORDER_LINKS reste null et Hochelaga reste exclu. Statut général PARTIEL — PAS LIVE. Voir docs/PREDEPLOYMENT-CHECKLIST.md.
