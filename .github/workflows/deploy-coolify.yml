@@ -38,24 +38,17 @@ jobs:
             echo "::error::The successful CI result was for an outdated commit; refusing deployment."
             exit 1
           fi
-      - name: Check deployment credentials
+      - name: Load checks only from the verified main revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+          sparse-checkout: scripts
+      - name: Verify dedicated domains, application, source, branch and recent queue
         env:
-          DEPLOY_WEBHOOK: ${{ secrets.OCREPE_COOLIFY_DEPLOY_WEBHOOK }}
-          API_TOKEN: ${{ secrets.OCREPE_COOLIFY_API_TOKEN }}
-        shell: bash
-        run: |
-          if [ -z "$DEPLOY_WEBHOOK" ] || [ -z "$API_TOKEN" ]; then
-            echo "::error::Missing OCREPE_COOLIFY_DEPLOY_WEBHOOK or OCREPE_COOLIFY_API_TOKEN repository secret."
-            exit 1
-          fi
-          # Never send a bearer token to an HTTP endpoint or to an unexpected URL.
-          case "$DEPLOY_WEBHOOK" in
-            https://*/api/v1/deploy\?uuid=*) ;;
-            *)
-              echo "::error::The deploy webhook must be an HTTPS Coolify resource URL with ?uuid=."
-              exit 1
-              ;;
-          esac
+          OCREPE_COOLIFY_DEPLOY_WEBHOOK: ${{ secrets.OCREPE_COOLIFY_DEPLOY_WEBHOOK }}
+          OCREPE_COOLIFY_API_TOKEN: ${{ secrets.OCREPE_COOLIFY_API_TOKEN }}
+        run: python3 -I scripts/check_coolify_target.py --require-webhook
       - name: Request a Coolify deployment for main
         env:
           DEPLOY_WEBHOOK: ${{ secrets.OCREPE_COOLIFY_DEPLOY_WEBHOOK }}
@@ -65,7 +58,7 @@ jobs:
           set -euo pipefail
           # The webhook is intentionally not echoed, since it contains the target UUID.
           curl --fail-with-body --silent --show-error \
-            --retry 2 --retry-delay 3 --connect-timeout 10 --max-time 60 \
+            --connect-timeout 10 --max-time 60 \
             --request POST \
             --header "Authorization: Bearer ${API_TOKEN}" \
             --header "Accept: application/json" \
@@ -79,19 +72,16 @@ jobs:
           path = Path(os.environ["RUNNER_TEMP"]) / "ocrepe-coolify-response.json"
           response = json.loads(path.read_text())
           deployments = response.get("deployments") if isinstance(response, dict) else None
-          if not isinstance(deployments, list) or not deployments:
-              raise SystemExit("Coolify did not confirm that a deployment was queued.")
-          for deployment in deployments:
-              print("Coolify accepted deployment request:", deployment.get("deployment_uuid", "queued"))
-          print("Queued is NOT a successful production release; inspect Coolify Deployment Logs.")
+          if not isinstance(deployments, list) or len(deployments) != 1:
+              raise SystemExit("Expected exactly one queued deployment.")
+          print("One deployment queued. Waiting for completion and public checks.")
           PY
 
-      - name: Verify actual Coolify deployment, revision and public health
+      - name: Verify completed Coolify deployment and revision
         env:
           DEPLOY_WEBHOOK: ${{ secrets.OCREPE_COOLIFY_DEPLOY_WEBHOOK }}
           API_TOKEN: ${{ secrets.OCREPE_COOLIFY_API_TOKEN }}
           VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
-          HEALTH_URL: ${{ vars.OCREPE_HEALTHCHECK_URL || 'https://ocrepe.ca/healthz' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -151,15 +141,9 @@ jobs:
                   time.sleep(8)
               else:
                   raise SystemExit("Deployment did not finish within verification window.")
-
-          health_url = os.environ["HEALTH_URL"]
-          if urlsplit(health_url).scheme != "https":
-              raise SystemExit("The public health-check URL must use HTTPS.")
-          with opener.open(Request(health_url, headers={"Accept": "application/json"}), timeout=15) as res:
-              if urlsplit(res.geturl()).scheme != "https":
-                  raise SystemExit("Health check changed to an insecure URL.")
-              health = json.load(res)
-          if health.get("status") != "ok" or health.get("service") != "ocrepe":
-              raise SystemExit("Public health response does not identify a healthy O'Crêpe application.")
-          print("Coolify deployment and O'Crêpe HTTPS health verified.")
           PY
+
+      - name: Require the verified SHA and the five customer pages on both public hosts
+        env:
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: python3 -I scripts/verify-public-release.py "$VERIFIED_SHA"

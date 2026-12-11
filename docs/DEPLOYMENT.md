@@ -44,7 +44,17 @@ Le build CI fixe `NITRO_PRESET=node-server`; le serveur est lancé par `node .ou
 
 ## Workflow Actions existant
 
-`.github/workflows/deploy-coolify.yml` est un mécanisme de secours, désactivé par défaut. Il ne s'exécute qu'après une CI réussie sur un push vers `main`, si `vars.OCREPE_DEPLOY_VIA_ACTIONS == 'true'` et si les deux secrets `OCREPE_COOLIFY_DEPLOY_WEBHOOK` et `OCREPE_COOLIFY_API_TOKEN` sont configurés. Il vérifie la correspondance du SHA et ensuite un endpoint HTTPS de santé. La variable de santé par défaut est `https://ocrepe.ca/healthz`, qui doit répondre avec `status=ok` et `service=ocrepe`.
+`.github/workflows/deploy-coolify.yml` est un mécanisme de secours, désactivé par défaut. Il ne s'exécute qu'après une CI réussie sur un push vers `main`, si `vars.OCREPE_DEPLOY_VIA_ACTIONS == 'true'` et si les deux secrets `OCREPE_COOLIFY_DEPLOY_WEBHOOK` et `OCREPE_COOLIFY_API_TOKEN` sont configurés.
+
+### Contrôle en lecture seule sur VPS2
+
+Dans un environnement autorisé qui possède déjà `OCREPE_COOLIFY_API_TOKEN`, lancer `python3 -I scripts/check_coolify_target.py`. Pour vérifier aussi le webhook configuré, ajouter `--require-webhook`. Ne jamais saisir de jeton dans la ligne de commande. La sonde refuse les redirections. Elle interroge seulement l’inventaire des applications, puis les vingt derniers déploiements de la cible dédiée. Elle ne lit aucune variable applicative et ne publie ni domaine voisin, ni identifiant de ressource, ni journal brut.
+
+La cible doit être l’unique application qui déclare les deux noms HTTPS, sans autre domaine, avec le dépôt `takatakca/OCREPE.CA` sur `main`. Si la page d’attente relève d’une ressource partagée telle que `static-sites`, identifier la cible dédiée et revoir le routage avec l’exploitant sans redéployer la ressource commune. Une réponse 401, un historique ambigu ou un déploiement en cours ne permettent pas de continuer. Le contrôle ne certifie ni les services hors inventaire, ni les sauvegardes, ni la base.
+
+Le workflow de secours lit les contrôles au SHA de main validé par la CI. Il exécute la sonde avec le webhook, refuse les cibles multiples et ne répète pas automatiquement une requête POST incertaine. Dans ce cas, vérifier la file avant toute relance. Il compare le résultat Coolify au SHA attendu, puis exige ce même SHA sur les deux domaines publics et contrôle cinq pages sur chacun. Les dix tests hors ligne s’exécutent avec `python3 -B -m unittest discover -s scripts -p 'test_release.py'`.
+
+Références Coolify pour [les applications](https://coolify.io/docs/api/endpoints/applications/list-applications) et [l’historique](https://coolify.io/docs/api/endpoints/deployments/list-deployments-by-app-uuid).
 
 Ne pas activer ce workflow dans cette session : la cible réelle et l'architecture native ne sont pas confirmées. Si le déploiement natif Coolify est actif, garder le fallback GitHub désactivé.
 
@@ -57,7 +67,7 @@ Voir `.env.example`. Les paiements Clover en production sont refusés par le cod
 Sans créer de commande ni mouvement financier :
 - vérifier le SHA réel depuis Coolify/logs ou un manifeste d'image fiable;
 - vérifier HTTPS, titre, contenu canonique, menu et deux succursales;
-- vérifier `/healthz` retourne `status=ok` et `service=ocrepe`;
+- vérifier sur les deux domaines que `/healthz` retourne `status=ok`, `service=ocrepe` et `commit` égal au SHA complet attendu;
 - vérifier les pages, sitemap/robots et ressources statiques;
 - contrôler les logs pour secrets, erreurs de base de données et erreurs de webhook sans déclencher de paiement;
 - consigner l'URL, le SHA, l'ID de déploiement non secret, les étapes de rollback et les résultats.
