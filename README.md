@@ -41,3 +41,6 @@ La branche de travail FR/EN génère des pages statiques sous dist/ :
 Le build génère des titres/descriptions localisés, canonical, hreflang, Open Graph et JSON-LD, avec public/robots.txt et public/sitemap.xml. L'interface anglaise n'altère pas le catalogue maître : noms/catégories/descriptions de produits restent en français tant qu'une version approuvée n'est pas fournie. Les liens de commande restent désactivés et le site ne traite aucun panier/paiement.
 
 **Important :** le workflow GitHub Actions Catalogue CI vérifie seulement npm ci, npm test et npm run build; il ne déploie rien. Ne pas déployer sans contrôle du VPS/Coolify, confirmation des données commerciales, validation des destinations de commande et autorisation explicite du propriétaire.
+
+
+Le workflow de validation inclut aussi npm run verify:build après npm run build. Ce contrôle inspecte les 10 pages statiques générées, leurs métadonnées de langue/canonical/hreflang/JSON-LD ainsi que les fichiers robots et sitemap. Il ne réalise aucun déploiement.
