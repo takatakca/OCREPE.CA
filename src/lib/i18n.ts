@@ -18,7 +18,7 @@ export const COPY = {
     catalogueLanguageNote: "Les noms de produits, catégories et descriptions du catalogue sont conservés dans leur langue source française.",
     searchLabel: "Rechercher dans le menu", searchPlaceholder: "Rechercher un produit", noResults: "Aucun produit ne correspond à votre recherche.",
     pickupLabel: "Ramassage (référence catalogue)", platformLabel: "Livraison (plateforme)",
-    orderTitle: "Commander", onlineUnavailable: "La commande en ligne n’est pas activée sur ce site pour le moment.",
+    orderTitle: "Commander", onlineUnavailable: "Ce site ne prend pas encore les commandes en ligne.",
     orderInstructions: "Appelez-nous ou rendez-vous en succursale. Aucun panier ni paiement n’est traité sur ce site.",
     phoneOrder: "Appeler le", pickupHeading: "Nos adresses",
     safetyNote: "Pour votre sécurité, ne communiquez jamais de mot de passe, de NIP ou de code de sécurité par téléphone.",
