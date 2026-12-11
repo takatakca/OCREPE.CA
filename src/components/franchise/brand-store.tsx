@@ -31,6 +31,7 @@ import {
   factualAbout,
   itemForClover,
   h1Line,
+  restaurantKind,
   kitchenNames,
   primaryOrderUrl,
 } from "@/lib/brand/facts";
@@ -45,6 +46,8 @@ import type { MenuItem } from "@/data/menu";
 const CHANNEL_ID = { ubereats: "uber_eats", doordash: "doordash", skip: "skip" } as const;
 
 /** Square brand mark (the logo) of any brand, not only the site's own. */
+const cap1 = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+
 export function BrandMark({ brand, className = "" }: { brand: Brand; className?: string }) {
   if (brand.id === "ocrepe") {
     return (
@@ -243,8 +246,9 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
             </span>
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            {t("Fast-food restaurant", "Restaurant fast food")} · {brand.cuisine[l].join(" · ")} · $
-            · {kitchens.map((k) => (l === "fr" ? k.labelFr : k.labelEn)).join(" · ")}
+            {t(cap1(restaurantKind(brand).en), cap1(restaurantKind(brand).fr))} ·{" "}
+            {brand.cuisine[l].join(" · ")} · $ ·{" "}
+            {kitchens.map((k) => (l === "fr" ? k.labelFr : k.labelEn)).join(" · ")}
           </p>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             {kitchens.map((k) => (
@@ -339,8 +343,8 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
         >
           <h2 id="a-propos-title" className="mb-3 text-sm font-semibold text-muted-foreground">
             {t(
-              `${brand.name}, fast-food restaurant in ${kitchenNames(brand, "en")} (Montréal)`,
-              `${brand.name}, restaurant fast food à ${kitchenNames(brand, "fr")} (Montréal)`,
+              `${brand.name}, ${restaurantKind(brand).en} in ${kitchenNames(brand, "en")} (Montréal)`,
+              `${brand.name}, ${restaurantKind(brand).fr} à ${kitchenNames(brand, "fr")} (Montréal)`,
             )}
           </h2>
           <div className="divide-y divide-border rounded-xl border border-border bg-card">

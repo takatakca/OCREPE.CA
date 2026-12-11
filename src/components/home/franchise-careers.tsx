@@ -33,8 +33,8 @@ export function FranchiseCareers() {
           </h2>
           <p className="max-w-md text-sm text-muted-foreground">
             {t(
-              "A proven kitchen system, a brand people already crave, and a digital ordering ecosystem built to scale — multi-location today, growing tomorrow.",
-              "Un système de cuisine éprouvé, une marque déjà désirée et un écosystème de commande numérique bâti pour croître — multi-emplacements aujourd'hui, en expansion demain.",
+              "Have a neighbourhood or a location in mind? Tell our Montréal team where you would like to open.",
+              "Vous avez un quartier ou un local en tête? Indiquez à notre équipe de Montréal où vous aimeriez vous établir.",
             )}
           </p>
           <Link

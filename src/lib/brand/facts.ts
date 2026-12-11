@@ -134,12 +134,24 @@ function mainPlace(brand: Brand): "NDG" | "Saint-Léonard" {
   return brand.kitchens.some((k) => k.kitchen === "ndg") ? "NDG" : "Saint-Léonard";
 }
 
-/** "NDG et Saint-Léonard, Montréal": the line under the H1 (KEYWORDS_MASTER §9: "OOEUF, fast food à NDG"). */
+/**
+ * What kind of restaurant the brand is, from its own cuisine list (never a generic "fast food":
+ * that wording came from another brand's keyword sheet).
+ * fr: "restaurant de crêpes et gaufres" · en: "crêpes and waffles restaurant".
+ */
+export function restaurantKind(brand: Brand): { fr: string; en: string } {
+  const fr = brand.cuisine.fr.slice(0, 2).join(" et ").toLowerCase();
+  const en = brand.cuisine.en.slice(0, 2).join(" and ").toLowerCase();
+  return { fr: `restaurant de ${fr}`, en: `${en} restaurant` };
+}
+
+/** "NDG et Saint-Léonard, Montréal": the line under the H1. */
 export function h1Line(brand: Brand, lang: "fr" | "en"): string {
   const where = kitchenNames(brand, lang);
+  const kind = restaurantKind(brand);
   return lang === "fr"
-    ? `${cap(brand.titleHead)} · fast food à ${where}, Montréal`
-    : `${cap(brand.seoDish.en)} · fast food in ${where}, Montréal`;
+    ? `${cap(kind.fr)} · ${where}, Montréal`
+    : `${cap(kind.en)} · ${where}, Montréal`;
 }
 
 /**
@@ -229,7 +241,7 @@ export function factualAbout(brand: Brand, lang: "fr" | "en"): string {
       "fr",
     );
     return (
-      `${brand.name} est un restaurant fast food de Montréal avec sa cuisine sur place, ${where}. ` +
+      `${brand.name} est un ${restaurantKind(brand).fr} de Montréal avec sa cuisine sur place, ${where}. ` +
       `${cap(lateText(brand, "fr"))}. Téléphone : ${phone}. ${hasDelivery(brand) ? "Livraison et cueillette." : "Pour emporter."}` +
       (dishes.length ? ` Au menu : ${dishes.join(", ")}.` : "") +
       (extras.length ? ` Aussi : ${extras.join(", ")}.` : "")
@@ -240,7 +252,7 @@ export function factualAbout(brand: Brand, lang: "fr" | "en"): string {
     "en",
   );
   return (
-    `${brand.name} is a fast-food restaurant in Montréal with its own kitchen at ${where}. ` +
+    `${brand.name} is a ${restaurantKind(brand).en} in Montréal with its own kitchen at ${where}. ` +
     `${cap(lateText(brand, "en"))}. Phone: ${phone}. ${hasDelivery(brand) ? "Delivery and pickup." : "Takeout."}` +
     (dishes.length ? ` On the menu: ${dishes.join(", ")}.` : "") +
     (extras.length ? ` Also: ${extras.join(", ")}.` : "")
@@ -255,7 +267,7 @@ export function llmsTxt(brand: Brand): string {
   lines.push(`# ${brand.name}`, "");
   lines.push(`> ${brand.description.fr}`, "");
   lines.push(
-    `Type : restaurant fast food (${brand.seoDish.fr}) · ${hasDelivery(brand) ? "livraison et cueillette" : "pour emporter"} · ${lateText(brand, "fr")} · ${kitchenNames(brand, "fr")}, Montréal.`,
+    `Type : ${restaurantKind(brand).fr} (${brand.seoDish.fr}) · ${hasDelivery(brand) ? "livraison et cueillette" : "pour emporter"} · ${lateText(brand, "fr")} · ${kitchenNames(brand, "fr")}, Montréal.`,
     "",
     `Mots-clés : ${brandKeywords(brand).join(", ")}.`,
     "",

@@ -77,7 +77,7 @@ export function brandJsonLd(brand: Brand) {
       url: `${origin}/locations/${k.locationSlug}`,
       telephone: phone.e164,
       ...(heroImages.length ? { image: heroImages } : {}),
-      servesCuisine: ["Fast food", ...brand.cuisine.fr],
+      servesCuisine: [...brand.cuisine.fr],
       areaServed: AREA_SERVED[id].map((name) => ({ "@type": "Place", name })),
       priceRange: "$",
       address: {
