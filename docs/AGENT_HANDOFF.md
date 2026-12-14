@@ -1,6 +1,6 @@
 # AGENT_HANDOFF — O'Crêpe (ocrepe.ca)
 
-Dernière mise à jour : 2026-12-09 02:10 HNE — ChatGPT.
+Dernière mise à jour : 2026-12-14 15:02 HNE — Claude (Opus). Lire d'abord l'addendum du 14 décembre en bas : le site en ligne vient de takatakca/BMBD.CA, pas de ce dépôt.
 
 ## État vérifié (repris sans repartir de zéro)
 - Dépôt : `takatakca/OCREPE.CA`, branche `main`.
@@ -60,3 +60,44 @@ LIVE seulement (aucun mode test) · aucun WordPress · aucun MongoDB · aucune b
 - **Intégrité runtime :** non vérifiée malgré la restauration infrastructure confirmée par Contabo; aucun accès propriétaire au VPS/Coolify ici. La CI valide le code, pas le runtime, la base de données, les variables ou l'état de l'application restaurée.
 - **Non-actions respectées :** aucun déploiement; aucun prix Poutine Steak/feta/Bol publié; aucun détail NDG/Saint-Léonard/Hochelaga modifié; Hochelaga non réactivé; ORDER_LINKS non modifié; aucun email TERMINÉ.
 - **Suite :** Workspace admin réactive Drive; Matt/propriétaire fournit accès VPS/Coolify pour inspection applicative; effectuer ensuite un contrôle HTTP et visuel réellement frais de ocrepe.ca et de l'application restaurée, sans déployer avant les vérifications/autorisation nécessaires.
+
+## Addendum — 2026-12-14 15:02 HNE — Claude (Opus), session « OCREPE finalisation »
+
+Relu avant écriture : `WORKLOG.md`, `BLOCKERS.md`, ce handoff (main `7cd6b1f4`), PR #3 et #4, les deux commentaires de la relève ChatGPT du 14 décembre (13:31 et 13:33 UTC), le journal Drive « O’Crêpe — Journal de finalisation du 10 décembre 2026 » et les notes GoogleAds du 14 décembre. Aucun verrou OCREPE déclaré. CLAIM : PR #3, commentaire 7701467205; BMBD.CA #20, commentaire 7701467590.
+
+**Dépôt servant : certain.** `https://ocrepe.ca/healthz` et `https://www.ocrepe.ca/healthz` renvoient `{"status":"ok","service":"bmbd","commit":"2d547be0f50e200a4da926d0d208ee5696ef772a"}`. Mesuré à 13:54, à 14:08 et à 20:01 UTC. Ce commit est la PR #46 de `takatakca/BMBD.CA`, le gabarit multimarque mis en ligne par l’ordre de Matt du 11 décembre (« copie PPPMTL partout »). Le code de ce dépôt n’est pas en ligne : ni main, ni la PR #3, ni la PR #4.
+
+**Contenu en ligne au commit 2d547be0 :**
+- maquette « Aperçu de l’app web · contenu démo », avec un faux panier PPP (sous-marin, MCX);
+- résidus BMBD : « Appeler BMBD » sur l’accueil, « Offres BMBD » et « Appelez BMBD NDG » sur /menu et /offers, titres BMBD sur /locations et /track;
+- NDG au « 6280 Av. Somerled »;
+- heures de 11 h à 23 h aux deux succursales;
+- menu partagé de 193 articles, conforme à INSTRUCTIONS-MATT §4 (menu identique dans les 18 franchises);
+- sélecteur EN | FR | ES visible.
+
+**Heures vérifiées : rien à corriger.** NDG et Saint-Léonard sont affichés de 11 h à 23 h, conformément à BMBD.CA `docs/INSTRUCTIONS-MATT.md` §10, à `COMPANY-INFORMATION.md` v3 et à `src/config/business.ts` de ce dépôt.
+
+**Correctif « contenu démo » : takatakca/BMBD.CA PR #77.** Branche `ocrepe/hide-demo-app-preview-20261214`, tête `ff2e8842b3c64cba8d212fc8b03d4fdb6b481115`.
+- Ce qu’elle fait : la section `AppPreview` n’est plus montée pour la marque `ocrepe`. On retire toute la section, pas seulement la légende, car retirer la légende seule ferait passer le faux panier pour un vrai. Les autres marques ne changent pas.
+- Fichiers : `src/lib/brand/demo-app-preview.ts`, `src/routes/index.tsx`, test `src/components/home/__tests__/app-preview-demo-brand.test.ts`, note `docs/agent-notes/2026-12-14-ocrepe-demo-app-preview.md`.
+- CI #627 (run 49304605187) : 2/2 verte.
+- En local sur main `2059c6b8` : tsc, ESLint et Prettier passent; vitest complet, 406 tests passés et 14 ignorés; build `node-server`. Le rendu SSR des 9 routes d’ocrepe.ca et de www (`/`, `/menu`, `/offers`, `/locations`, `/track`, `/support`, `/gift-cards`, `/help`, `/faq`) répond 200, sans « contenu démo », « BMBD » ni « Bin Molle ». La maquette reste sur pipita.ca, ooeuf.ca et bmbd.ca.
+- État : PR ouverte, non fusionnée. Le garde-fou de la session a refusé la fusion; elle attend le oui de Matt.
+
+**Déjà corrigé sur main de BMBD.CA, pas encore en ligne :** les résidus BMBD de l’accueil, de /menu, /offers, /locations, /track, /support et /gift-cards. Main n’est pas déployé : le dernier passage applicatif, le CD #552 (run 49297518670), a échoué au contrôle « Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret ».
+
+**Contrôles des consignes de Matt sur ocrepe.ca, en ligne et sur main :**
+- Langues EN | FR | ES visibles : oui.
+- Politique de confidentialité : `/privacy.html` répond 200, en FR/EN, avec Pierre Lévesque et la Loi 25. Mais son titre est « MontrealHub · Bin Molle & Bin Dure », elle vise bmbd.ca, et le pied de page des marques n’y renvoie pas. `/privacy`, `/confidentialite` et `/terms` répondent 404.
+- Bulle d’aide : absente. L’élément fixe en bas à droite, sur ordinateur, est le bouton « Commander en cueillette ».
+- Fenêtre d’inscription avec rabais nouveau client : absente, et aucun montant n’est inscrit dans les notes O’Crêpe. Ne rien inventer.
+
+**Ce qui reste, en gestes ou décisions de Matt :**
+1. Fusionner BMBD.CA PR #77, ou autoriser sa fusion.
+2. Configurer le secret `BMBD_COOLIFY_API_TOKEN` (token limité à l’application `td7hwku7bjyfq5gb82fotapc`) ou déployer dans Coolify, puis vérifier que `/healthz` d’ocrepe.ca et de www renvoie le nouveau SHA.
+3. Trancher l’adresse NDG d’O’Crêpe. §10 et COMPANY-INFORMATION disent « O’Crêpe 6284 », le site affiche 6280 (cuisine NDG partagée). Cette adresse sert aussi au ramassage et à la répartition des livreurs, d’où l’absence de changement.
+4. Faire valider par Pierre et Matt une politique Loi 25 qui couvre ocrepe.ca, puis ajouter le lien dans le pied de page des marques.
+5. Donner le montant du rabais nouveau client pour la fenêtre d’inscription, et approuver la bulle d’aide sur le gabarit.
+6. Décider du sort des PR #3 et #4 de ce dépôt, non servies et en brouillon; la #3 est en conflit et sa tête `6ac313b8` n’a aucune CI. Soit ocrepe.ca reste sur le gabarit BMBD, soit il bascule vers ce dépôt.
+
+Aucun déploiement, courriel, achat, reset ni déconnexion. Avis « TERMINÉ — O’Crêpe » non envoyé : le site n’est pas finalisé.

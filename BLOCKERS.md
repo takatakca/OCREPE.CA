@@ -53,3 +53,14 @@ Mis à jour : 2026-12-09 16:43 HNE — re-vérification domaine, CI et accès Dr
 - Google Drive toujours administrativement indisponible (DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false); aucun accès pour lecture/écriture du journal. Workspace admin requis.
 - VPS/Coolify, DoorDash Merchant Portal et Clover test environment restent indisponibles/non certifiés; conflits commerciaux et prix signalés restent non résolus. Hochelaga absent, ORDER_LINKS null.
 - La PR est un paquet de code/docs prêt à reviewer; ne pas merger/déployer avant confirmations et autorisation distincte. Statut : PARTIEL — CI verte sur branche, production non LIVE.
+
+## Addendum — 2026-12-14 15:02 HNE — Claude (Opus) : ocrepe.ca est servi par BMBD.CA
+
+- **B-8 périmé.** ocrepe.ca et www ne servent plus la page de transition. Depuis l’ordre de Matt du 11 décembre, ils servent l’application multimarque `takatakca/BMBD.CA`. `/healthz` renvoie `service=bmbd`, `commit=2d547be0f50e200a4da926d0d208ee5696ef772a` (mesuré à 13:54, 14:08 et 20:01 UTC le 14 décembre).
+- **B-10 périmé.** Google Drive est lisible et modifiable dans les sessions du 14 décembre.
+- **B-13 — Dépôt servant et sort de ce dépôt.** Le code d’OCREPE.CA (main, PR #3, PR #4) n’est pas en ligne. Matt décide : ocrepe.ca reste sur le gabarit BMBD, ou il bascule vers ce dépôt. Responsable : Matt. État : rien de fusionné ni de déployé ici.
+- **B-14 — « Contenu démo » en ligne.** La correction est dans BMBD.CA PR #77, CI verte 2/2, non fusionnée : le garde-fou de la session a refusé la fusion. Elle ira en ligne avec le prochain déploiement de BMBD.CA, qui attend le secret `BMBD_COOLIFY_API_TOKEN` ou un déploiement Coolify fait par Matt. Responsables : Matt pour la fusion, Matt ou l’opérateur autorisé pour le secret et le déploiement.
+- **B-15 — Adresse NDG.** Le site affiche 6280 Av. Somerled; INSTRUCTIONS-MATT §10 et COMPANY-INFORMATION disent « O’Crêpe 6284 ». Rien n’est changé, car cette adresse sert aussi au ramassage et aux livreurs. Responsable : Matt.
+- **B-16 — Loi 25.** `/privacy.html` (FR/EN, Pierre Lévesque) vise « MontrealHub · Bin Molle & Bin Dure » et bmbd.ca. Le pied de page d’ocrepe.ca n’y renvoie pas. Il faut une politique qui couvre ocrepe.ca, puis un lien. Responsables : Pierre et Matt.
+- **B-17 — Consignes globales absentes.** Pas de bulle d’aide. Pas de fenêtre d’inscription : aucun montant de rabais nouveau client dans les notes, ne pas en inventer. Responsable : Matt.
+- **Heures : vérifiées, sans écart.** 11 h à 23 h aux deux succursales, en ligne et sur main.
