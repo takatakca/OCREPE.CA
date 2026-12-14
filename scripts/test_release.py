@@ -125,3 +125,27 @@ class PublicTest(unittest.TestCase):
         for url in ["https://ocrepe.ca/", "https://other.ca/menu", "http://ocrepe.ca/menu",
                     "https://ocrepe.ca/menu?next=1"]:
             self.assertIsNone(redirect(req, None, 301, "", {}, url))
+
+    def test_observed_brand_contamination_blocks_release(self):
+        for fragment in [
+            "<p>6280&nbsp;Av. <span>Somerled</span></p>",
+            "<a>Appeler <strong>BMBD</strong></a>",
+            "<p>Call BMBD</p>",
+            "<h2>Poutine classique</h2>",
+            "<p>Sous-marin Steak</p>",
+            "<p>Assiette Mixte — Shish Taouk &amp; Shawarma</p>",
+        ]:
+            with self.subTest(fragment=fragment):
+                page = "<h1>O’Crêpe</h1>" + fragment
+                self.assertEqual(self.verify(("https://ocrepe.ca/menu", reply(page, "text/html")))[0], 1)
+
+    def test_brand_guard_ignores_inert_serialized_data(self):
+        for fragment in [
+            "<p>6284 avenue Somerled</p>",
+            '<script>"Poutine classique"</script>',
+            "<template>Appeler BMBD</template>",
+            "<style>.x{content:'6280 Somerled'}</style>",
+        ]:
+            with self.subTest(fragment=fragment):
+                page = "<h1>O’Crêpe</h1>" + fragment
+                self.assertEqual(self.verify(("https://ocrepe.ca/menu", reply(page, "text/html"))), (0, 12))

@@ -2,12 +2,48 @@
 import json
 import re
 import sys
+import unicodedata
+from html.parser import HTMLParser
 from concurrent.futures import ThreadPoolExecutor
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 HOSTS = ("ocrepe.ca", "www.ocrepe.ca")
+
+
+class BrandText(HTMLParser):
+    """Read page text, not serialized application data or CSS."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ignored = []
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "template"):
+            self.ignored.append(tag)
+
+    def handle_endtag(self, tag):
+        if self.ignored and self.ignored[-1] == tag:
+            self.ignored.pop()
+
+    def handle_data(self, data):
+        if not self.ignored:
+            self.parts.append(data)
+
+
+def brand_contamination(page):
+    parser = BrandText()
+    parser.feed(page)
+    parser.close()
+    text = unicodedata.normalize("NFKC", " ".join(parser.parts)).casefold()
+    text = re.sub(r"\s+", " ", text)
+    markers = {
+        "NDG address conflict": r"\b6280\s*(?:av(?:enue)?\.?\s*)?somerled\b",
+        "foreign support label": r"\b(?:appeler|call)\s+bmbd\b",
+        "foreign menu item": r"\b(?:poutine classique|sous[- ]marin steak|assiette mixte\s*[—–-]?\s*shish taouk)\b",
+    }
+    return next((label for label, pattern in markers.items() if re.search(pattern, text)), None)
 
 
 class CanonicalRedirect(HTTPRedirectHandler):
@@ -44,6 +80,9 @@ def check(host, sha):
                     page = response.read(2_000_000).decode("utf-8", errors="replace")
                     if "arrive bientôt" in page or not re.search(r"<h1\b", page, re.I):
                         raise ValueError("transition page or missing main heading")
+                    contamination = brand_contamination(page)
+                    if contamination:
+                        raise ValueError(contamination)
         except HTTPError as err:
             return f"{url} HTTP {err.code}"
         except (OSError, ValueError) as err:
