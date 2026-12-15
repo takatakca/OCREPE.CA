@@ -55,3 +55,12 @@ Constats conservés : CI `main` verte (run 48320152688, commit aa3189f9, npm ci 
 ## Audit de finalisation — 2026-12-10 17 h 24 HNE (America/Toronto)
 
 Voir [`docs/FINALIZATION-AUDIT-2026-12-10.md`](docs/FINALIZATION-AUDIT-2026-12-10.md). PR #3 draft/non fusionnée; HEAD `67fa2cd896606cd4634e3860a1d173df4ff1b937`. CI #30 verte sur le SHA antérieur `6c568d8`; CI #33 PENDING sur le HEAD courant. Le domaine reste sur la page transitoire; aucun runtime SHA ni /healthz sain n'est prouvé. L'écart ON2GO (NDG 6280 / 16:30–3:15) contre canon O'Crêpe (6284 / 11–23) n'est pas arbitré. Saint-Léonard reste not-published par garde-fou. Ne pas fusionner ni déployer avant les validations du propriétaire détaillées dans l'audit.
+
+## Addendum — 2026-12-11 00:59 HNE : PR de vitrine FR/EN prête en revue
+
+- PR #4 — https://github.com/takatakca/OCREPE.CA/pull/4 — brouillon, branche feat/bilingual-storefront-seo-2026-12-11 vers main; **non fusionnée et non déployée**.
+- CI push de la tête 77f619cc76248c111cb92e88197e0afbb014670e : run 48724614866 (#69) success; npm ci, npm test (21/21), npm run build, npm run verify:build success. verify:build vérifie les 10 pages, metadata canonical/langue/OG/hreflang, JSON-LD, robots et sitemap. La validation PR #70 demeure en cours à l'instant de la note.
+- Retest public : apex et www continuent à présenter la page de transition. Le domaine n'utilise pas encore les pages générées dans la branche. Aucun statut 100% LIVE.
+- Google Drive toujours administrativement indisponible (DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false); aucun accès pour lecture/écriture du journal. Workspace admin requis.
+- VPS/Coolify, DoorDash Merchant Portal et Clover test environment restent indisponibles/non certifiés; conflits commerciaux et prix signalés restent non résolus. Hochelaga absent, ORDER_LINKS null.
+- La PR est un paquet de code/docs prêt à reviewer; ne pas merger/déployer avant confirmations et autorisation distincte. Statut : PARTIEL — CI verte sur branche, production non LIVE.
