@@ -76,9 +76,9 @@ Voir [`docs/FINALIZATION-AUDIT-2026-12-10.md`](docs/FINALIZATION-AUDIT-2026-12-1
 - **B-17 — Consignes globales absentes.** Pas de bulle d’aide. Pas de fenêtre d’inscription : aucun montant de rabais nouveau client dans les notes, ne pas en inventer. Responsable : Matt.
 - **Heures : vérifiées, sans écart.** 11 h à 23 h aux deux succursales, en ligne et sur main.
 
-## Addendum — 2026-12-15 23:58 HNE — Taktak (Claude, Sonnet 5.5) : correction de B-7c et état de la PR #3
+## Addendum — 2026-12-15 23:31 HNE — Taktak (Claude, Sonnet 5.5) : correction de B-7c et état de la PR #3
 
-**Correction de B-7c.** La ligne B-7c décrit l’hôte 31.220.96.134, qui est celui de on2go.ca (commande Clover), et non celui d’ocrepe.ca : sa conclusion « aucune application O’Crêpe n’y est routée » ne dit rien sur la production d’ocrepe.ca. DNS mesuré le 2026-12-15 : ocrepe.ca, www.ocrepe.ca et coolify.takatak.ca → 209.145.49.63; on2go.ca → 31.220.96.134. ocrepe.ca est servi depuis l’hôte du tableau de bord Coolify (209.145.49.63), par l’application BMBD : `/healthz` renvoie `service=bmbd`, commit `fea42c0d65ad962fe8734bd994b183201f8bbcb3` (mesuré à 23 h 45 HNE).
+**Correction de B-7c.** La ligne B-7c décrit l’hôte 31.220.96.134, qui est celui de on2go.ca (commande Clover), et non celui d’ocrepe.ca : sa conclusion « aucune application O’Crêpe n’y est routée » ne dit rien sur la production d’ocrepe.ca. DNS mesuré le 2026-12-15 : ocrepe.ca, www.ocrepe.ca et coolify.takatak.ca → 209.145.49.63; on2go.ca → 31.220.96.134. ocrepe.ca est servi depuis l’hôte du tableau de bord Coolify (209.145.49.63), par l’application BMBD : `/healthz` renvoie `service=bmbd`, commit `fea42c0d65ad962fe8734bd994b183201f8bbcb3` (mesuré vers 23 h 28 HNE).
 
 **État de cette PR (#3).** Tête `0794d22`, mergeable, CI « O’Crêpe CI » run #43 verte (2 jobs sur 2). Son menu public de 10 articles, propre à NDG, contredit INSTRUCTIONS-MATT §4 (menu identique dans les 18 franchises, mêmes prix de base). La voie retenue par le texte de la PR #5 est le clone pppmtl `a3fbf33e` : CI verte sur `f03d221`, non fusionnée, écarts C-1 à C-8 documentés dans le BLOCKERS.md de cette branche-là. Matt décide du sort de la PR #3; elle ne doit pas être fusionnée en plus de la #5.
 

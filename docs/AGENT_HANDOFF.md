@@ -148,10 +148,12 @@ Relu avant écriture : `WORKLOG.md`, `BLOCKERS.md`, ce handoff (main `7cd6b1f4`)
 
 Aucun déploiement, courriel, achat, reset ni déconnexion. Avis « TERMINÉ — O’Crêpe » non envoyé : le site n’est pas finalisé.
 
-## Addendum — 2026-12-15 23:58 HNE — Taktak (Claude, Sonnet 5.5), PR #3
+## Addendum — 2026-12-15 23:31 HNE — Taktak (Claude, Sonnet 5.5), PR #3
 
 Cette branche (PR #3, tête `0794d22` avant cet addendum) n’est plus la voie vers la mise en ligne. Le clone pppmtl `a3fbf33e` est appliqué sur la PR #5 (`clone-pppmtl-2026-12-14`), CI verte sur `f03d221` (run 49718174138), non fusionné. Le détail, les écarts C-1 à C-8 et la prochaine action exacte sont dans `docs/AGENT_HANDOFF.md` et `BLOCKERS.md` de la branche de la PR #5. Ici : fusion de main (7cd6b1f puis 1cc9985) faite sans réécrire l’historique, CI #43 verte; B-7c corrigé dans `BLOCKERS.md`; ma ligne de `WORKLOG.md` passe de « active » à « done ».
 
-Prochaine action exacte : Matt décide du sort de la PR #3 (la fermer au profit de la #5, ou la garder). Ne pas la fusionner en plus de la #5. En ligne, ocrepe.ca reste l’application BMBD (`/healthz` : `service=bmbd`, commit `fea42c0d`, mesuré à 23 h 45 HNE). Aucun déploiement, fusion, courriel, achat, reset ni déconnexion.
+Prochaine action exacte : Matt décide du sort de la PR #3 (la fermer au profit de la #5, ou la garder). Ne pas la fusionner en plus de la #5. En ligne, ocrepe.ca reste l’application BMBD (`/healthz` : `service=bmbd`, commit `fea42c0d`, mesuré vers 23 h 28 HNE). Aucun déploiement, fusion, courriel, achat, reset ni déconnexion.
 
 — Taktak (Claude)
+
+**Horodatage corrigé (reprise du 2026-12-16, vers 04 h 30 HNE).** La première version de cet addendum (commit `655018d`, poussé le 2026-12-15 à 23 h 31 HNE) portait l’heure 23 h 58 et une mesure à 23 h 45, en avance sur l’horloge; les heures ci-dessus (23 h 31, et mesure en ligne vers 23 h 28) sont les réelles. Aucun code touché par cette correction.
