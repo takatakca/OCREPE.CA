@@ -65,7 +65,7 @@ Mis à jour : 2026-12-09 16:43 HNE — re-vérification domaine, CI et accès Dr
 - **B-17 — Consignes globales absentes.** Pas de bulle d’aide. Pas de fenêtre d’inscription : aucun montant de rabais nouveau client dans les notes, ne pas en inventer. Responsable : Matt.
 - **Heures : vérifiées, sans écart.** 11 h à 23 h aux deux succursales, en ligne et sur main.
 
-## Addendum — 2026-12-15 23:55 HNE — Taktak (Claude, Sonnet 5.5) : écarts du clone pppmtl (PR #5) et mise en ligne
+## Addendum — 2026-12-15 23:30 HNE — Taktak (Claude, Sonnet 5.5) : écarts du clone pppmtl (PR #5) et mise en ligne
 
 Mesuré sur le clone construit en local (hôte `ocrepe.ca`), comparé aux consignes de Matt (BMBD.CA `docs/INSTRUCTIONS-MATT.md` §4 et §10) et à `BRAND.md`. Aucun de ces points n’a été modifié dans le code : le clone est « exact » par ordre de Matt et chacun relève de lui.
 
@@ -84,6 +84,6 @@ Mesuré sur le clone construit en local (hôte `ocrepe.ca`), comparé aux consig
 - P-1 : fusionner la PR #5 (CI verte, run 49718174138; texte de la PR : merge pré-approuvé; non fait par cette session faute d’ordre explicite).
 - P-2 : créer l’application Coolify d’OCREPE.CA depuis le `Dockerfile`, PostgreSQL sur Coolify, variables d’environnement (noms dans `.env.example`, valeurs jamais dans Git), puis déplacer ocrepe.ca et www depuis l’app BMBD. Aucun jeton Coolify dans cette session (coolify.takatak.ca/api répondait 401 sans jeton le 2026-12-11).
 - P-3 : vérifier en ligne `/healthz` (`service=pppmtl`, SHA déployé) et une commande Clover de bout en bout (On2GO.CA).
-- État en ligne mesuré le 2026-12-15 vers 23 h 45 HNE : ocrepe.ca = application BMBD, `service=bmbd`, commit `fea42c0d`.
+- État en ligne mesuré le 2026-12-15 vers 23 h 28 HNE (revérifié à 23 h 35 HNE) : ocrepe.ca = application BMBD, `service=bmbd`, commit `fea42c0d`.
 
 — Taktak (Claude)

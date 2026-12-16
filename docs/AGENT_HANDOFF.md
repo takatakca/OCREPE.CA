@@ -1,6 +1,6 @@
 # AGENT_HANDOFF — O'Crêpe (ocrepe.ca)
 
-Dernière mise à jour : 2026-12-15 23:55 HNE — Taktak (Claude, Sonnet 5.5). Lire d'abord l'addendum du 15 décembre en bas : le clone pppmtl est poussé sur la PR #5 avec une CI verte, mais le site en ligne vient toujours de takatakca/BMBD.CA, pas de ce dépôt.
+Dernière mise à jour : 2026-12-15 23:30 HNE — Taktak (Claude, Sonnet 5.5). Lire d'abord l'addendum du 15 décembre en bas : le clone pppmtl est poussé sur la PR #5 avec une CI verte, mais le site en ligne vient toujours de takatakca/BMBD.CA, pas de ce dépôt.
 
 ## État vérifié (repris sans repartir de zéro)
 - Dépôt : `takatakca/OCREPE.CA`, branche `main`.
@@ -102,7 +102,7 @@ Relu avant écriture : `WORKLOG.md`, `BLOCKERS.md`, ce handoff (main `7cd6b1f4`)
 
 Aucun déploiement, courriel, achat, reset ni déconnexion. Avis « TERMINÉ — O’Crêpe » non envoyé : le site n’est pas finalisé.
 
-## Addendum — 2026-12-15 23:55 HNE — Taktak (Claude, Sonnet 5.5), ÉCRAN 7, reprise de 23 h 14
+## Addendum — 2026-12-15 23:30 HNE — Taktak (Claude, Sonnet 5.5), ÉCRAN 7, reprise de 23 h 14
 
 Relu avant écriture : tête de `WORKLOG.md`, PR ouvertes #3, #4 et #5 (aucun commentaire, aucune nouvelle décision de Matt), BMBD.CA `docs/INSTRUCTIONS-MATT.md` (§1, §3, §4, §8, §10, §12), le journal Drive « 2026-12-15 — O’Crêpe — DÉBUT » (compte promohavana.ca@gmail.com) et ce handoff.
 
@@ -112,7 +112,7 @@ Relu avant écriture : tête de `WORKLOG.md`, PR ouvertes #3, #4 et #5 (aucun co
 - CI « OCRÊPE CI (clone pppmtl) », run 49718174138, sur `f03d221` : verte, 2 jobs sur 2 (typecheck, lint, tests et build serveur; schéma PostgreSQL, isolation des locataires, commandes Clover durables et dispatch sur PostgreSQL). PR #5 : brouillon, mergeable, propre.
 - En local avant le push : `bun install --frozen-lockfile`, tsc sans erreur, ESLint 0 erreur (21 avertissements), vitest 361 tests passés et 35 ignorés (PostgreSQL), build `node-server`. Serveur sur le port 3917 : `/healthz` renvoie `service=pppmtl`; 20 chemins testés dont 19 en 200 (`/terms.html` : 404); un seul téléphone, `+14509994999`; canonical et og:url `https://ocrepe.ca/` pour les hôtes ocrepe.ca et www.ocrepe.ca; robots.txt en Allow avec `Sitemap: https://ocrepe.ca/sitemap.xml`.
 
-**En ligne, mesuré à 23 h 40–23 h 50 HNE : rien n’a changé.** ocrepe.ca et www répondent 200; `/healthz` renvoie `service=bmbd`, commit `fea42c0d65ad962fe8734bd994b183201f8bbcb3`. DNS : ocrepe.ca, www.ocrepe.ca et coolify.takatak.ca → 209.145.49.63; on2go.ca → 31.220.96.134. BMBD.CA PR #77 (tête `ff2e8842`) est toujours ouverte d’après les références Git; main de BMBD.CA est maintenant `837ff343`. Le clone de ce dépôt n’est PAS en ligne; aucun déploiement n’a été fait.
+**En ligne, mesuré vers 23 h 28 HNE et revérifié à 23 h 35 HNE : rien n’a changé.** ocrepe.ca et www répondent 200; `/healthz` renvoie `service=bmbd`, commit `fea42c0d65ad962fe8734bd994b183201f8bbcb3`. DNS : ocrepe.ca, www.ocrepe.ca et coolify.takatak.ca → 209.145.49.63; on2go.ca → 31.220.96.134. BMBD.CA PR #77 (tête `ff2e8842`) est toujours ouverte d’après les références Git; main de BMBD.CA est maintenant `837ff343`. Le clone de ce dépôt n’est PAS en ligne; aucun déploiement n’a été fait.
 
 **Écarts du clone avec les consignes documentées de Matt** : voir `BLOCKERS.md`, addendum du 2026-12-15 (C-1 à C-8). Aucun n’a été corrigé dans le code : la méthode de Matt est « clone exact », et ces points relèvent de lui (nom de marque, adresse, heures, texte).
 
@@ -124,6 +124,8 @@ Relu avant écriture : tête de `WORKLOG.md`, PR ouvertes #3, #4 et #5 (aucun co
 3. Déplacer ocrepe.ca et www.ocrepe.ca de l’application BMBD vers la nouvelle, puis vérifier en ligne que `/healthz` renvoie `service=pppmtl` au SHA déployé, et passer une commande Clover (On2GO.CA) de bout en bout.
 4. Matt tranche les écarts C-1 à C-8, puis le sort des PR #3 et #4, remplacées par la #5.
 5. Tant que 1 à 3 ne sont pas faits, le site servi reste celui de BMBD.CA (addendum du 14 décembre ci-dessus; BMBD.CA PR #77).
+
+**Horodatage corrigé (23 h 37 HNE).** La première version de cet addendum (commit `d1aa90e`, poussé à 23 h 30 HNE) portait l’heure 23 h 55 et des heures de mesure entre 23 h 40 et 23 h 50, en avance sur l’horloge; les heures ci-dessus sont les réelles.
 
 Aucun déploiement, fusion, courriel, achat, reset, déconnexion, ajout de compte ni envoi externe. Avis « TERMINÉ — O’Crêpe » non envoyé : le site n’est pas finalisé, et cette rotation interdit tout courriel.
 
