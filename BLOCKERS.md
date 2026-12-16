@@ -64,3 +64,26 @@ Mis à jour : 2026-12-09 16:43 HNE — re-vérification domaine, CI et accès Dr
 - **B-16 — Loi 25.** `/privacy.html` (FR/EN, Pierre Lévesque) vise « MontrealHub · Bin Molle & Bin Dure » et bmbd.ca. Le pied de page d’ocrepe.ca n’y renvoie pas. Il faut une politique qui couvre ocrepe.ca, puis un lien. Responsables : Pierre et Matt.
 - **B-17 — Consignes globales absentes.** Pas de bulle d’aide. Pas de fenêtre d’inscription : aucun montant de rabais nouveau client dans les notes, ne pas en inventer. Responsable : Matt.
 - **Heures : vérifiées, sans écart.** 11 h à 23 h aux deux succursales, en ligne et sur main.
+
+## Addendum — 2026-12-15 23:30 HNE — Taktak (Claude, Sonnet 5.5) : écarts du clone pppmtl (PR #5) et mise en ligne
+
+Mesuré sur le clone construit en local (hôte `ocrepe.ca`), comparé aux consignes de Matt (BMBD.CA `docs/INSTRUCTIONS-MATT.md` §4 et §10) et à `BRAND.md`. Aucun de ces points n’a été modifié dans le code : le clone est « exact » par ordre de Matt et chacun relève de lui.
+
+| ID | Écart | Constat mesuré | Règle ou source | Qui décide |
+|---|---|---|---|---|
+| C-1 | « PPP » dans le rendu | 305 occurrences visibles sur les chemins testés : puces « PPP » du menu, /about, /faq, /support, /privacy.html | Méthode de Matt : le nom de marque remplace PPP partout où il apparaît | Matt : garder PPP comme nom de la cuisine commune, ou renommer |
+| C-2 | h1, titre, description | h1 « OCRÊPE Crêpes · fast food à NDG et Saint-Léonard, Montréal »; titre « OCRÊPE : crêpes à NDG, ouvert tard \| Commander »; description « jusqu’à 3 h » | Texte de marque hérité du gabarit | Matt |
+| C-3 | NDG : adresse | 6280 Av Somerled | §10 et BRAND.md : O’Crêpe 6284; l’adresse sert aussi au ramassage et à la répartition des livreurs | Matt |
+| C-4 | NDG : heures | « Tous les jours, de 16 h à 3 h »; Saint-Léonard 11 h à 23 h | §10 et COMPANY-INFORMATION v3 : 11 h–23 h aux deux adresses; pppmtl.com/marques/ocrepe et ON2GO affichent 16 h–3 h (B-11); la PR #5 dit « heures exactes du clone » | Matt |
+| C-5 | « boisson » | Texte de marque de l’accueil (« une boisson gazeuse ») et nom d’article du menu partagé (« #2 — Cheeseburger + 6 ailes de poulet + boisson gazeuse ») sur /menu et /order | §10 : « breuvage », jamais « boisson »; le menu est identique dans les 18 franchises (§4) | Matt |
+| C-6 | /privacy.html | Politique au nom de PPP Pizzeria, MontrealHub et pppmtl.com | Loi 25 : politique propre à ocrepe.ca, à valider par Pierre et Matt | Matt, Pierre |
+| C-7 | /terms.html | 404 (aussi 404 en ligne) | — | Matt |
+| C-8 | Majorations de §4 | Non vérifié : retrait +15 % et livraison +20 % absents du code (aucune constante trouvée); les prix viennent du catalogue Clover; seul `DELIVERY_FEE_CENTS = 500` est confirmé | §4 | Taktak, à contrôler en production |
+
+**Mise en ligne, gestes du propriétaire (rien n’a été déployé).**
+- P-1 : fusionner la PR #5 (CI verte, run 49718174138; texte de la PR : merge pré-approuvé; non fait par cette session faute d’ordre explicite).
+- P-2 : créer l’application Coolify d’OCREPE.CA depuis le `Dockerfile`, PostgreSQL sur Coolify, variables d’environnement (noms dans `.env.example`, valeurs jamais dans Git), puis déplacer ocrepe.ca et www depuis l’app BMBD. Aucun jeton Coolify dans cette session (coolify.takatak.ca/api répondait 401 sans jeton le 2026-12-11).
+- P-3 : vérifier en ligne `/healthz` (`service=pppmtl`, SHA déployé) et une commande Clover de bout en bout (On2GO.CA). Mesuré en local le 2026-12-16 vers 04 h 27 HNE : le build épinglé au SHA `6a840f9` renvoie `service=pppmtl` et ce SHA; reste à le constater en ligne.
+- État en ligne mesuré le 2026-12-15 vers 23 h 28 HNE (revérifié à 23 h 35 HNE, puis le 2026-12-16 à 04 h 25 et à 09 h 31 HNE) : ocrepe.ca = application BMBD, `service=bmbd`, commit `fea42c0d`, inchangé.
+
+— Taktak (Claude)

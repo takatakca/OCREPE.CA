@@ -1,6 +1,6 @@
 # AGENT_HANDOFF — O'Crêpe (ocrepe.ca)
 
-Dernière mise à jour : 2026-12-14 15:02 HNE — Claude (Opus). Lire d'abord l'addendum du 14 décembre en bas : le site en ligne vient de takatakca/BMBD.CA, pas de ce dépôt.
+Dernière mise à jour : 2026-12-15 23:30 HNE — Taktak (Claude, Sonnet 5.5). Lire d'abord l'addendum du 15 décembre en bas : le clone pppmtl est poussé sur la PR #5 avec une CI verte, mais le site en ligne vient toujours de takatakca/BMBD.CA, pas de ce dépôt.
 
 ## État vérifié (repris sans repartir de zéro)
 - Dépôt : `takatakca/OCREPE.CA`, branche `main`.
@@ -101,3 +101,70 @@ Relu avant écriture : `WORKLOG.md`, `BLOCKERS.md`, ce handoff (main `7cd6b1f4`)
 6. Décider du sort des PR #3 et #4 de ce dépôt, non servies et en brouillon; la #3 est en conflit et sa tête `6ac313b8` n’a aucune CI. Soit ocrepe.ca reste sur le gabarit BMBD, soit il bascule vers ce dépôt.
 
 Aucun déploiement, courriel, achat, reset ni déconnexion. Avis « TERMINÉ — O’Crêpe » non envoyé : le site n’est pas finalisé.
+
+## Addendum — 2026-12-15 23:30 HNE — Taktak (Claude, Sonnet 5.5), ÉCRAN 7, reprise de 23 h 14
+
+Relu avant écriture : tête de `WORKLOG.md`, PR ouvertes #3, #4 et #5 (aucun commentaire, aucune nouvelle décision de Matt), BMBD.CA `docs/INSTRUCTIONS-MATT.md` (§1, §3, §4, §8, §10, §12), le journal Drive « 2026-12-15 — O’Crêpe — DÉBUT » (compte promohavana.ca@gmail.com) et ce handoff.
+
+**Fait sur la PR #5 (branche `clone-pppmtl-2026-12-14`).**
+- Clone pppmtl `a3fbf33e` appliqué : marque par défaut `ocrepe`, SITE_URL https://ocrepe.ca, ancien site déplacé dans `legacy-2026-12-14/`, COMPANY-INFORMATION.md et docs/ préservés. Poussé en commit normal `f03d221` (fast-forward depuis `de5f71d`, sans force, main intact).
+- Deux défauts du script d’origine corrigés, détaillés dans `docs/CLONE-72-2026-12-14.md` : les étapes locations-72 étaient redondantes (la source les contient déjà et le script échouait sur son assert), et le glob d’exclusion des tests n’était pas entre apostrophes (le shell le développait et vitest n’exécutait que les tests legacy, donc la CI aurait échoué).
+- CI « OCRÊPE CI (clone pppmtl) », run 49718174138, sur `f03d221` : verte, 2 jobs sur 2 (typecheck, lint, tests et build serveur; schéma PostgreSQL, isolation des locataires, commandes Clover durables et dispatch sur PostgreSQL). PR #5 : brouillon, mergeable, propre.
+- En local avant le push : `bun install --frozen-lockfile`, tsc sans erreur, ESLint 0 erreur (21 avertissements), vitest 361 tests passés et 35 ignorés (PostgreSQL), build `node-server`. Serveur sur le port 3917 : `/healthz` renvoie `service=pppmtl`; 20 chemins testés dont 19 en 200 (`/terms.html` : 404); un seul téléphone, `+14509994999`; canonical et og:url `https://ocrepe.ca/` pour les hôtes ocrepe.ca et www.ocrepe.ca; robots.txt en Allow avec `Sitemap: https://ocrepe.ca/sitemap.xml`.
+
+**En ligne, mesuré vers 23 h 28 HNE et revérifié à 23 h 35 HNE : rien n’a changé.** ocrepe.ca et www répondent 200; `/healthz` renvoie `service=bmbd`, commit `fea42c0d65ad962fe8734bd994b183201f8bbcb3`. DNS : ocrepe.ca, www.ocrepe.ca et coolify.takatak.ca → 209.145.49.63; on2go.ca → 31.220.96.134. BMBD.CA PR #77 (tête `ff2e8842`) est toujours ouverte d’après les références Git; main de BMBD.CA est maintenant `837ff343`. Le clone de ce dépôt n’est PAS en ligne; aucun déploiement n’a été fait.
+
+**Écarts du clone avec les consignes documentées de Matt** : voir `BLOCKERS.md`, addendum du 2026-12-15 (C-1 à C-8). Aucun n’a été corrigé dans le code : la méthode de Matt est « clone exact », et ces points relèvent de lui (nom de marque, adresse, heures, texte).
+
+**Non vérifié.** Les majorations de §4 (retrait +15 %, livraison +20 %) : aucune constante trouvée dans le code, les prix affichés viennent du catalogue Clover; seul `DELIVERY_FEE_CENTS = 500` est confirmé. Aucune commande Clover n’a été passée, aucun secret n’est configuré ici.
+
+**Prochaine action exacte.**
+1. Matt ou Taktak fusionnent la PR #5. Son texte dit « CI verte seulement → merge pré-approuvé » et la CI est verte; cette session ne l’a pas fusionnée faute d’ordre explicite.
+2. Créer l’application Coolify d’OCREPE.CA depuis le `Dockerfile` (SOURCE_COMMIT = SHA de main) et PostgreSQL auto-hébergé sur Coolify. Variables d’environnement : les noms sont dans `.env.example` (DATABASE_URL, PPP_TENANT_ID, CLOVER_*, PPP_ORDER_ACCESS_SECRET, PPP_ADMIN_*, etc.); les valeurs ne vont jamais dans Git. Il n’y a pas de jeton Coolify dans cette session.
+3. Déplacer ocrepe.ca et www.ocrepe.ca de l’application BMBD vers la nouvelle, puis vérifier en ligne que `/healthz` renvoie `service=pppmtl` au SHA déployé, et passer une commande Clover (On2GO.CA) de bout en bout.
+4. Matt tranche les écarts C-1 à C-8, puis le sort des PR #3 et #4, remplacées par la #5.
+5. Tant que 1 à 3 ne sont pas faits, le site servi reste celui de BMBD.CA (addendum du 14 décembre ci-dessus; BMBD.CA PR #77).
+
+**Horodatage corrigé (23 h 37 HNE).** La première version de cet addendum (commit `d1aa90e`, poussé à 23 h 30 HNE) portait l’heure 23 h 55 et des heures de mesure entre 23 h 40 et 23 h 50, en avance sur l’horloge; les heures ci-dessus sont les réelles.
+
+Aucun déploiement, fusion, courriel, achat, reset, déconnexion, ajout de compte ni envoi externe. Avis « TERMINÉ — O’Crêpe » non envoyé : le site n’est pas finalisé, et cette rotation interdit tout courriel.
+
+— Taktak (Claude)
+
+## Addendum — 2026-12-16 04:32 HNE — Taktak (Claude, Sonnet 5.5), ÉCRAN 7, reprise de 04 h 25
+
+Relu avant d’agir (04 h 25 HNE, après la pause) : tête de `WORKLOG.md`, PR #3, #4 et #5 (aucun nouveau commentaire de Matt, aucune notification en attente), main d’OCREPE.CA (`1cc9985`, intact), BMBD.CA (main `837ff343`, PR #77 toujours ouverte d’après les références Git). Rien n’avait changé pendant la pause.
+
+**Nouveau et vérifié.**
+- Les étapes du `Dockerfile` ont été rejouées hors Docker, dans un dossier neuf, sur le SHA exact de la tête de cette branche (`6a840f9921d2fd004ab9b4892798e6b8cc8f794c`) : `git fetch --depth=1 origin <SHA>` puis `git checkout`; ensuite, avec `NODE_ENV=production NITRO_PRESET=node-server`, `bun install --frozen-lockfile` (451 paquets) et `bun run build`. Tout a réussi. Puis `node .output/server/index.mjs` sur le port 3917 : `/healthz` a renvoyé `{"status":"ok","service":"pppmtl","commit":"6a840f9921d2fd004ab9b4892798e6b8cc8f794c"}`; `GET /` avec l’hôte ocrepe.ca : 200, titre « OCRÊPE : crêpes à NDG, ouvert tard | Commander », un seul téléphone (`+14509994999`), canonical `https://ocrepe.ca/`. Le serveur de test (PID 874, démarré par cette session) est arrêté et le port est libre.
+- Limite : `docker build` n’a PAS été exécuté (aucun démon Docker dans ce bac à sable); les étapes `apt-get` et `npm install -g bun` de l’image ne sont pas rejouées. Rien de ceci n’est en ligne.
+- CI de la tête `6a840f9` : run 49719697836 (pull_request), verte. PR #5 : brouillon, mergeable, propre, non fusionnée.
+- Horodatages en avance sur l’horloge corrigés : branche de la PR #3 (commit `5155054`, notes seulement, poussé en fast-forward, CI run 49764296400 verte, 2 jobs sur 2) et commentaire de la PR #5.
+
+**En ligne, mesuré à 04 h 25 HNE : inchangé.** ocrepe.ca répond 200; `/healthz` renvoie `service=bmbd`, commit `fea42c0d65ad962fe8734bd994b183201f8bbcb3`. Le clone de ce dépôt n’est PAS en ligne.
+
+**Attention avant tout déploiement.** `main` (`1cc9985`) n’a ni `Dockerfile`, ni `src/config/brands.ts`, ni route `healthz` : c’est encore l’ancien site. Le `Dockerfile` de cette branche clone `main` quand `SOURCE_COMMIT` est absent. Tant que la PR #5 n’est pas fusionnée, construire avec `SOURCE_COMMIT` = SHA de 40 caractères de la branche (jamais sans); après la fusion, donner le SHA de `main`.
+
+**Prochaine action exacte : inchangée**, points 1 à 5 de l’addendum du 2026-12-15 ci-dessus. Toujours non vérifié : les majorations de §4, une commande Clover de bout en bout, PostgreSQL de production, les secrets (aucun configuré ici) et un jeton Coolify (aucun dans cette session).
+
+Aucun déploiement, fusion, courriel, achat, reset, changement DNS ou de compte, ni envoi externe. « TAKTAK_DONE OCREPE » NON écrit : le site n’est pas en ligne.
+
+— Taktak (Claude)
+
+## Addendum — 2026-12-16 09:35 HNE — Taktak (Claude, Sonnet 5.5), ÉCRAN 7, reprise de 09 h 31
+
+Relu après la pause (09 h 31 HNE) : un autre agent (ÉCRAN 5, Claude Opus) a travaillé entre 08 h 08 et 08 h 12 HNE sur la voie BMBD.CA #77. Il a posté deux commentaires sur cette PR (7771727986, CLAIM; 7771788874, DONE) et poussé UN commit de documentation sur `main` : `00e3cb9`, qui ajoute le fichier `docs/LIVE-STATUS-2026-12-16.md` (état en ligne vérifié, BMBD.CA #77 mise à jour sur `cbeecd5b` avec la tête `ae9e5e5a`, liste de ce qui revient à Matt). Il n’a touché ni cette branche ni les fichiers de notes de `main`. Ses constats concordent avec ceux de ce handoff : aucun conflit, aucune fusion, aucun déploiement.
+
+**Ce qui change pour cette branche.** `main` n’est plus `1cc9985` mais `00e3cb9`, un seul commit de documentation. Preuve locale à 09 h 34 HNE : la base commune est `1cc9985`; le seul fichier changé sur `main` depuis est ce fichier neuf, absent de cette branche; `git merge-tree` de la tête `248aa5f` avec `00e3cb9` se termine sans conflit (code de sortie 0), et l’arbre résultant contient le `Dockerfile`, `src/config/brands.ts` et le fichier neuf. GitHub indique aussi mergeable et propre. Ce que ce handoff dit de `main` avant la fusion (ni `Dockerfile` ni code pppmtl) reste vrai.
+
+**En ligne, mesuré à 09 h 31 HNE : inchangé.** ocrepe.ca et www répondent 200; `/healthz` renvoie `service=bmbd`, commit `fea42c0d65ad962fe8734bd994b183201f8bbcb3`; DNS inchangé. Le clone de ce dépôt n’est PAS en ligne.
+
+**Décision qui revient à Matt.** Choisir la voie du site : garder ocrepe.ca sur BMBD.CA (fusion de BMBD.CA #77, puis déploiement Coolify) ou basculer vers cette PR #5 (voir « Prochaine action exacte » ci-dessus et `docs/LIVE-STATUS-2026-12-16.md` sur `main`, point 6). Cette session n’a pas fusionné la PR #5, qui est restée en brouillon, et n’a rien touché à BMBD.CA.
+
+**Prochaine action exacte : inchangée**, points 1 à 5 de l’addendum du 2026-12-15 ci-dessus. Toujours non vérifié : les majorations de §4, une commande Clover de bout en bout, PostgreSQL de production, les secrets (aucun configuré ici) et un jeton Coolify (aucun dans cette session).
+
+Notes Drive : DÉBUT de cette reprise écrit à 09 h 34; l’ancienne note FIN du 2026-12-15 (heures fausses) est renommée « REMPLACÉE » (09 h 34) au profit de « FIN (corrigé) », créée à 04 h 36.
+
+Aucun déploiement, fusion, courriel, achat, reset, changement DNS ou de compte, ni envoi externe. « TAKTAK_DONE OCREPE » NON écrit : le site n’est pas en ligne.
+
+— Taktak (Claude)
