@@ -130,3 +130,23 @@ Relu avant écriture : tête de `WORKLOG.md`, PR ouvertes #3, #4 et #5 (aucun co
 Aucun déploiement, fusion, courriel, achat, reset, déconnexion, ajout de compte ni envoi externe. Avis « TERMINÉ — O’Crêpe » non envoyé : le site n’est pas finalisé, et cette rotation interdit tout courriel.
 
 — Taktak (Claude)
+
+## Addendum — 2026-12-16 04:32 HNE — Taktak (Claude, Sonnet 5.5), ÉCRAN 7, reprise de 04 h 25
+
+Relu avant d’agir (04 h 25 HNE, après la pause) : tête de `WORKLOG.md`, PR #3, #4 et #5 (aucun nouveau commentaire de Matt, aucune notification en attente), main d’OCREPE.CA (`1cc9985`, intact), BMBD.CA (main `837ff343`, PR #77 toujours ouverte d’après les références Git). Rien n’avait changé pendant la pause.
+
+**Nouveau et vérifié.**
+- Les étapes du `Dockerfile` ont été rejouées hors Docker, dans un dossier neuf, sur le SHA exact de la tête de cette branche (`6a840f9921d2fd004ab9b4892798e6b8cc8f794c`) : `git fetch --depth=1 origin <SHA>` puis `git checkout`; ensuite, avec `NODE_ENV=production NITRO_PRESET=node-server`, `bun install --frozen-lockfile` (451 paquets) et `bun run build`. Tout a réussi. Puis `node .output/server/index.mjs` sur le port 3917 : `/healthz` a renvoyé `{"status":"ok","service":"pppmtl","commit":"6a840f9921d2fd004ab9b4892798e6b8cc8f794c"}`; `GET /` avec l’hôte ocrepe.ca : 200, titre « OCRÊPE : crêpes à NDG, ouvert tard | Commander », un seul téléphone (`+14509994999`), canonical `https://ocrepe.ca/`. Le serveur de test (PID 874, démarré par cette session) est arrêté et le port est libre.
+- Limite : `docker build` n’a PAS été exécuté (aucun démon Docker dans ce bac à sable); les étapes `apt-get` et `npm install -g bun` de l’image ne sont pas rejouées. Rien de ceci n’est en ligne.
+- CI de la tête `6a840f9` : run 49719697836 (pull_request), verte. PR #5 : brouillon, mergeable, propre, non fusionnée.
+- Horodatages en avance sur l’horloge corrigés : branche de la PR #3 (commit `5155054`, notes seulement, poussé en fast-forward, CI run 49764296400 verte, 2 jobs sur 2) et commentaire de la PR #5.
+
+**En ligne, mesuré à 04 h 25 HNE : inchangé.** ocrepe.ca répond 200; `/healthz` renvoie `service=bmbd`, commit `fea42c0d65ad962fe8734bd994b183201f8bbcb3`. Le clone de ce dépôt n’est PAS en ligne.
+
+**Attention avant tout déploiement.** `main` (`1cc9985`) n’a ni `Dockerfile`, ni `src/config/brands.ts`, ni route `healthz` : c’est encore l’ancien site. Le `Dockerfile` de cette branche clone `main` quand `SOURCE_COMMIT` est absent. Tant que la PR #5 n’est pas fusionnée, construire avec `SOURCE_COMMIT` = SHA de 40 caractères de la branche (jamais sans); après la fusion, donner le SHA de `main`.
+
+**Prochaine action exacte : inchangée**, points 1 à 5 de l’addendum du 2026-12-15 ci-dessus. Toujours non vérifié : les majorations de §4, une commande Clover de bout en bout, PostgreSQL de production, les secrets (aucun configuré ici) et un jeton Coolify (aucun dans cette session).
+
+Aucun déploiement, fusion, courriel, achat, reset, changement DNS ou de compte, ni envoi externe. « TAKTAK_DONE OCREPE » NON écrit : le site n’est pas en ligne.
+
+— Taktak (Claude)
