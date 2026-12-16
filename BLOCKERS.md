@@ -36,7 +36,7 @@ Mis à jour : **2026-12-10 17 h 14 HNE (America/Toronto)** — ChatGPT. Les cons
 | ID | Sujet | Statut |
 | --- | --- | --- |
 | B-8 | Domaine ocrepe.ca — **vérifié en direct le 2026-12-10 (10 h 46 UTC, curl via le proxy)** : HTTPS 200, nginx/1.27.5, `last-modified` 2026-11-25, page de transition « Notre nouveau site arrive bientôt » (`noindex`). `/healthz` = 404 : le site React n'est pas en ligne. DNS : ocrepe.ca et www → 209.145.49.63. | Hébergement / Matt | Page de transition seulement. |
-| B-7c | **Serveur Contabo (31.220.96.134, aussi on2go.ca)** — sonde du 2026-12-10 : répond en HTTP 503 avec une page « Site not available » (page par défaut d'un proxy inverse, apparence Coolify) ; avec l'en-tête Host `ocrepe.ca` il redirige (307) vers https://ocrepe.ca/. HTTPS direct sur l'IP : sans réponse. Donc le serveur est vivant et un proxy répond, mais aucune application O'Crêpe n'y est routée. Le DNS d'ocrepe.ca ne pointe pas vers cette IP. Intégrité des données, Coolify et variables : non vérifiables sans accès propriétaire. | Matt / propriétaire VPS-Coolify | Aucun déploiement. |
+| B-7c | **(corrigé le 2026-12-15, voir l’addendum en bas : cet hôte est celui de on2go.ca, pas celui d’ocrepe.ca)** Serveur Contabo (31.220.96.134, aussi on2go.ca) — sonde du 2026-12-10 : répond en HTTP 503 avec une page « Site not available » (page par défaut d'un proxy inverse, apparence Coolify) ; avec l'en-tête Host `ocrepe.ca` il redirige (307) vers https://ocrepe.ca/. HTTPS direct sur l'IP : sans réponse. Donc le serveur est vivant et un proxy répond, mais aucune application O'Crêpe n'y est routée. Le DNS d'ocrepe.ca ne pointe pas vers cette IP. Intégrité des données, Coolify et variables : non vérifiables sans accès propriétaire. | Matt / propriétaire VPS-Coolify | Aucun déploiement. |
 | B-10 | Le 10 décembre, ce fil a relu le maître, le catalogue et les informations du site dans le Drive O’Crêpe, puis a publié et relu le journal dans le dossier « 6. Site web, hébergement & serveur ». | Accès rétabli pour ce fil | Notes disponibles sur GitHub et Drive. |
 
 ## Résolus par la directive de Matt ou par le travail de cette branche
@@ -75,3 +75,11 @@ Voir [`docs/FINALIZATION-AUDIT-2026-12-10.md`](docs/FINALIZATION-AUDIT-2026-12-1
 - **B-16 — Loi 25.** `/privacy.html` (FR/EN, Pierre Lévesque) vise « MontrealHub · Bin Molle & Bin Dure » et bmbd.ca. Le pied de page d’ocrepe.ca n’y renvoie pas. Il faut une politique qui couvre ocrepe.ca, puis un lien. Responsables : Pierre et Matt.
 - **B-17 — Consignes globales absentes.** Pas de bulle d’aide. Pas de fenêtre d’inscription : aucun montant de rabais nouveau client dans les notes, ne pas en inventer. Responsable : Matt.
 - **Heures : vérifiées, sans écart.** 11 h à 23 h aux deux succursales, en ligne et sur main.
+
+## Addendum — 2026-12-15 23:58 HNE — Taktak (Claude, Sonnet 5.5) : correction de B-7c et état de la PR #3
+
+**Correction de B-7c.** La ligne B-7c décrit l’hôte 31.220.96.134, qui est celui de on2go.ca (commande Clover), et non celui d’ocrepe.ca : sa conclusion « aucune application O’Crêpe n’y est routée » ne dit rien sur la production d’ocrepe.ca. DNS mesuré le 2026-12-15 : ocrepe.ca, www.ocrepe.ca et coolify.takatak.ca → 209.145.49.63; on2go.ca → 31.220.96.134. ocrepe.ca est servi depuis l’hôte du tableau de bord Coolify (209.145.49.63), par l’application BMBD : `/healthz` renvoie `service=bmbd`, commit `fea42c0d65ad962fe8734bd994b183201f8bbcb3` (mesuré à 23 h 45 HNE).
+
+**État de cette PR (#3).** Tête `0794d22`, mergeable, CI « O’Crêpe CI » run #43 verte (2 jobs sur 2). Son menu public de 10 articles, propre à NDG, contredit INSTRUCTIONS-MATT §4 (menu identique dans les 18 franchises, mêmes prix de base). La voie retenue par le texte de la PR #5 est le clone pppmtl `a3fbf33e` : CI verte sur `f03d221`, non fusionnée, écarts C-1 à C-8 documentés dans le BLOCKERS.md de cette branche-là. Matt décide du sort de la PR #3; elle ne doit pas être fusionnée en plus de la #5.
+
+— Taktak (Claude)
