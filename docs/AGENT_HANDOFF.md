@@ -150,3 +150,21 @@ Relu avant d’agir (04 h 25 HNE, après la pause) : tête de `WORKLOG.md`, PR #
 Aucun déploiement, fusion, courriel, achat, reset, changement DNS ou de compte, ni envoi externe. « TAKTAK_DONE OCREPE » NON écrit : le site n’est pas en ligne.
 
 — Taktak (Claude)
+
+## Addendum — 2026-12-16 09:35 HNE — Taktak (Claude, Sonnet 5.5), ÉCRAN 7, reprise de 09 h 31
+
+Relu après la pause (09 h 31 HNE) : un autre agent (ÉCRAN 5, Claude Opus) a travaillé entre 08 h 08 et 08 h 12 HNE sur la voie BMBD.CA #77. Il a posté deux commentaires sur cette PR (7771727986, CLAIM; 7771788874, DONE) et poussé UN commit de documentation sur `main` : `00e3cb9`, qui ajoute le fichier `docs/LIVE-STATUS-2026-12-16.md` (état en ligne vérifié, BMBD.CA #77 mise à jour sur `cbeecd5b` avec la tête `ae9e5e5a`, liste de ce qui revient à Matt). Il n’a touché ni cette branche ni les fichiers de notes de `main`. Ses constats concordent avec ceux de ce handoff : aucun conflit, aucune fusion, aucun déploiement.
+
+**Ce qui change pour cette branche.** `main` n’est plus `1cc9985` mais `00e3cb9`, un seul commit de documentation. Preuve locale à 09 h 34 HNE : la base commune est `1cc9985`; le seul fichier changé sur `main` depuis est ce fichier neuf, absent de cette branche; `git merge-tree` de la tête `248aa5f` avec `00e3cb9` se termine sans conflit (code de sortie 0), et l’arbre résultant contient le `Dockerfile`, `src/config/brands.ts` et le fichier neuf. GitHub indique aussi mergeable et propre. Ce que ce handoff dit de `main` avant la fusion (ni `Dockerfile` ni code pppmtl) reste vrai.
+
+**En ligne, mesuré à 09 h 31 HNE : inchangé.** ocrepe.ca et www répondent 200; `/healthz` renvoie `service=bmbd`, commit `fea42c0d65ad962fe8734bd994b183201f8bbcb3`; DNS inchangé. Le clone de ce dépôt n’est PAS en ligne.
+
+**Décision qui revient à Matt.** Choisir la voie du site : garder ocrepe.ca sur BMBD.CA (fusion de BMBD.CA #77, puis déploiement Coolify) ou basculer vers cette PR #5 (voir « Prochaine action exacte » ci-dessus et `docs/LIVE-STATUS-2026-12-16.md` sur `main`, point 6). Cette session n’a pas fusionné la PR #5, qui est restée en brouillon, et n’a rien touché à BMBD.CA.
+
+**Prochaine action exacte : inchangée**, points 1 à 5 de l’addendum du 2026-12-15 ci-dessus. Toujours non vérifié : les majorations de §4, une commande Clover de bout en bout, PostgreSQL de production, les secrets (aucun configuré ici) et un jeton Coolify (aucun dans cette session).
+
+Notes Drive : DÉBUT de cette reprise écrit à 09 h 34; l’ancienne note FIN du 2026-12-15 (heures fausses) est renommée « REMPLACÉE » (09 h 34) au profit de « FIN (corrigé) », créée à 04 h 36.
+
+Aucun déploiement, fusion, courriel, achat, reset, changement DNS ou de compte, ni envoi externe. « TAKTAK_DONE OCREPE » NON écrit : le site n’est pas en ligne.
+
+— Taktak (Claude)

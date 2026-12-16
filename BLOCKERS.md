@@ -84,6 +84,6 @@ Mesuré sur le clone construit en local (hôte `ocrepe.ca`), comparé aux consig
 - P-1 : fusionner la PR #5 (CI verte, run 49718174138; texte de la PR : merge pré-approuvé; non fait par cette session faute d’ordre explicite).
 - P-2 : créer l’application Coolify d’OCREPE.CA depuis le `Dockerfile`, PostgreSQL sur Coolify, variables d’environnement (noms dans `.env.example`, valeurs jamais dans Git), puis déplacer ocrepe.ca et www depuis l’app BMBD. Aucun jeton Coolify dans cette session (coolify.takatak.ca/api répondait 401 sans jeton le 2026-12-11).
 - P-3 : vérifier en ligne `/healthz` (`service=pppmtl`, SHA déployé) et une commande Clover de bout en bout (On2GO.CA). Mesuré en local le 2026-12-16 vers 04 h 27 HNE : le build épinglé au SHA `6a840f9` renvoie `service=pppmtl` et ce SHA; reste à le constater en ligne.
-- État en ligne mesuré le 2026-12-15 vers 23 h 28 HNE (revérifié à 23 h 35 HNE, puis le 2026-12-16 à 04 h 25 HNE) : ocrepe.ca = application BMBD, `service=bmbd`, commit `fea42c0d`, inchangé.
+- État en ligne mesuré le 2026-12-15 vers 23 h 28 HNE (revérifié à 23 h 35 HNE, puis le 2026-12-16 à 04 h 25 et à 09 h 31 HNE) : ocrepe.ca = application BMBD, `service=bmbd`, commit `fea42c0d`, inchangé.
 
 — Taktak (Claude)
