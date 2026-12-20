@@ -6,6 +6,8 @@ import { OrderSheet } from "@/components/layout/order-sheet";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { usePPP } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
+import { currentBrand } from "@/lib/brand/current";
 import { Reveal } from "@/components/motion/reveal";
 import { legacyPresence, livePresence, type PresenceRecord } from "@/config/presence-directory";
 import { AroundHero } from "@/components/presence/around-hero";
@@ -20,43 +22,58 @@ import { NDG_LOCATION_ID, restaurantLocations } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/around-the-web")({
-  head: () => ({
-    meta: [
-      { title: "Talking About PPP — Around the Web | PPP Pizzeria Montréal" },
-      {
-        name: "description",
-        content:
-          "Every place PPP Pizzeria shows up online: Google, review platforms, directories, social accounts, delivery marketplaces, and a history section for the original Montréal-Nord identity.",
-      },
-      { property: "og:title", content: "Talking About PPP — Around the Web" },
-      {
-        property: "og:description",
-        content: "A single directory of PPP Pizzeria's real online presence, current and historic.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/around-the-web") },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/around-the-web") }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: canonicalUrl("/") },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Around the Web",
-              item: canonicalUrl("/around-the-web"),
-            },
-          ],
-        }),
-      },
-    ],
-  }),
+  head: () => {
+    const isOcrepe = currentBrand().id === "ocrepe";
+    return {
+      meta: [
+        {
+          title: isOcrepe
+            ? "Talking About O'Crêpe — Around the Web | O'Crêpe"
+            : "Talking About PPP — Around the Web | PPP Pizzeria Montréal",
+        },
+        {
+          name: "description",
+          content: isOcrepe
+            ? "Find the official O'Crêpe menu and contact information for our Montréal kitchens."
+            : "Every place PPP Pizzeria shows up online: Google, review platforms, directories, social accounts, delivery marketplaces, and a history section for the original Montréal-Nord identity.",
+        },
+        {
+          property: "og:title",
+          content: isOcrepe
+            ? "Talking About O'Crêpe — Around the Web"
+            : "Talking About PPP — Around the Web",
+        },
+        {
+          property: "og:description",
+          content: isOcrepe
+            ? "Find the O'Crêpe menu, kitchen addresses and hours in Montréal."
+            : "A single directory of PPP Pizzeria's real online presence, current and historic.",
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl("/around-the-web") },
+        { name: "twitter:card", content: "summary" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/around-the-web") }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: canonicalUrl("/") },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Around the Web",
+                item: canonicalUrl("/around-the-web"),
+              },
+            ],
+          }),
+        },
+      ],
+    };
+  },
   component: AroundTheWebPage,
 });
 
@@ -97,6 +114,10 @@ function PresenceBand({
 }
 
 function AroundTheWebPage() {
+  return useBrand().id === "ocrepe" ? <OcrepeAroundTheWebPage /> : <SharedAroundTheWebPage />;
+}
+
+function SharedAroundTheWebPage() {
   const { t } = usePPP();
 
   const social = livePresence("social");
@@ -232,6 +253,55 @@ function AroundTheWebPage() {
                 className="press-tap inline-flex items-center justify-center border border-border px-5 py-3.5 font-display text-lg uppercase leading-none focus-ppp"
               >
                 {t("Find a PPP", "Trouver un PPP")}
+              </Link>
+            </div>
+          </div>
+        </Reveal>
+      </main>
+      <PPPFooter />
+      <MobileOrderBar />
+      <OrderSheet />
+      <SearchOverlay />
+      <LocationSheet />
+    </div>
+  );
+}
+
+function OcrepeAroundTheWebPage() {
+  const { t } = usePPP();
+
+  return (
+    <div className="min-h-dvh bg-background pb-20 lg:pb-0">
+      <PPPHeader />
+      <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
+        <h1 className="font-display text-5xl uppercase leading-none sm:text-7xl">
+          {t("Find O'Crêpe", "Retrouvez O'Crêpe", "Encuentra O'Crêpe")}
+        </h1>
+        <Reveal as="section" className="mt-16 border border-border bg-card p-6 sm:p-10">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+            <div className="min-w-0">
+              <h2 className="font-display text-3xl uppercase leading-none sm:text-4xl">
+                {t("Menu and locations", "Menu et succursales", "Menú y sucursales")}
+              </h2>
+              <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+                {t(
+                  "Browse our desserts and cold drinks, or find the address and hours for your neighbourhood.",
+                  "Consultez nos desserts et nos breuvages froids, ou trouvez l’adresse et les heures de votre succursale.",
+                )}
+              </p>
+            </div>
+            <div className="grid gap-2 sm:grid-cols-2 lg:w-[26rem]">
+              <Link
+                to="/menu"
+                className="press-tap inline-flex items-center justify-center bg-primary px-5 py-3.5 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
+              >
+                {t("Browse the menu", "Voir le menu", "Ver el menú")}
+              </Link>
+              <Link
+                to="/contact"
+                className="press-tap inline-flex items-center justify-center border border-border px-5 py-3.5 font-display text-lg uppercase leading-none focus-ppp"
+              >
+                {t("Hours and directions", "Horaires et itinéraires", "Horario y cómo llegar")}
               </Link>
             </div>
           </div>
