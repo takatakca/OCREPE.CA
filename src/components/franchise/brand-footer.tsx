@@ -2,14 +2,36 @@ import { Link } from "@tanstack/react-router";
 import { usePPP } from "@/context/ppp-store";
 import { useBrand } from "@/context/brand";
 import { brandKitchen, brandPhone, hoursText } from "@/config/brands";
+import { ocrepeContact } from "@/config/ocrepe-contact";
 import { PPPLogo } from "@/components/brand/ppp-logo";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 
-/** Footer of a franchise brand: its name, every kitchen (NAP + hours, same as on Google), the shared links. */
+/** Contact details and navigation for the active franchise brand. */
 export function BrandFooter({ showKitchenAddresses = true }: { showKitchenAddresses?: boolean }) {
   const { t, lang } = usePPP();
   const brand = useBrand();
-  const phone = brandPhone(brand);
+  const isOcrepe = brand.id === "ocrepe";
+  const phone = isOcrepe ? ocrepeContact.phone : brandPhone(brand);
+  const kitchens = isOcrepe
+    ? ocrepeContact.kitchens.map((kitchen) => ({
+        key: kitchen.slug,
+        label: kitchen.neighborhood,
+        street: kitchen.street,
+        city: ocrepeContact.city,
+        postalCode: kitchen.postalCode,
+        hours: t(...ocrepeContact.hours),
+      }))
+    : brand.kitchens.map(({ kitchen: id }) => {
+        const kitchen = brandKitchen(brand, id);
+        return {
+          key: id,
+          label: lang === "fr" ? kitchen.labelFr : kitchen.labelEn,
+          street: kitchen.street,
+          city: kitchen.city,
+          postalCode: kitchen.postalCode,
+          hours: hoursText(kitchen, lang),
+        };
+      });
 
   return (
     <footer className="border-t border-border bg-background">
@@ -28,22 +50,19 @@ export function BrandFooter({ showKitchenAddresses = true }: { showKitchenAddres
         </div>
         <div className="grid gap-6 sm:grid-cols-2">
           {showKitchenAddresses &&
-            brand.kitchens.map(({ kitchen: id }) => {
-              const k = brandKitchen(brand, id);
-              return (
-                <address key={id} className="not-italic text-sm text-muted-foreground">
-                  <p className="font-display text-xl uppercase leading-none text-foreground">
-                    {brand.name} · {lang === "fr" ? k.labelFr : k.labelEn}
-                  </p>
-                  <p className="mt-2">
-                    {k.street}
-                    <br />
-                    {k.city} (Québec) {k.postalCode}
-                  </p>
-                  <p className="mt-1">{hoursText(k, lang)}</p>
-                </address>
-              );
-            })}
+            kitchens.map((kitchen) => (
+              <address key={kitchen.key} className="not-italic text-sm text-muted-foreground">
+                <p className="font-display text-xl uppercase leading-none text-foreground">
+                  {brand.name} · {kitchen.label}
+                </p>
+                <p className="mt-2">
+                  {kitchen.street}
+                  <br />
+                  {kitchen.city} (Québec) {kitchen.postalCode}
+                </p>
+                <p className="mt-1">{kitchen.hours}</p>
+              </address>
+            ))}
           <nav
             aria-label={t("Site", "Site")}
             className="flex flex-wrap gap-x-5 gap-y-2 sm:col-span-2"
