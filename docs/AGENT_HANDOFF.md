@@ -1,3 +1,13 @@
+## Contrôles OCRÊPE du clone — 2026-12-20
+
+La PR nº 5 conserve le clone et son annuaire. Elle reprend les workflows et les contrôles de livraison d’O’Crêpe de `4ae95dc9`. En recette hors ligne, les deux hôtes OCRÊPE reçoivent les dix articles approuvés et la révision avec `service=ocrepe` sur `/healthz`. L’hôte PPP conserve son flux complet. Les choix indispensables indisponibles rendent les plats concernés indisponibles dans la projection OCRÊPE, et l’inventaire partagé reste intact.
+
+Les dix tests Python des gardes de livraison passent hors ligne. La CI exacte de la branche reste à suivre. Le contrôle s’applique à l’API de catalogue public et à la santé. Le menu Web, les adresses affichées dans les parcours partagés et l’éligibilité marchande restent à valider.
+
+— Codex
+
+---
+
 # AGENT_HANDOFF — O'Crêpe (ocrepe.ca)
 
 Dernière mise à jour : 2026-12-15 23:30 HNE — Taktak (Claude, Sonnet 5.5). Lire d'abord l'addendum du 15 décembre en bas : le clone pppmtl est poussé sur la PR #5 avec une CI verte, mais le site en ligne vient toujours de takatakca/BMBD.CA, pas de ce dépôt.

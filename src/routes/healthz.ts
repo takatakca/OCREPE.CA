@@ -4,6 +4,7 @@
  * customer data or credential values are exposed.
  */
 import { createFileRoute } from "@tanstack/react-router";
+import { currentBrandId } from "@/lib/brand/current";
 
 declare const __PPP_BUILD_COMMIT__: string | null;
 
@@ -22,9 +23,10 @@ export const Route = createFileRoute("/healthz")({
     handlers: {
       GET: async ({ request }) => {
         const commit = releaseCommit();
+        const service = currentBrandId() === "ocrepe" ? "ocrepe" : "pppmtl";
         const deep = new URL(request.url).searchParams.get("deep") === "1";
         if (!deep) {
-          return Response.json({ status: "ok", service: "pppmtl", commit }, { headers });
+          return Response.json({ status: "ok", service, commit }, { headers });
         }
 
         const { productionDatabaseReadiness } =
@@ -34,7 +36,7 @@ export const Route = createFileRoute("/healthz")({
         return Response.json(
           {
             status,
-            service: "pppmtl",
+            service,
             commit,
             deep: true,
             database,

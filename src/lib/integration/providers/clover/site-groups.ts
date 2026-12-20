@@ -79,3 +79,18 @@ export function siteGroupsFor(inventory: CloverInventory, cloverItemId: string):
     )
     .map(({ g }) => g);
 }
+
+/** Filtering unavailable options must never silently waive a Clover minimum. */
+export function requiredChoicesAvailable(
+  groupIds: readonly string[],
+  groups: ReadonlyMap<string, { min: number }>,
+  visible: ModifierGroup[],
+): boolean {
+  return groupIds.every((id) => {
+    const group = groups.get(id);
+    if (!group) return false;
+    if (group.min === 0) return true;
+    const shown = visible.find((entry) => entry.id === id);
+    return !!shown && (shown.min ?? 0) >= group.min && shown.choices.length >= group.min;
+  });
+}
