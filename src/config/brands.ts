@@ -394,8 +394,12 @@ export function hoursRange(kitchen: Kitchen, lang: "en" | "fr" | "es"): string |
 }
 
 export function hoursText(kitchen: Kitchen, lang: "en" | "fr" | "es"): string {
-  if (!kitchen.hours) return lang === "fr" ? "Heures : appelez-nous" : "Hours: please call us";
+  if (!kitchen.hours) {
+    if (lang === "es") return "Llama para consultar el horario.";
+    return lang === "fr" ? "Heures : appelez-nous" : "Hours: please call us";
+  }
   const { opens, closes } = kitchen.hours;
+  if (lang === "es") return `Todos los días, de ${opens} a ${closes}`;
   return lang === "fr"
     ? `Tous les jours, de ${formatTime(opens, "fr")} à ${formatTime(closes, "fr")}`
     : `Every day, ${formatTime(opens, "en")} to ${formatTime(closes, "en")}`;
