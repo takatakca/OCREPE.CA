@@ -102,14 +102,16 @@ function AroundTheWebPage() {
   const { t } = usePPP();
 
   const social = livePresence("social");
-  const reviews = livePresence("review").filter((r) => r.iconKey !== "google");
-  const directories = livePresence("directory");
   const ordering = livePresence("ordering");
   const legacy = legacyPresence().filter((r) => r.url);
   const everything = livePresence();
 
-  // Google is featured on its own rather than sitting in a grid of links.
-  const googleSummary = getSummariesSync().find((s) => s.provider === "google");
+  // A summary without a public URL cannot provide a review destination.
+  const googleSummary = getSummariesSync().find((s) => s.provider === "google" && s.externalUrl);
+  const listings = [
+    ...livePresence("review").filter((record) => !googleSummary || record.iconKey !== "google"),
+    ...livePresence("directory"),
+  ];
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
@@ -123,7 +125,7 @@ function AroundTheWebPage() {
           </h1>
         )}
 
-        {googleSummary && (
+        {(googleSummary || listings.length > 0) && (
           <Reveal as="section" className="mt-16 scroll-mt-24">
             <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
               {t("What people say", "Ce qu'on en dit")}
@@ -137,12 +139,14 @@ function AroundTheWebPage() {
                 "O'Crêpe ne republie pas les avis ici. Lisez-les là où ils ont été écrits, sur les plateformes de confiance.",
               )}
             </p>
-            <div className="mt-6">
-              <GoogleTrustCard summary={googleSummary} placeLabel={ndg.neighborhood} />
-            </div>
-            {(reviews.length > 0 || directories.length > 0) && (
+            {googleSummary && (
+              <div className="mt-6">
+                <GoogleTrustCard summary={googleSummary} placeLabel={ndg.neighborhood} />
+              </div>
+            )}
+            {listings.length > 0 && (
               <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                {[...reviews, ...directories].map((r) => (
+                {listings.map((r) => (
                   <StandardPlatformCard
                     key={r.id}
                     record={r}
