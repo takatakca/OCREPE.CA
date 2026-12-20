@@ -17,6 +17,7 @@ import { menuRepository } from "@/lib/menu-repository";
 import {
   BRANDS,
   GROUP_PHONE,
+  brandDishIds,
   getBrand,
   mobileBrandDescription,
   KITCHENS,
@@ -24,6 +25,7 @@ import {
   brandPhone,
   liveLinks,
   orderLinkUrl,
+  resolveBrandId,
   type Brand,
 } from "@/config/brands";
 import { directoryBrand, directoryKitchens } from "@/lib/brand/directory";
@@ -150,9 +152,15 @@ export function mobileCatalog(
   flags: { onlineOrdering: boolean; interac: boolean },
 ) {
   const directory = getBrand("ppp");
+  const ocrepe = URL.canParse(origin) && resolveBrandId(new URL(origin).hostname) === "ocrepe";
+  const approvedIds = ocrepe ? new Set(brandDishIds(getBrand("ocrepe"))) : null;
   const items = menuRepository
     .getItems(null)
-    .filter((i) => i.isAvailable)
+    .filter(
+      (i) =>
+        i.isAvailable &&
+        (!approvedIds || (i.cloverItemId != null && approvedIds.has(i.cloverItemId))),
+    )
     .map((i) => toMobileItem(i, origin));
   const known = new Set(items.map((i) => i.id));
   const categories = menuRepository
@@ -204,7 +212,7 @@ export function mobileCatalog(
       .getPopularItems(null, 12)
       .map((i) => i.id)
       .filter((id) => known.has(id)),
-    offers: menuRepository.getOffers(null).map((o) => ({
+    offers: (ocrepe ? [] : menuRepository.getOffers(null)).map((o) => ({
       id: o.id,
       title: { en: o.titleEn, fr: o.titleFr },
       description: { en: o.descriptionEn, fr: o.descriptionFr },

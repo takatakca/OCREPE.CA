@@ -1,3 +1,13 @@
+## Catalogue mobile OCRÊPE — 2026-12-20
+
+Le catalogue mobile des hôtes `ocrepe.ca` et `www.ocrepe.ca` utilise les dix identifiants Clover approuvés et leurs catégories. Le GET isolé a reproduit les 173 articles et trois offres partagées sur le brouillon d’origine, puis confirmé les dix articles et leurs prix de main avec le correctif. Les deux hôtes PPP ont gardé leurs 173 articles et trois offres dans la même recette.
+
+La modification concerne la projection des articles, catégories et offres. Les paramètres de caisse, les coordonnées et les cuisines sont conservés. La CI de la branche reste à suivre.
+
+— Codex
+
+---
+
 ## Contrôles OCRÊPE du clone — 2026-12-20
 
 La PR nº 5 conserve le clone et son annuaire. Elle reprend les workflows et les contrôles de livraison d’O’Crêpe de `4ae95dc9`. En recette hors ligne, les deux hôtes OCRÊPE reçoivent les dix articles approuvés et la révision avec `service=ocrepe` sur `/healthz`. L’hôte PPP conserve son flux complet. Les choix indispensables indisponibles rendent les plats concernés indisponibles dans la projection OCRÊPE, et l’inventaire partagé reste intact.
