@@ -114,7 +114,7 @@ it.runIf(existsSync(serverEntry))(
               /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
             ),
           ]
-            .map(([, json]) => JSON.parse(json))
+            .flatMap(([, json]) => (json ? [JSON.parse(json)] : []))
             .find((entry) => entry["@type"] === "Restaurant");
           expect(schema).toMatchObject({
             address: { streetAddress: street, postalCode },
