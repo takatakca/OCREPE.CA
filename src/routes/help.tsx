@@ -17,6 +17,8 @@ import { OrderSheet } from "@/components/layout/order-sheet";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { usePPP } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
+import { currentBrand } from "@/lib/brand/current";
 import { pppBusiness } from "@/config/business";
 import { orderingChannels } from "@/config/external-presence";
 import { factsForTopic, type KnowledgeTopic } from "@/knowledge";
@@ -25,25 +27,36 @@ import { backendEnabled } from "@/lib/customer/repositories";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/help")({
-  head: () => ({
-    meta: [
-      { title: "PPP Pizzeria Help Centre | Orders, Delivery & Locations" },
-      {
-        name: "description",
-        content:
-          "Get help with a PPP Pizzeria order, delivery on Uber Eats, DoorDash or Skip, the menu, hours and locations.",
-      },
-      { property: "og:title", content: "PPP Pizzeria Help Centre" },
-      {
-        property: "og:description",
-        content: "Find help with orders, deliveries and restaurant questions.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/help") },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/help") }],
-  }),
+  head: () => {
+    const isOcrepe = currentBrand().id === "ocrepe";
+    return {
+      meta: [
+        {
+          title: isOcrepe
+            ? "O'Crêpe Help Centre | Menu, Hours & Locations"
+            : "PPP Pizzeria Help Centre | Orders, Delivery & Locations",
+        },
+        {
+          name: "description",
+          content: isOcrepe
+            ? "Find answers about the O'Crêpe menu, hours and kitchens in NDG and Saint-Léonard."
+            : "Get help with a PPP Pizzeria order, delivery on Uber Eats, DoorDash or Skip, the menu, hours and locations.",
+        },
+        {
+          property: "og:title",
+          content: isOcrepe ? "O'Crêpe Help Centre" : "PPP Pizzeria Help Centre",
+        },
+        {
+          property: "og:description",
+          content: "Find help with orders, deliveries and restaurant questions.",
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl("/help") },
+        { name: "twitter:card", content: "summary" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/help") }],
+    };
+  },
   component: HelpPage,
 });
 
@@ -51,6 +64,7 @@ type Branch = "order" | "account" | "restaurant" | "delivery";
 
 function HelpPage() {
   const { t, tr } = usePPP();
+  const isOcrepe = useBrand().id === "ocrepe";
   const [branch, setBranch] = useState<Branch | null>(null);
 
   const topics: Array<{ id: Branch; icon: typeof ShoppingBag; title: string; body: string }> = [
@@ -86,10 +100,12 @@ function HelpPage() {
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <section className="border border-border bg-primary p-6 sm:p-10">
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-primary-foreground">
-            PPP {pppBusiness.shortLocationName}
+            {isOcrepe ? "O'Crêpe" : "PPP"} {pppBusiness.shortLocationName}
           </p>
           <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] text-primary-foreground sm:text-7xl">
-            {tr("help.title")}
+            {isOcrepe
+              ? t("O'Crêpe Help centre", "Centre d'aide O'Crêpe", "Centro de ayuda O'Crêpe")
+              : tr("help.title")}
           </h1>
           <p className="mt-3 max-w-xl text-sm text-primary-foreground">{tr("help.subtitle")}</p>
           <a
@@ -220,8 +236,26 @@ function HelpPage() {
                 <h2 className="mt-4 font-display text-4xl uppercase leading-none">
                   {tr("help.restaurantQuestions")}
                 </h2>
-                <KnowledgeList topic="menu" />
-                <KnowledgeList topic="locations" />
+                {isOcrepe && (
+                  <ul className="mt-3 grid gap-2">
+                    <li className="border border-border p-4 text-sm text-muted-foreground">
+                      {t(
+                        "The O'Crêpe menu includes crêpes, waffles, cakes, cheesecake and cold beverages.",
+                        "Le menu O'Crêpe comprend crêpes, gaufres, gâteaux, cheesecake et breuvages froids.",
+                        "El menú de O'Crêpe incluye crepes, gofres, pasteles, cheesecake y bebidas frías.",
+                      )}
+                    </li>
+                    <li className="border border-border p-4 text-sm text-muted-foreground">
+                      {t(
+                        "The Notre-Dame-de-Grâce and Saint-Léonard kitchens are open every day from 11 a.m. to 11 p.m.",
+                        "Les cuisines de Notre-Dame-de-Grâce et de Saint-Léonard sont ouvertes tous les jours de 11 h à 23 h.",
+                        "Las cocinas de Notre-Dame-de-Grâce y Saint-Léonard abren todos los días de 11:00 a 23:00.",
+                      )}
+                    </li>
+                  </ul>
+                )}
+                <KnowledgeList topic="menu" omit={isOcrepe ? "menu-source" : undefined} />
+                {!isOcrepe && <KnowledgeList topic="locations" />}
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Link
                     to="/menu"
@@ -230,18 +264,30 @@ function HelpPage() {
                     {tr("navigation.fullMenu")}
                   </Link>
                   <Link
-                    to="/locations"
+                    to={isOcrepe ? "/contact" : "/locations"}
                     className="press-tap inline-flex items-center gap-2 border border-border px-6 py-3.5 font-display text-xl uppercase leading-none focus-ppp"
                   >
                     <MapPin className="h-4 w-4 text-primary" />
-                    {tr("navigation.locations")}
+                    {isOcrepe
+                      ? t(
+                          "Hours and directions",
+                          "Horaires et itinéraires",
+                          "Horario y cómo llegar",
+                        )
+                      : tr("navigation.locations")}
                   </Link>
                 </div>
               </>
             )}
 
             <p className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground">
-              {tr("help.stillStuck")}{" "}
+              {isOcrepe
+                ? t(
+                    "Still stuck? Call O'Crêpe and a person will help.",
+                    "Toujours bloqué? Appelez O'Crêpe et une personne vous aidera.",
+                    "¿Sigues sin solución? Llama a O'Crêpe y una persona te ayuda.",
+                  )
+                : tr("help.stillStuck")}{" "}
               <a href={pppBusiness.phone.href} className="text-accent underline focus-ppp">
                 {pppBusiness.phone.display}
               </a>
@@ -282,9 +328,9 @@ function HelpPage() {
 }
 
 /** Renders truthful knowledge-base statements in the customer's language. */
-function KnowledgeList({ topic }: { topic: KnowledgeTopic }) {
+function KnowledgeList({ topic, omit }: { topic: KnowledgeTopic; omit?: string | undefined }) {
   const { lang } = usePPP();
-  const facts = factsForTopic(topic);
+  const facts = factsForTopic(topic).filter((fact) => fact.id !== omit);
   return (
     <ul className="mt-3 grid gap-2">
       {facts.map((f) => (
