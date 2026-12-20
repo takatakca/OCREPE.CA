@@ -63,7 +63,8 @@ describe("public restaurant help", () => {
     expect(html).toContain("Notre-Dame-de-Grâce and Saint-Léonard");
     expect(html).toContain("11 a.m. to 11 p.m.");
     expect(html).toContain("Allergen and nutrition details");
-    expect(html).toContain('href="/contact">Hours and directions</a>');
+    const contactLink = html.match(/<a href="\/contact">([\s\S]*?)<\/a>/)?.[1];
+    expect(contactLink).toContain("Hours and directions");
     expect(html).toContain('href="/menu"');
     expect(html).not.toMatch(/6280 Av\. Somerled|rotisserie chicken|Call PPP/);
   });
