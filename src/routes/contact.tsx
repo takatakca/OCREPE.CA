@@ -8,30 +8,36 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
+import { currentBrand } from "@/lib/brand/current";
 import { locationSocial, restaurantLocations } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
 import { locationHoursText, locationLabel } from "@/lib/location-hours";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact | PPP Pizzeria Montréal" },
-      {
-        name: "description",
-        content:
-          "Find restaurant phone numbers and directions or contact PPP Pizzeria about careers, franchises and general enquiries.",
-      },
-      { property: "og:title", content: "PPP Contact" },
-      {
-        property: "og:description",
-        content: "Per-location contact info plus general brand, franchise and careers contact.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/contact") },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/contact") }],
-  }),
+  head: () => {
+    const isOcrepe = currentBrand().id === "ocrepe";
+    return {
+      meta: [
+        { title: isOcrepe ? "Contact | O'Crêpe" : "Contact | PPP Pizzeria Montréal" },
+        {
+          name: "description",
+          content: isOcrepe
+            ? "Find phone numbers, hours and directions for O'Crêpe in NDG and Saint-Léonard."
+            : "Find restaurant phone numbers and directions or contact PPP Pizzeria about careers, franchises and general enquiries.",
+        },
+        { property: "og:title", content: isOcrepe ? "O'Crêpe Contact" : "PPP Contact" },
+        {
+          property: "og:description",
+          content: "Per-location contact info plus general brand, franchise and careers contact.",
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl("/contact") },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/contact") }],
+    };
+  },
   component: ContactPage,
 });
 
@@ -40,18 +46,52 @@ type GeneralTopic = "brand" | "franchise" | "careers" | "press";
 
 /** Owner-supplied legacy support inbox — kept as a labeled fallback only. */
 const LEGACY_OWNER_EMAIL = "on2go.ca@gmail.com";
+const OCREPE_EMAIL = "ocrepe.ca@gmail.com";
+const OCREPE_PHONE = { display: "450-999-4999", e164: "+14509994999" };
+
+// Public contact details approved in the O'Crêpe storefront. The shared store
+// records still identify the locations used by the order sheet.
+const OCREPE_ADDRESSES: Partial<Record<string, { street: string; postalCode: string }>> = {
+  ndg: { street: "6284 Av. Somerled", postalCode: "H3X 2B6" },
+  "saint-leonard": { street: "5839 Rue Jean-Talon E", postalCode: "H1S 1M4" },
+};
+const ocrepeLocations = restaurantLocations.filter(({ slug }) => OCREPE_ADDRESSES[slug]);
 
 function ContactPage() {
   const { t, lang } = usePPP();
+  const isOcrepe = useBrand().id === "ocrepe";
+  const contactBrand = isOcrepe ? "O'Crêpe" : "PPP";
   const [topic, setTopic] = useState<Topic>("location");
   const selected = useSelectedRestaurantLocation();
   const [locSlug, setLocSlug] = useState<string | null>(null);
   const [generalTopic, setGeneralTopic] = useState<GeneralTopic>("brand");
 
-  const location = restaurantLocations.find((l) => l.slug === locSlug) ?? selected;
-  const social = locationSocial(location);
+  const orderLocation = restaurantLocations.find((l) => l.slug === locSlug) ?? selected;
+  const locations = isOcrepe ? ocrepeLocations : restaurantLocations;
+  const location = isOcrepe
+    ? (locations.find((l) => l.slug === orderLocation.slug) ?? ocrepeLocations[0]!)
+    : orderLocation;
+  const ocrepeAddress = isOcrepe ? OCREPE_ADDRESSES[location.slug] : undefined;
+  const social = isOcrepe ? null : locationSocial(location);
+  const street = ocrepeAddress?.street ?? location.address;
+  const city = ocrepeAddress ? "Montréal" : location.city;
+  const province = ocrepeAddress ? "QC" : location.province;
+  const postalCode = ocrepeAddress?.postalCode ?? location.postalCode;
+  const phone = ocrepeAddress ? OCREPE_PHONE : location.phone;
+  const directionsUrl = ocrepeAddress
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+        `O'Crêpe, ${street}, ${city}, ${province} ${postalCode}`,
+      )}`
+    : location.google.directionsUrl;
   const active = location.lifecycleStatus === "open";
-  const hours = locationHoursText(location, lang);
+  const hours = ocrepeAddress
+    ? t(
+        "Every day, 11:00 AM to 11:00 PM",
+        "Tous les jours, de 11 h à 23 h",
+        "Todos los días, de 11:00 a 23:00",
+      )
+    : locationHoursText(location, lang);
+  const email = isOcrepe ? OCREPE_EMAIL : LEGACY_OWNER_EMAIL;
 
   const generalLabels: Record<GeneralTopic, string> = {
     brand: t("General question", "Question générale", "Consulta general"),
@@ -67,7 +107,11 @@ function ContactPage() {
         <section className="border-b border-border bg-card/40">
           <div className="mx-auto max-w-[110rem] px-3 py-6 sm:px-6 sm:py-12">
             <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-              {t("Contact PPP", "Contactez PPP", "Contacta con PPP")}
+              {t(
+                `Contact ${contactBrand}`,
+                `Contactez ${contactBrand}`,
+                `Contacta con ${contactBrand}`,
+              )}
             </p>
             <h1 className="mt-1 font-display text-4xl uppercase leading-none sm:text-7xl">
               {t("Talk to us", "Parlez-nous", "Habla con nosotros")}
@@ -123,7 +167,7 @@ function ContactPage() {
           {topic === "location" ? (
             <div className="mt-4 grid gap-4 lg:grid-cols-[280px_1fr]">
               <div className="flex flex-row flex-wrap gap-1.5 lg:flex-col">
-                {restaurantLocations.map((l) => (
+                {locations.map((l) => (
                   <button
                     key={l.slug}
                     type="button"
@@ -151,29 +195,29 @@ function ContactPage() {
                 className="scroll-mt-28 border border-border bg-card p-4 focus-ppp sm:p-6"
               >
                 <h2 className="font-display text-2xl uppercase leading-none">
-                  {location.displayName}
+                  {isOcrepe ? `O'Crêpe — ${location.neighborhood}` : location.displayName}
                 </h2>
                 <p className="mt-1 flex items-start gap-2 text-sm text-muted-foreground">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  {location.address}, {location.city}, {location.province}
-                  {location.postalCode ? ` ${location.postalCode}` : ""}
+                  {street}, {city}, {province}
+                  {postalCode ? ` ${postalCode}` : ""}
                 </p>
 
                 {hours && <p className="mt-2 text-sm">{hours}</p>}
                 {active ? (
                   <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                    {location.phone && (
+                    {phone && (
                       <a
-                        href={`tel:${location.phone.e164}`}
+                        href={`tel:${phone.e164}`}
                         className="flex items-center gap-2 border border-border px-3 py-3 text-sm font-bold uppercase tracking-wide transition-colors hover:border-primary focus-ppp"
                       >
                         <Phone className="h-4 w-4 text-primary" />
-                        {location.phone.display}
+                        {phone.display}
                       </a>
                     )}
-                    {location.google.directionsUrl && (
+                    {directionsUrl && (
                       <a
-                        href={location.google.directionsUrl}
+                        href={directionsUrl}
                         target="_blank"
                         rel="noreferrer"
                         className="flex items-center gap-2 border border-border px-3 py-3 text-sm font-bold uppercase tracking-wide transition-colors hover:border-primary focus-ppp"
@@ -198,7 +242,7 @@ function ContactPage() {
                 )}
 
                 <div className="mt-3 flex gap-2">
-                  {social.facebook && (
+                  {social?.facebook && (
                     <a
                       href={social.facebook}
                       target="_blank"
@@ -209,7 +253,7 @@ function ContactPage() {
                       <Facebook className="h-4 w-4" />
                     </a>
                   )}
-                  {social.instagram && (
+                  {social?.instagram && (
                     <a
                       href={social.instagram}
                       target="_blank"
@@ -250,9 +294,9 @@ function ContactPage() {
                 <p className="mt-2 max-w-md text-sm text-muted-foreground">
                   {generalTopic === "franchise" &&
                     t(
-                      "Interested in a PPP franchise? Tell us which area you have in mind.",
-                      "Une franchise PPP vous intéresse? Indiquez le secteur que vous envisagez.",
-                      "¿Te interesa una franquicia de PPP? Indica en qué zona.",
+                      `Interested in a ${contactBrand} franchise? Tell us which area you have in mind.`,
+                      `Une franchise ${contactBrand} vous intéresse? Indiquez le secteur que vous envisagez.`,
+                      `¿Te interesa una franquicia de ${contactBrand}? Indica en qué zona.`,
                     )}
                   {generalTopic === "careers" &&
                     t(
@@ -268,26 +312,28 @@ function ContactPage() {
                     )}
                   {generalTopic === "brand" &&
                     t(
-                      "For general questions about PPP, use the address below.",
-                      "Pour toute question générale sur PPP, écrivez à l’adresse ci-dessous.",
-                      "Para preguntas generales sobre PPP, escribe a la dirección de abajo.",
+                      `For general questions about ${contactBrand}, use the address below.`,
+                      `Pour toute question générale sur ${contactBrand}, écrivez à l’adresse ci-dessous.`,
+                      `Para preguntas generales sobre ${contactBrand}, escribe a la dirección de abajo.`,
                     )}
                 </p>
 
                 <a
-                  href={`mailto:${LEGACY_OWNER_EMAIL}`}
+                  href={`mailto:${email}`}
                   className="press-tap mt-4 inline-flex items-center gap-2 bg-primary px-4 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
                 >
                   <Mail className="h-4 w-4" />
-                  {LEGACY_OWNER_EMAIL}
+                  {email}
                 </a>
-                <p className="mt-2 text-[0.65rem] uppercase tracking-widest text-muted-foreground">
-                  {t(
-                    "Temporary contact for PPP. For an order in progress, call the restaurant.",
-                    "Adresse temporaire de PPP. Pour une commande en cours, appelez la succursale.",
-                    "Correo temporal de PPP. Para un pedido en curso, llama a la sucursal.",
-                  )}
-                </p>
+                {!isOcrepe && (
+                  <p className="mt-2 text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+                    {t(
+                      "Temporary contact for PPP. For an order in progress, call the restaurant.",
+                      "Adresse temporaire de PPP. Pour une commande en cours, appelez la succursale.",
+                      "Correo temporal de PPP. Para un pedido en curso, llama a la sucursal.",
+                    )}
+                  </p>
+                )}
               </div>
             </div>
           )}
@@ -297,7 +343,7 @@ function ContactPage() {
       <MobileOrderBar locationDetails={topic === "location"} />
       <SearchOverlay />
       <LocationSheet />
-      <OrderSheet pageLocation={topic === "location" ? location : selected} />
+      <OrderSheet pageLocation={topic === "location" ? orderLocation : selected} />
     </div>
   );
 }
