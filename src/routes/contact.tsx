@@ -12,6 +12,7 @@ import { useBrand } from "@/context/brand";
 import { currentBrand } from "@/lib/brand/current";
 import { locationSocial, restaurantLocations } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
+import { ocrepeContact, ocrepeDirections } from "@/config/ocrepe-contact";
 import { locationHoursText, locationLabel } from "@/lib/location-hours";
 
 export const Route = createFileRoute("/contact")({
@@ -46,16 +47,9 @@ type GeneralTopic = "brand" | "franchise" | "careers" | "press";
 
 /** Owner-supplied legacy support inbox — kept as a labeled fallback only. */
 const LEGACY_OWNER_EMAIL = "on2go.ca@gmail.com";
-const OCREPE_EMAIL = "ocrepe.ca@gmail.com";
-const OCREPE_PHONE = { display: "450-999-4999", e164: "+14509994999" };
-
-// Public contact details approved in the O'Crêpe storefront. The shared store
-// records still identify the locations used by the order sheet.
-const OCREPE_ADDRESSES: Partial<Record<string, { street: string; postalCode: string }>> = {
-  ndg: { street: "6284 Av. Somerled", postalCode: "H3X 2B6" },
-  "saint-leonard": { street: "5839 Rue Jean-Talon E", postalCode: "H1S 1M4" },
-};
-const ocrepeLocations = restaurantLocations.filter(({ slug }) => OCREPE_ADDRESSES[slug]);
+const ocrepeLocations = restaurantLocations.filter(({ slug }) =>
+  ocrepeContact.kitchens.some((kitchen) => kitchen.slug === slug),
+);
 
 function ContactPage() {
   const { t, lang } = usePPP();
@@ -71,27 +65,21 @@ function ContactPage() {
   const location = isOcrepe
     ? (locations.find((l) => l.slug === orderLocation.slug) ?? ocrepeLocations[0]!)
     : orderLocation;
-  const ocrepeAddress = isOcrepe ? OCREPE_ADDRESSES[location.slug] : undefined;
+  const ocrepeAddress = isOcrepe
+    ? ocrepeContact.kitchens.find((kitchen) => kitchen.slug === location.slug)
+    : undefined;
   const social = isOcrepe ? null : locationSocial(location);
   const street = ocrepeAddress?.street ?? location.address;
-  const city = ocrepeAddress ? "Montréal" : location.city;
-  const province = ocrepeAddress ? "QC" : location.province;
+  const city = ocrepeAddress ? ocrepeContact.city : location.city;
+  const province = ocrepeAddress ? ocrepeContact.province : location.province;
   const postalCode = ocrepeAddress?.postalCode ?? location.postalCode;
-  const phone = ocrepeAddress ? OCREPE_PHONE : location.phone;
+  const phone = ocrepeAddress ? ocrepeContact.phone : location.phone;
   const directionsUrl = ocrepeAddress
-    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-        `O'Crêpe, ${street}, ${city}, ${province} ${postalCode}`,
-      )}`
+    ? ocrepeDirections(ocrepeAddress)
     : location.google.directionsUrl;
   const active = location.lifecycleStatus === "open";
-  const hours = ocrepeAddress
-    ? t(
-        "Every day, 11:00 AM to 11:00 PM",
-        "Tous les jours, de 11 h à 23 h",
-        "Todos los días, de 11:00 a 23:00",
-      )
-    : locationHoursText(location, lang);
-  const email = isOcrepe ? OCREPE_EMAIL : LEGACY_OWNER_EMAIL;
+  const hours = ocrepeAddress ? t(...ocrepeContact.hours) : locationHoursText(location, lang);
+  const email = isOcrepe ? ocrepeContact.email : LEGACY_OWNER_EMAIL;
 
   const generalLabels: Record<GeneralTopic, string> = {
     brand: t("General question", "Question générale", "Consulta general"),

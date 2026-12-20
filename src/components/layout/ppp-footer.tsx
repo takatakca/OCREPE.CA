@@ -40,11 +40,18 @@ const helpLinks: Array<{ key: TranslationKey; href: string }> = [
 ];
 
 /** PPP's footer on pppmtl.com; the franchise footer (its own kitchens and links) on a brand domain. */
-type FooterProps = { pageLocation?: RestaurantLocation | undefined };
+type FooterProps = {
+  pageLocation?: RestaurantLocation | undefined;
+  showKitchenAddresses?: boolean;
+};
 
-export function PPPFooter({ pageLocation }: FooterProps) {
+export function PPPFooter({ pageLocation, showKitchenAddresses = true }: FooterProps) {
   const brand = useBrand();
-  return brand.id === "ppp" ? <PPPOwnFooter pageLocation={pageLocation} /> : <BrandFooter />;
+  return brand.id === "ppp" ? (
+    <PPPOwnFooter pageLocation={pageLocation} />
+  ) : (
+    <BrandFooter showKitchenAddresses={showKitchenAddresses} />
+  );
 }
 
 function PPPOwnFooter({ pageLocation }: FooterProps) {

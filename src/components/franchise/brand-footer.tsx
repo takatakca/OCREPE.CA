@@ -6,7 +6,7 @@ import { PPPLogo } from "@/components/brand/ppp-logo";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 
 /** Footer of a franchise brand: its name, every kitchen (NAP + hours, same as on Google), the shared links. */
-export function BrandFooter() {
+export function BrandFooter({ showKitchenAddresses = true }: { showKitchenAddresses?: boolean }) {
   const { t, lang } = usePPP();
   const brand = useBrand();
   const phone = brandPhone(brand);
@@ -27,22 +27,23 @@ export function BrandFooter() {
           </a>
         </div>
         <div className="grid gap-6 sm:grid-cols-2">
-          {brand.kitchens.map(({ kitchen: id }) => {
-            const k = brandKitchen(brand, id);
-            return (
-              <address key={id} className="not-italic text-sm text-muted-foreground">
-                <p className="font-display text-xl uppercase leading-none text-foreground">
-                  {brand.name} · {lang === "fr" ? k.labelFr : k.labelEn}
-                </p>
-                <p className="mt-2">
-                  {k.street}
-                  <br />
-                  {k.city} (Québec) {k.postalCode}
-                </p>
-                <p className="mt-1">{hoursText(k, lang)}</p>
-              </address>
-            );
-          })}
+          {showKitchenAddresses &&
+            brand.kitchens.map(({ kitchen: id }) => {
+              const k = brandKitchen(brand, id);
+              return (
+                <address key={id} className="not-italic text-sm text-muted-foreground">
+                  <p className="font-display text-xl uppercase leading-none text-foreground">
+                    {brand.name} · {lang === "fr" ? k.labelFr : k.labelEn}
+                  </p>
+                  <p className="mt-2">
+                    {k.street}
+                    <br />
+                    {k.city} (Québec) {k.postalCode}
+                  </p>
+                  <p className="mt-1">{hoursText(k, lang)}</p>
+                </address>
+              );
+            })}
           <nav
             aria-label={t("Site", "Site")}
             className="flex flex-wrap gap-x-5 gap-y-2 sm:col-span-2"
