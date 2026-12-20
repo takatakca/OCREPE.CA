@@ -120,7 +120,11 @@ describe("PPP location directory", () => {
           expect(card).toContain('href="tel:+14509994999"');
         }
         expect(cards.slice(2).filter((card) => card.includes(">Coming soon<"))).toHaveLength(5);
-        expect(html).not.toMatch(/6280 Av\. Somerled|href="\/locations\//);
+        expect(html).not.toContain("6280 Av. Somerled");
+        expect([...html.matchAll(/href="(\/locations\/[^"]+)"/g)].map(([, href]) => href)).toEqual([
+          "/locations/ndg",
+          "/locations/saint-leonard",
+        ]);
         expect(html).toContain('href="/contact"');
         expect(html).toContain("data-suppress-shared-kitchens");
         const head = Route.options.head as () => { meta: Array<{ title?: string }> };

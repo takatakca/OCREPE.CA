@@ -4,6 +4,7 @@ export const ocrepeContact = {
   phone: { display: "450-999-4999", e164: "+14509994999" },
   city: "Montréal",
   province: "QC",
+  dailyHours: { opens: "11:00", closes: "23:00" },
   hours: [
     "Every day, 11:00 AM to 11:00 PM",
     "Tous les jours, de 11 h à 23 h",
@@ -25,7 +26,9 @@ export const ocrepeContact = {
   ],
 } as const;
 
-export function ocrepeDirections(kitchen: (typeof ocrepeContact.kitchens)[number]) {
+export type OcrepeKitchen = (typeof ocrepeContact.kitchens)[number];
+
+export function ocrepeDirections(kitchen: OcrepeKitchen) {
   const destination = `O'Crêpe, ${kitchen.street}, ${ocrepeContact.city}, ${ocrepeContact.province} ${kitchen.postalCode}`;
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
 }

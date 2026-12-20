@@ -8,7 +8,15 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
-import { canOrder, locationBySlug, locationSocial, restaurantLocations } from "@/config/locations";
+import {
+  canOrder,
+  locationBySlug,
+  locationSocial,
+  restaurantLocations,
+  type RestaurantLocation,
+} from "@/config/locations";
+import { ocrepeContact, ocrepeDirections, type OcrepeKitchen } from "@/config/ocrepe-contact";
+import { currentBrand } from "@/lib/brand/current";
 import { getBrand, orderLinkUrl } from "@/config/brands";
 import { orderingChannels } from "@/config/external-presence";
 import { canonicalUrl } from "@/config/site";
@@ -17,9 +25,23 @@ export const Route = createFileRoute("/locations/$slug")({
   loader: ({ params }) => {
     const loc = locationBySlug(params.slug);
     if (!loc) throw notFound();
+
+    if (currentBrand().id === "ocrepe") {
+      const kitchen = ocrepeContact.kitchens.find((candidate) => candidate.slug === params.slug);
+      if (!kitchen) throw notFound();
+      return { kitchen };
+    }
+
     return loc;
   },
   head: ({ loaderData }) => {
+    if (loaderData && "kitchen" in loaderData) return ocrepeHead(loaderData.kitchen);
+    if (!loaderData && currentBrand().id === "ocrepe") {
+      return {
+        meta: [{ title: "O'Crêpe Locations" }, { name: "robots", content: "noindex" }],
+      };
+    }
+
     const loc = loaderData ?? restaurantLocations[0]!;
     return {
       meta: [
@@ -62,7 +84,15 @@ export const Route = createFileRoute("/locations/$slug")({
 });
 
 function LocationDetailPage() {
-  const loc = Route.useLoaderData();
+  const location = Route.useLoaderData();
+  return "kitchen" in location ? (
+    <OcrepeLocationDetail kitchen={location.kitchen} />
+  ) : (
+    <SharedLocationDetail loc={location} />
+  );
+}
+
+function SharedLocationDetail({ loc }: { loc: RestaurantLocation }) {
   const { t, lang } = usePPP();
   const hours = locationHoursText(loc, lang);
   const social = locationSocial(loc);
@@ -328,6 +358,119 @@ function LocationDetailPage() {
       <SearchOverlay />
       <LocationSheet />
       <OrderSheet pageLocation={loc} />
+    </div>
+  );
+}
+
+function ocrepeHead(kitchen: OcrepeKitchen) {
+  const name = `O'Crêpe — ${kitchen.neighborhood}`;
+  const title = `${name} | ${kitchen.street}`;
+  const description = `O'Crêpe at ${kitchen.street} in Montréal. Find the phone number and directions. Open every day from 11 a.m. to 11 p.m.`;
+  const url = canonicalUrl(`/locations/${kitchen.slug}`);
+
+  return {
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "restaurant.restaurant" },
+      { property: "og:url", content: url },
+      { name: "twitter:card", content: "summary" },
+    ],
+    links: [{ rel: "canonical", href: url }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Restaurant",
+          name,
+          url,
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday",
+              ],
+              ...ocrepeContact.dailyHours,
+            },
+          ],
+          telephone: ocrepeContact.phone.e164,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: kitchen.street,
+            addressLocality: ocrepeContact.city,
+            addressRegion: ocrepeContact.province,
+            postalCode: kitchen.postalCode,
+            addressCountry: "CA",
+          },
+          hasMap: ocrepeDirections(kitchen),
+        }),
+      },
+    ],
+  };
+}
+
+function OcrepeLocationDetail({ kitchen }: { kitchen: OcrepeKitchen }) {
+  const { t } = usePPP();
+  // The public contact card does not replace the existing store record used by the order sheet.
+  const orderLocation = locationBySlug(kitchen.slug)!;
+
+  return (
+    <div className="min-h-dvh bg-background pb-20 lg:pb-0">
+      <PPPHeader pageLocation={orderLocation} />
+      <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
+        <Link
+          to="/locations"
+          className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
+        >
+          ← {t("All locations", "Tous les emplacements", "Todas las sucursales")}
+        </Link>
+        <h1 className="mt-3 font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
+          O'Crêpe — {kitchen.neighborhood}
+        </h1>
+        <address className="mt-6 not-italic">
+          <p className="flex items-start gap-2 text-base">
+            <MapPin aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-primary" />
+            <span>
+              {kitchen.street}
+              <br />
+              {ocrepeContact.city}, {ocrepeContact.province} {kitchen.postalCode}
+            </span>
+          </p>
+          <a
+            href={`tel:${ocrepeContact.phone.e164}`}
+            className="mt-2 inline-flex items-center gap-2 hover:text-accent focus-ppp"
+          >
+            <Phone aria-hidden="true" className="h-4 w-4 text-primary" />
+            {ocrepeContact.phone.display}
+          </a>
+        </address>
+        <p className="mt-4 text-sm font-semibold">{t(...ocrepeContact.hours)}</p>
+        <div id="location-options" tabIndex={-1} className="mt-5 scroll-mt-28">
+          <a
+            href={ocrepeDirections(kitchen)}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 border border-border px-5 py-3.5 font-display text-lg uppercase leading-none focus-ppp hover:border-primary"
+          >
+            {t("Directions", "Itinéraire", "Cómo llegar")}
+            <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </main>
+      <PPPFooter pageLocation={orderLocation} showKitchenAddresses={false} />
+      <MobileOrderBar locationDetails />
+      <SearchOverlay />
+      <LocationSheet />
+      <OrderSheet pageLocation={orderLocation} />
     </div>
   );
 }

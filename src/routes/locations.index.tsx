@@ -199,6 +199,14 @@ function OcrepeLocations() {
             </p>
             <p className="mt-2 text-sm font-semibold">{t(...ocrepeContact.hours)}</p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
+              <Link
+                to="/locations/$slug"
+                params={{ slug: kitchen.slug }}
+                className="inline-flex min-h-11 items-center border border-border px-4 py-2 text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
+              >
+                {t("View details", "Voir les détails", "Ver detalles")}
+                <span className="sr-only"> — {kitchen.neighborhood}</span>
+              </Link>
               <a
                 href={ocrepeDirections(kitchen)}
                 target="_blank"
