@@ -104,13 +104,22 @@ it.runIf(existsSync(serverEntry))(
           expect(status).toBe(200);
           expect(main).toContain(street);
           expect(main).toContain(postalCode);
-          expect(main).toContain("11:00 AM to 11:00 PM");
+          expect(main).toMatch(/11:00 AM to 11:00 PM|11 h à 23 h|11:00 a 23:00/);
           expect(main).toContain("tel:+14509994999");
           expect(main).toContain(encodeURIComponent(street));
           expect(main).not.toMatch(/6280 Av\. Somerled|href="\/order"|iframe/);
           expect(html).toContain(`https://ocrepe.ca/locations/${slug}`);
-          expect(html).toContain(`"streetAddress":"${street}"`);
-          expect(html).toContain('"opens":"11:00","closes":"23:00"');
+          const schema = [
+            ...html.matchAll(
+              /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
+            ),
+          ]
+            .map(([, json]) => JSON.parse(json))
+            .find((entry) => entry["@type"] === "Restaurant");
+          expect(schema).toMatchObject({
+            address: { streetAddress: street, postalCode },
+            openingHoursSpecification: [{ opens: "11:00", closes: "23:00" }],
+          });
         }
         for (const slug of ["sainte-catherine", "montreal-nord"]) {
           expect((await requestPage(port, host, slug)).status).toBe(404);
