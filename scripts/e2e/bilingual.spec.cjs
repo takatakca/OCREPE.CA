@@ -81,7 +81,7 @@ test("adds a known available product through the order interface", async ({ page
     }),
   ]);
   await page.reload();
-  await expect.poll(readCart).toEqual([
-    expect.objectContaining({ itemId: "orange-crush", quantity: 1, unitPrice: 3 }),
-  ]);
+  await expect
+    .poll(readCart)
+    .toEqual([expect.objectContaining({ itemId: "orange-crush", quantity: 1, unitPrice: 3 })]);
 });
