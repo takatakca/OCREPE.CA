@@ -1,5 +1,3 @@
-import { localizedPublicHead } from "@/lib/brand/ocrepe-public-metadata";
-import { currentBrand, currentIsPreview } from "@/lib/brand/current";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Flame, Search } from "lucide-react";
@@ -22,7 +20,6 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/menu")({
   head: () => ({
     meta: [
-      ...(currentBrand().id === "ocrepe" ? localizedPublicHead("en", "menu", currentIsPreview()).meta.filter(m => "property" in m && m.property === "og:locale" || "name" in m && m.name === "robots") : []),
       { title: "O'Crêpe Menu | Crêpes, Waffles and Cakes in Montréal" },
       {
         name: "description",

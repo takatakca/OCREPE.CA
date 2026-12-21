@@ -1,71 +1,30 @@
-import { defineConfig } from "vitest/config";
-import react from "@vitejs/plugin-react";
-import type { Plugin } from "vite";
-import { BRAND, HOURS, LOCATIONS, PHONE } from "./src/config/business.ts";
-import { pathForRoute, type Locale } from "./src/lib/i18n.ts";
-import { buildJsonLd, pageMetadata, SEO_ROUTES } from "./src/lib/seo.ts";
+// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
+// or the app will break with duplicate plugins:
+//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
+//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
+//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
+// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-function escapeHtml(value: string): string {
-  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-}
-
-function renderSeo(html: string, locale: Locale, route: (typeof SEO_ROUTES)[number]): string {
-  const meta = pageMetadata(locale, route);
-  const alternates = [
-    `<link rel="alternate" hreflang="fr-CA" href="${BRAND.url}${pathForRoute(route, "fr")}" />`,
-    `<link rel="alternate" hreflang="en-CA" href="${BRAND.url}${pathForRoute(route, "en")}" />`,
-    `<link rel="alternate" hreflang="x-default" href="${BRAND.url}${pathForRoute(route, "fr")}" />`
-  ].join("\n    ");
-  const jsonLd = `<script type="application/ld+json">${JSON.stringify(buildJsonLd(locale, route))}</script>`;
-  const noscript = `${BRAND.name} — ${PHONE.display} — ${locale === "fr" ? HOURS.label : "Daily, 11:00 a.m. to 11:00 p.m."} — ${LOCATIONS.map((location) => location.street).join(" · ")}`;
-
-  let output = html
-    .replace(/<html lang="[^"]*">/, `<html lang="${meta.languageLabel}">`)
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(meta.title)}</title>`)
-    .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${escapeHtml(meta.description)}" />`)
-    .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${meta.url}" />`)
-    .replace(/<meta property="og:locale"[^>]*>/, `<meta property="og:locale" content="${meta.ogLocale}" />`)
-    .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${escapeHtml(meta.title)}" />`)
-    .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${escapeHtml(meta.description)}" />`)
-    .replace(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${meta.url}" />`)
-    .replace(/<noscript>[\s\S]*?<\/noscript>/, `<noscript>${escapeHtml(noscript)}</noscript>`);
-
-  output = output.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>/g, "");
-  output = output.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
-  output = output.includes("<!--ALTERNATES-->")
-    ? output.replace("<!--ALTERNATES-->", alternates)
-    : output.replace("</head>", `${alternates}\n  </head>`);
-  output = output.includes("<!--JSONLD-->")
-    ? output.replace("<!--JSONLD-->", jsonLd)
-    : output.replace("</head>", `${jsonLd}\n  </head>`);
-  return output;
-}
-
-function seoPages(): Plugin {
-  return {
-    enforce: "post",
-    name: "ocrepe-bilingual-seo-pages",
-    transformIndexHtml(html) {
-      return renderSeo(html, "fr", "/");
-    },
-    generateBundle(_options, bundle) {
-      const index = bundle["index.html"];
-      if (!index || index.type !== "asset") throw new Error("Expected index.html in the Vite build output.");
-      const template = String(index.source);
-      for (const locale of ["fr", "en"] as const) {
-        for (const route of SEO_ROUTES) {
-          if (locale === "fr" && route === "/") continue;
-          const publicPath = pathForRoute(route, locale);
-          const fileName = `${publicPath.replace(/^\/|\/$/g, "")}/index.html`;
-          this.emitFile({ type: "asset", fileName, source: renderSeo(template, locale, route) });
-        }
-      }
-      index.source = renderSeo(template, "fr", "/");
-    }
-  };
+// Bind the revision to the artifact at build time, including Coolify builds without .git.
+function buildCommit(): string | null {
+  const revision = process.env["SOURCE_COMMIT"] || process.env["GITHUB_SHA"];
+  if (revision && /^[a-f0-9]{40}$/i.test(revision)) return revision;
+  if (!existsSync(".git")) return null;
+  try {
+    return execFileSync("git", ["rev-parse", "--verify", "HEAD"], { encoding: "utf8" }).trim();
+  } catch {
+    return null;
+  }
 }
 
 export default defineConfig({
-  plugins: [react(), seoPages()],
-  test: { environment: "node", include: ["test/**/*.test.ts", "test/**/*.test.tsx"] }
+  vite: { define: { __PPP_BUILD_COMMIT__: JSON.stringify(buildCommit()) } },
+  tanstackStart: {
+    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
+    // nitro/vite builds from this
+    server: { entry: "server" },
+  },
 });

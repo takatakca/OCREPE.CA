@@ -1,4 +1,3 @@
-import { localizedPublicHead } from "@/lib/brand/ocrepe-public-metadata";
 import { createFileRoute } from "@tanstack/react-router";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -29,7 +28,7 @@ import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
 import { canonicalUrl, homeSeo } from "@/config/site";
 import { useBrand } from "@/context/brand";
-import { currentBrand, currentOrigin, currentIsPreview } from "@/lib/brand/current";
+import { currentBrand, currentOrigin } from "@/lib/brand/current";
 import { brandJsonLd } from "@/lib/brand/schema";
 import { itemForClover } from "@/lib/brand/facts";
 import { FranchiseShell } from "@/components/franchise/franchise-shell";
@@ -58,10 +57,7 @@ function franchiseHomeHead(brand: Brand) {
 export const Route = createFileRoute("/")({
   head: () => {
     const brand = currentBrand();
-    if (brand.id !== "ocrepe") return franchiseHomeHead(brand);
-    const existing = pppHomeHead();
-    const localized = localizedPublicHead("en", "home", currentIsPreview());
-    return { ...existing, meta: [...existing.meta.filter(m => !("title" in m) && !("name" in m && m.name === "description") && !("property" in m && ["og:title", "og:description", "og:locale"].includes(m.property ?? ""))), ...localized.meta] };
+    return brand.id === "ocrepe" ? pppHomeHead() : franchiseHomeHead(brand);
   },
   component: Index,
 });
