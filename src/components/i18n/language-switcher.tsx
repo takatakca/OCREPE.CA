@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import {
   LOCATIONS_PAGE_LANGUAGES,
   LOCATIONS_PAGE_PATHS,
@@ -22,7 +22,16 @@ export function LanguageSwitcher({
   className?: string;
 }) {
   const { lang, setLang, tr } = usePPP();
-  const locale = useLocationsPageLanguage();
+  const locationsLocale = useLocationsPageLanguage();
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const pairs = [
+    { fr: "/a-propos", en: "/about" },
+    { fr: "/menu-fr", en: "/menu" },
+    { fr: "/commander", en: "/order" },
+  ] as const;
+  const pair = pairs.find((entry) => entry.fr === pathname || entry.en === pathname);
+  const paths = pair ?? LOCATIONS_PAGE_PATHS;
+  const locale = pair ? (pair.fr === pathname ? "fr" : "en") : locationsLocale;
 
   const choose = (next: (typeof LANGUAGES)[number]["code"]) => {
     if (next === lang) return;
@@ -48,7 +57,8 @@ export function LanguageSwitcher({
           return (
             <Link
               key={language}
-              to={LOCATIONS_PAGE_PATHS[language]}
+              to={paths[language]}
+              search={true}
               lang={htmlLang}
               hrefLang={htmlLang}
               aria-current={active ? "page" : undefined}
