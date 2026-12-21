@@ -16,6 +16,7 @@ import { PPPProvider, usePPP } from "../context/ppp-store";
 import { CustomerSessionProvider } from "../lib/customer/session";
 import { AcquisitionPopup } from "../components/acquisition/acquisition-popup";
 import { htmlLangFor } from "../i18n/types";
+import { useLocationsPageLanguage } from "../lib/brand/locations-page-language";
 import { BrandProvider } from "../context/brand";
 import { currentBrand, currentBrandId, currentIsPreview } from "../lib/brand/current";
 import { brandMarkDataUrl } from "../components/brand/brand-mark";
@@ -181,8 +182,10 @@ function pppHead() {
 function RootShell({ children }: { children: ReactNode }) {
   // French first on the franchise domains (Québec); O'Crêpe's site keeps English first.
   const { brandId } = Route.useRouteContext();
+  const locale = useLocationsPageLanguage();
+  const lang = locale ? htmlLangFor(locale) : brandId !== "ocrepe" && brandId ? "fr-CA" : "en";
   return (
-    <html lang={brandId && brandId !== "ocrepe" ? "fr-CA" : "en"} suppressHydrationWarning>
+    <html lang={lang} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -215,14 +218,15 @@ function RootComponent() {
 }
 
 /**
- * Keeps <html lang> in sync with the active app language. Runs client-side only
- * (after hydration) so SSR output stays deterministic ("en") and hydration-safe.
+ * Keeps the document language synchronized as visitors navigate and update their preferences.
  */
 function HtmlLangSync() {
   const { lang } = usePPP();
+  const locale = useLocationsPageLanguage();
+  const htmlLang = htmlLangFor(locale ?? lang);
 
   useEffect(() => {
-    document.documentElement.lang = htmlLangFor(lang);
+    document.documentElement.lang = htmlLang;
     // Short cross-fade so switching language reads as one smooth change of copy
     // rather than a flicker. State (cart, location, account) is never touched.
     const root = document.documentElement;
@@ -232,7 +236,7 @@ function HtmlLangSync() {
       window.clearTimeout(timer);
       root.classList.remove("lang-swap");
     };
-  }, [lang]);
+  }, [htmlLang]);
 
   return null;
 }

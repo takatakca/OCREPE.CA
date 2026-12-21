@@ -2,11 +2,17 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { restaurantLocations } from "@/config/locations";
 import { currentBrand, currentOrigin } from "@/lib/brand/current";
+import {
+  LOCATIONS_PAGE_LANGUAGES,
+  LOCATIONS_PAGE_PATHS,
+  locationsPageAlternates,
+} from "@/lib/brand/locations-page-language";
 
 interface SitemapEntry {
   path: string;
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
+  locationsAlternate?: boolean;
 }
 
 export const Route = createFileRoute("/sitemap.xml")({
@@ -37,6 +43,12 @@ export const Route = createFileRoute("/sitemap.xml")({
                 { path: "/connect", changefreq: "monthly", priority: "0.5" },
                 { path: "/around-the-web", changefreq: "monthly", priority: "0.5" },
                 { path: "/locations", changefreq: "weekly", priority: "0.8" },
+                ...LOCATIONS_PAGE_LANGUAGES.map<SitemapEntry>((language) => ({
+                  path: LOCATIONS_PAGE_PATHS[language],
+                  changefreq: "weekly",
+                  priority: "0.8",
+                  locationsAlternate: true,
+                })),
                 ...restaurantLocations.map<SitemapEntry>((l) => ({
                   path: `/locations/${l.slug}`,
                   changefreq: "monthly",
@@ -54,6 +66,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           [
             `  <url>`,
             `    <loc>${origin}${e.path}</loc>`,
+            ...(e.locationsAlternate
+              ? locationsPageAlternates(origin).map(
+                  ({ hrefLang, href }) =>
+                    `    <xhtml:link rel="alternate" hreflang="${hrefLang}" href="${href}" />`,
+                )
+              : []),
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,
@@ -64,7 +82,7 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         const xml = [
           `<?xml version="1.0" encoding="UTF-8"?>`,
-          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">`,
           ...urls,
           `</urlset>`,
         ].join("\n");

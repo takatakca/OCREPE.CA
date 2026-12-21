@@ -1,7 +1,8 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { LocationsPage } from "@/components/locations/locations-page";
+import { locationsPageHead } from "@/lib/brand/locations-page-language";
 
 export const Route = createFileRoute("/en/locations")({
-  beforeLoad: () => {
-    throw redirect({ to: "/locations", statusCode: 308, replace: true });
-  },
+  head: () => locationsPageHead("en"),
+  component: () => <LocationsPage language="en" />,
 });

@@ -209,7 +209,7 @@ export function PPPProvider({ children }: { children: ReactNode }) {
       ...state,
       setLang: (lang) => persist({ ...state, lang, preferredLanguage: lang }),
       setPreferredLanguage: (lang) => persist({ ...state, lang, preferredLanguage: lang }),
-      tr: (key) => translate(state.lang, key),
+      ...displayTranslations(state.lang),
       setLocationId: selectLocation,
       setSelectedLocationId: selectLocation,
       setMode: (mode) => {
@@ -276,11 +276,6 @@ export function PPPProvider({ children }: { children: ReactNode }) {
       orderSheetOpen,
       openOrderSheet: () => setOrderSheetOpen(true),
       closeOrderSheet: () => setOrderSheetOpen(false),
-      t: (en, fr, es) => {
-        if (state.lang === "fr") return fr;
-        if (state.lang === "es") return es && es.length > 0 ? es : en;
-        return en;
-      },
       addFavourite: (itemId) => {
         if (state.favourites.includes(itemId)) return;
         track("favourite_added", { itemId });
@@ -374,6 +369,27 @@ export function usePPP() {
   const ctx = useContext(PPPContext);
   if (!ctx) throw new Error("usePPP must be used inside PPPProvider");
   return ctx;
+}
+
+/** A page can localize its presentation while keeping the user's session provider. */
+export function PPPPageLanguage({ language, children }: { language: Lang; children: ReactNode }) {
+  const store = usePPP();
+  const value = useMemo<Store>(
+    () => ({ ...store, lang: language, ...displayTranslations(language) }),
+    [store, language],
+  );
+  return <PPPContext.Provider value={value}>{children}</PPPContext.Provider>;
+}
+
+function displayTranslations(lang: Lang): Pick<Store, "t" | "tr"> {
+  return {
+    t: (en, fr, es) => {
+      if (lang === "fr") return fr;
+      if (lang === "es") return es && es.length > 0 ? es : en;
+      return en;
+    },
+    tr: (key) => translate(lang, key),
+  };
 }
 
 export function useSelectedLocation() {
