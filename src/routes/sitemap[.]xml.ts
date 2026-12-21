@@ -14,6 +14,7 @@ interface SitemapEntry {
   priority?: string;
   locationsAlternate?: boolean;
   aboutAlternate?: boolean;
+  localizedPair?: { fr: string; en: string };
 }
 
 export const Route = createFileRoute("/sitemap.xml")({
@@ -35,10 +36,30 @@ export const Route = createFileRoute("/sitemap.xml")({
             : [
                 { path: "/marques", changefreq: "weekly", priority: "0.8" },
                 { path: "/", changefreq: "weekly", priority: "1.0" },
-                { path: "/order", changefreq: "daily", priority: "0.9" },
-                { path: "/commander", changefreq: "daily", priority: "0.9" },
-                { path: "/menu", changefreq: "daily", priority: "0.9" },
-                { path: "/menu-fr", changefreq: "daily", priority: "0.9" },
+                {
+                  path: "/order",
+                  changefreq: "daily",
+                  priority: "0.9",
+                  localizedPair: { fr: "/commander", en: "/order" },
+                },
+                {
+                  path: "/commander",
+                  changefreq: "daily",
+                  priority: "0.9",
+                  localizedPair: { fr: "/commander", en: "/order" },
+                },
+                {
+                  path: "/menu",
+                  changefreq: "daily",
+                  priority: "0.9",
+                  localizedPair: { fr: "/menu-fr", en: "/menu" },
+                },
+                {
+                  path: "/menu-fr",
+                  changefreq: "daily",
+                  priority: "0.9",
+                  localizedPair: { fr: "/menu-fr", en: "/menu" },
+                },
                 { path: "/offers", changefreq: "daily", priority: "0.8" },
                 { path: "/gift-cards", changefreq: "monthly", priority: "0.6" },
                 { path: "/track", changefreq: "weekly", priority: "0.6" },
@@ -81,6 +102,13 @@ export const Route = createFileRoute("/sitemap.xml")({
                   `    <xhtml:link rel="alternate" hreflang="fr-CA" href="${origin}/a-propos" />`,
                   `    <xhtml:link rel="alternate" hreflang="en-CA" href="${origin}/about" />`,
                   `    <xhtml:link rel="alternate" hreflang="x-default" href="${origin}/a-propos" />`,
+                ]
+              : []),
+            ...(e.localizedPair
+              ? [
+                  `    <xhtml:link rel="alternate" hreflang="fr-CA" href="${origin}${e.localizedPair.fr}" />`,
+                  `    <xhtml:link rel="alternate" hreflang="en-CA" href="${origin}${e.localizedPair.en}" />`,
+                  `    <xhtml:link rel="alternate" hreflang="x-default" href="${origin}${e.localizedPair.fr}" />`,
                 ]
               : []),
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
