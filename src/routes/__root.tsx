@@ -184,10 +184,13 @@ function RootShell({ children }: { children: ReactNode }) {
   // French first on the franchise domains (Québec); O'Crêpe's site keeps English first.
   const { brandId } = Route.useRouteContext();
   const locationsLocale = useLocationsPageLanguage();
-  const isFrenchAbout = useMatches({
-    select: (matches) => matches.at(-1)?.routeId === "/a-propos",
+  const aboutLocale = useMatches({
+    select: (matches) => {
+      const id = matches.at(-1)?.routeId;
+      return id === "/a-propos" ? "fr" : id === "/about" ? "en" : undefined;
+    },
   });
-  const locale = isFrenchAbout ? "fr" : locationsLocale;
+  const locale = aboutLocale ?? locationsLocale;
   const lang = locale ? htmlLangFor(locale) : brandId !== "ocrepe" && brandId ? "fr-CA" : "en";
   return (
     <html lang={lang} suppressHydrationWarning>
@@ -228,10 +231,13 @@ function RootComponent() {
 function HtmlLangSync() {
   const { lang } = usePPP();
   const locationsLocale = useLocationsPageLanguage();
-  const isFrenchAbout = useMatches({
-    select: (matches) => matches.at(-1)?.routeId === "/a-propos",
+  const aboutLocale = useMatches({
+    select: (matches) => {
+      const id = matches.at(-1)?.routeId;
+      return id === "/a-propos" ? "fr" : id === "/about" ? "en" : undefined;
+    },
   });
-  const locale = isFrenchAbout ? "fr" : locationsLocale;
+  const locale = aboutLocale ?? locationsLocale;
   const htmlLang = htmlLangFor(locale ?? lang);
 
   useEffect(() => {
