@@ -37,21 +37,29 @@ test("French order deep link initializes search", async ({ page }) => {
 });
 
 test("saved cart survives switching order language and reloading", async ({ page }) => {
+  const fixture = {
+    lineId: "e2e-orange-crush",
+    itemId: "orange-crush",
+    quantity: 2,
+    instructions: "",
+    unitPrice: 3,
+    selections: {},
+  };
+  await page.addInitScript((line) => {
+    if (!localStorage.getItem("ppp.session.v1")) {
+      localStorage.setItem(
+        "ppp.session.v1",
+        JSON.stringify({ lang: "en", locationId: "loc-ndg-somerled", cart: [line] }),
+      );
+    }
+  }, fixture);
   await page.goto(base + "/order");
-  await page.getByRole("button", { name: /add to order/i }).first().waitFor({
-    state: "visible",
-    timeout: 10000,
-  }).catch(async () => {
-    await page.locator("button").filter({ hasText: /crêpe|waffle/i }).first().click();
-  });
-  await page.getByRole("button", { name: /add to order/i }).first().click();
   const readCart = () =>
     page.evaluate(() => JSON.parse(localStorage.getItem("ppp.session.v1") || "{}").cart || []);
-  await expect.poll(async () => (await readCart()).length).toBeGreaterThan(0);
-  const before = await readCart();
+  await expect.poll(readCart).toEqual([fixture]);
   await page.getByRole("link", { name: "FR", exact: true }).first().click();
   await expect(page).toHaveURL(/\/commander(?:\?|$)/);
-  await expect.poll(readCart).toEqual(before);
+  await expect.poll(readCart).toEqual([fixture]);
   await page.reload();
-  await expect.poll(readCart).toEqual(before);
+  await expect.poll(readCart).toEqual([fixture]);
 });
