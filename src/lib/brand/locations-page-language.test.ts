@@ -13,8 +13,7 @@ describe("localized location SEO", () => {
 
   it("keeps alternate links on the supplied origin", () => {
     const origin = "https://example.test";
-    expect(locationsPageAlternates(origin).every(({ href }) => new URL(href).origin === origin)).toBe(
-      true,
-    );
+    const alternates = locationsPageAlternates(origin);
+    expect(alternates.every(({ href }) => new URL(href).origin === origin)).toBe(true);
   });
 });
