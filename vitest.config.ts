@@ -6,6 +6,6 @@ import tsconfigPaths from "vite-tsconfig-paths";
 export default defineConfig({
   plugins: [tsconfigPaths()],
   test: {
-    exclude: [...configDefaults.exclude, "reference/legacy-ocrepe/**"],
+    exclude: [...configDefaults.exclude, "reference/legacy-ocrepe/**", "scripts/e2e/**"],
   },
 });
