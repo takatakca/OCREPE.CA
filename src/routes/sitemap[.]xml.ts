@@ -55,6 +55,7 @@ export const Route = createFileRoute("/sitemap.xml")({
                   priority: l.lifecycleStatus === "open" ? "0.8" : "0.4",
                 })),
                 { path: "/about", changefreq: "monthly", priority: "0.6" },
+                { path: "/a-propos", changefreq: "monthly", priority: "0.6" },
                 { path: "/franchise", changefreq: "monthly", priority: "0.6" },
                 { path: "/careers", changefreq: "monthly", priority: "0.5" },
                 { path: "/support", changefreq: "monthly", priority: "0.5" },
