@@ -43,6 +43,39 @@ jobs:
       - name: Test security, order, brand and integration behavior
         run: bun run test
 
+  browser-smoke:
+    name: Isolated Chromium bilingual smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NITRO_PRESET: node-server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - name: Run isolated browser tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          PORT=3000 HOST=localhost node .output/server/index.mjs > /tmp/ocrepe-e2e.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://localhost:3000/menu >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://localhost:3000/menu >/dev/null
+          runner=$(mktemp -d)
+          cp scripts/e2e/bilingual.spec.cjs "$runner/"
+          cd "$runner"
+          npm init -y
+          npm install --save-exact @playwright/test@1.51.1
+          npx playwright install --with-deps chromium
+          E2E_BASE_URL=http://localhost:3000 npx playwright test bilingual.spec.cjs --workers=1
+
   database-isolation:
     name: PostgreSQL schema and tenant isolation
     runs-on: ubuntu-latest
