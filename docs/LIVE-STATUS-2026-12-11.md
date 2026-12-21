@@ -91,14 +91,22 @@ The repository contains a Vite + React + TypeScript brand website, but the publi
 **Disposition: PARTIAL — NOT 100% LIVE. No completion email.**
 
 
-## Addendum — 2026-12-11 00:59 HNE — préparation FR/EN, sans déploiement
+## Synchronisation documentaire et revalidation — 2026-12-11 09:06 HNE
 
-La branche feat/bilingual-storefront-seo-2026-12-11 a préparé une vitrine FR/EN, les dix routes statiques, des métadonnées par page et langue, hreflang, Open Graph, JSON-LD, robots et sitemap. PR #4 est ouverte en brouillon vers main : https://github.com/takatakca/OCREPE.CA/pull/4. Elle n'est pas fusionnée.
+- Cette branche reprend les trois mises à jour documentaires plus récentes de main (commits 0fc377f, 11fb130 et 7cd6b1f) dans WORKLOG.md, BLOCKERS.md et docs/LIVE-STATUS-2026-12-11.md, tout en conservant les ajouts FR/EN déjà réalisés.
+- Les contrôles Catalogue CI #69 (48724614866, push) et #70 (48724641573, PR) sont terminés success; npm ci, 21/21 tests, build et verify:build sont tous verts sur la tête 77f619cc observée avant synchronisation. Une nouvelle CI est attendue pour les commits documentaires de synchronisation.
+- Retest public : apex affiche encore la page d'attente; www, robots.txt et sitemap.xml n'ont pas pu être lus par l'outil Web. Ce build reste non LIVE.
+- Drive reste DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucun journal Drive n'a été lu ou modifié. VPS/Coolify, DoorDash Merchant, Clover preview, confirmations commerciales et exports Canva demeurent les blocages listés dans docs/PREDEPLOYMENT-CHECKLIST.md.
+- Aucun merge, déploiement, achat, commande, paiement, email, reset ni suppression.
 
-**Validation dépôt :** GitHub Actions run #69 (48724614866) sur commit 77f619cc76248c111cb92e88197e0afbb014670e : npm ci, npm test 21/21, npm run build et npm run verify:build terminés avec succès. La vérification du bundle confirme dix documents statiques, leurs canonicals/langues/hreflang/JSON-LD, robots.txt et sitemap.xml. Le run de vérification PR #70 est encore en cours au moment de la note.
 
-**Validation production :** retest Web du 2026-12-11 sur https://ocrepe.ca/ et https://www.ocrepe.ca/ : les deux continuent d'afficher « Notre nouveau site arrive bientôt » avec renvoi ON2GO. Les versions live de robots.txt et sitemap.xml ne sont pas accessibles par l'outil Web utilisé; ne pas affirmer qu'elles sont publiées. Le code de la branche n'est donc pas LIVE.
+## Addendum final — 2026-12-11 09:12 HNE — branche synchronisée, non LIVE
 
-Les blocages P0 restent : vérifier VPS/Contabo/Coolify et l'intégrité applicative avant tout déploiement; confirmer données d'adresse/heures/prix par Matt; confirmer compte/catalogue DoorDash depuis le Merchant Portal; résoudre identité Clover 6280 vs adresse canonique 6284 et obtenir un aperçu marchand sans commande ni paiement. B-10 Drive reste bloqué administrativement : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; journal Google Drive non lu ni écrit. Aucun email, merge, déploiement, commande, paiement, reset ou suppression.
+- La PR #4 a été synchronisée avec le main actuel par commit Git normal `7bb807aab8c38ac31e83b79b8b1effa587e359af` (parents : ancienne tête de branche `9658419` et main `7cd6b1f`). Aucun reset ni rebase forcé. La branche est maintenant à jour : `main...branche` = 41 commits d'avance, 0 en retard; merge base = main. État GitHub PR : open, draft, non fusionnée, `mergeable=true`, `mergeable_state=clean`.
+- CI sur le commit de synchronisation : Catalogue CI #71 (48799533635, push) et #72 (48799543240, pull_request) tous deux success. Chaque job a achevé npm ci, npm test (21/21), npm run build et npm run verify:build.
+- Retest public : `https://ocrepe.ca/` affiche encore « Notre nouveau site arrive bientôt » avec un renvoi ON2GO. Le navigateur n'a pas pu lire `www.ocrepe.ca`, `/robots.txt` ni `/sitemap.xml`; ces éléments restent non vérifiés.
+- Google Drive : découverte actuelle = DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Impossible de lire ou écrire le journal; Workspace admin requis.
+- Restent pour 100% LIVE : accès vérifié et contrôle d'intégrité/backup/rollback VPS-Coolify; autorisation explicite de release; confirmations Matt sur données commerciales; accès marchand pour DoorDash et Clover preview sans transaction; exports Canva approuvés et contenu produit bilingue validé; après déploiement, tests desktop/mobile/accessibilité/PageSpeed, DNS/TLS/canonical, robots/sitemap live et parcours de commande certifié.
+- Aucune commande, transaction, achat, paiement, modification des prix/adresses/horaires, activation de lien de commande, email, suppression, reset ou déploiement.
 
-**Décision : PARTIEL — code de branche validé par CI, site public non déployé. Ne pas envoyer TERMINÉ.**
+**Décision : PARTIEL — code et pipeline validés, PR proprement fusionnable mais encore en brouillon; production non LIVE.**
