@@ -68,7 +68,7 @@ export function OrderPage({
   search,
   clearSearch,
 }: {
-  search: { category?: string; item?: string; q?: string };
+  search: { category?: string | undefined; item?: string | undefined; q?: string | undefined };
   clearSearch: () => void;
 }) {
   const { locationId, mode, setMode, lang, t, openLocationSheet, openCart, cart } = usePPP();
