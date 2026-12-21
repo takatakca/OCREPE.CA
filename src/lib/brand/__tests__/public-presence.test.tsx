@@ -107,26 +107,35 @@ function freePort(): Promise<number> {
   });
 }
 
-function requestAroundTheWeb(port: number, host: string) {
-  return new Promise<{ status: number; html: string }>((resolve, reject) => {
-    const request = get(
-      { hostname: "127.0.0.1", port, path: "/around-the-web", headers: { host } },
-      (response) => {
-        let html = "";
-        response.setEncoding("utf8");
-        response.on("data", (chunk: string) => {
-          html += chunk;
-        });
-        response.on("end", () => resolve({ status: response.statusCode ?? 0, html }));
-        response.on("error", reject);
-      },
-    );
+function requestPage(port: number, host: string, path: string) {
+  return new Promise<{
+    status: number;
+    html: string;
+    location: string | undefined;
+    cookies: string[];
+  }>((resolve, reject) => {
+    const request = get({ hostname: "127.0.0.1", port, path, headers: { host } }, (response) => {
+      let html = "";
+      response.setEncoding("utf8");
+      response.on("data", (chunk: string) => {
+        html += chunk;
+      });
+      response.on("end", () =>
+        resolve({
+          status: response.statusCode ?? 0,
+          html,
+          location: response.headers.location,
+          cookies: response.headers["set-cookie"] ?? [],
+        }),
+      );
+      response.on("error", reject);
+    });
     request.on("error", reject);
   });
 }
 
 it.runIf(existsSync(serverEntry))(
-  "renders the real O'Crêpe directory on both hosts from the compiled app",
+  "serves the O'Crêpe directory and legacy locations redirect on both hosts",
   async () => {
     const port = await freePort();
     const server = spawn(process.execPath, [serverEntry], {
@@ -137,7 +146,7 @@ it.runIf(existsSync(serverEntry))(
     try {
       for (let attempt = 0; ; attempt++) {
         try {
-          await requestAroundTheWeb(port, "ocrepe.ca");
+          await requestPage(port, "ocrepe.ca", "/around-the-web");
           break;
         } catch (error) {
           if (attempt >= 49 || server.exitCode !== null) throw error;
@@ -146,12 +155,39 @@ it.runIf(existsSync(serverEntry))(
       }
 
       for (const host of ["ocrepe.ca", "www.ocrepe.ca"]) {
-        const { status, html } = await requestAroundTheWeb(port, host);
+        const { status, html } = await requestPage(port, host, "/around-the-web");
         const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
         expect(status).toBe(200);
         expect(main).toContain('href="/menu"');
         expect(main).toContain('href="/locations"');
         expect(main).not.toMatch(/Reviews, straight from the source|Les avis, à la source/);
+
+        for (const path of ["/en/locations", "/en/locations/"]) {
+          const initial = await requestPage(port, host, path);
+          const normalized = path.endsWith("/") && initial.status === 307;
+          const steps = [`${initial.status} ${initial.location}`];
+          expect(initial.cookies).toHaveLength(0);
+
+          let response = initial;
+          if (normalized) {
+            expect(initial.location).toBe("/en/locations");
+            response = await requestPage(port, host, "/en/locations");
+            steps.push(`${response.status} ${response.location}`);
+          }
+
+          console.info(`Locations alias ${host}${path}: ${steps.join(" → ")}`);
+          expect(response.status).toBe(308);
+          expect(response.location).toBe("/locations");
+          expect(response.cookies).toHaveLength(0);
+        }
+
+        const target = await requestPage(port, host, "/locations");
+        const locations = target.html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+        const canonical = target.html.match(/<link\b[^>]*rel="canonical"[^>]*>/)?.[0] ?? "";
+        expect(target.status).toBe(200);
+        expect(canonical).toContain('href="https://ocrepe.ca/locations"');
+        expect(locations).toContain("6284 Av. Somerled");
+        expect(locations).toContain("5839 Rue Jean-Talon E");
       }
     } finally {
       server.kill();
