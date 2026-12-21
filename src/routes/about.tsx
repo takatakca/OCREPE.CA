@@ -84,7 +84,7 @@ function Rule() {
 
 /* --------------------------------- page --------------------------------- */
 
-function AboutPage() {
+export function AboutPage() {
   const { t } = usePPP();
   const { containerRef, layer } = usePointerDepth(5);
 
