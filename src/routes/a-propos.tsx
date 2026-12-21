@@ -18,7 +18,12 @@ export const Route = createFileRoute("/a-propos")({
       { property: "og:url", content: canonicalUrl("/a-propos") },
       { property: "og:locale", content: "fr_CA" },
     ],
-    links: [{ rel: "canonical", href: canonicalUrl("/a-propos") }],
+    links: [
+      { rel: "canonical", href: canonicalUrl("/a-propos") },
+      { rel: "alternate", hrefLang: "fr-CA", href: canonicalUrl("/a-propos") },
+      { rel: "alternate", hrefLang: "en-CA", href: canonicalUrl("/about") },
+      { rel: "alternate", hrefLang: "x-default", href: canonicalUrl("/a-propos") },
+    ],
   }),
   component: () => (
     <PPPPageLanguage language="fr">
