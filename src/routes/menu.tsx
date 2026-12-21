@@ -32,6 +32,7 @@ export const Route = createFileRoute("/menu")({
         content: "See the desserts, drinks, prices and options on the Notre-Dame-de-Grâce menu.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: canonicalUrl("/menu") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: canonicalUrl("/menu") }],
