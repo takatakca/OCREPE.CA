@@ -35,3 +35,23 @@ test("French order deep link initializes search", async ({ page }) => {
   await page.goto(base + "/commander?q=chocolat");
   await expect(page.getByPlaceholder("Chercher crêpe, gaufre, gâteau…")).toHaveValue("chocolat");
 });
+
+test("saved cart survives switching order language and reloading", async ({ page }) => {
+  await page.goto(base + "/order");
+  await page.getByRole("button", { name: /add to order/i }).first().waitFor({
+    state: "visible",
+    timeout: 10000,
+  }).catch(async () => {
+    await page.locator("button").filter({ hasText: /crêpe|waffle/i }).first().click();
+  });
+  await page.getByRole("button", { name: /add to order/i }).first().click();
+  const readCart = () =>
+    page.evaluate(() => JSON.parse(localStorage.getItem("ppp.session.v1") || "{}").cart || []);
+  await expect.poll(async () => (await readCart()).length).toBeGreaterThan(0);
+  const before = await readCart();
+  await page.getByRole("link", { name: "FR", exact: true }).first().click();
+  await expect(page).toHaveURL(/\/commander(?:\?|$)/);
+  await expect.poll(readCart).toEqual(before);
+  await page.reload();
+  await expect.poll(readCart).toEqual(before);
+});
