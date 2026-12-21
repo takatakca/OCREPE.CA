@@ -40,7 +40,7 @@ export const Route = createFileRoute("/menu")({
   component: MenuPage,
 });
 
-function MenuPage() {
+export function MenuPage() {
   const { lang, locationId, t, openSearch } = usePPP();
   const categories = menuRepository.getCategories(locationId);
   const popular = menuRepository.getPopularItems(locationId, 14);
