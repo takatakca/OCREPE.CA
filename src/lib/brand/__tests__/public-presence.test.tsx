@@ -135,7 +135,7 @@ function requestPage(port: number, host: string, path: string) {
 }
 
 it.runIf(existsSync(serverEntry))(
-  "serves the O'Crêpe directory and legacy locations redirect on both hosts",
+  "serves the O'Crêpe directory and both language-specific locations pages",
   async () => {
     const port = await freePort();
     const server = spawn(process.execPath, [serverEntry], {
@@ -162,23 +162,95 @@ it.runIf(existsSync(serverEntry))(
         expect(main).toContain('href="/locations"');
         expect(main).not.toMatch(/Reviews, straight from the source|Les avis, à la source/);
 
-        for (const path of ["/en/locations", "/en/locations/"]) {
-          const initial = await requestPage(port, host, path);
-          const normalized = path.endsWith("/") && initial.status === 307;
-          const steps = [`${initial.status} ${initial.location}`];
-          expect(initial.cookies).toHaveLength(0);
+        const localized = [
+          {
+            path: "/emplacements",
+            language: "fr-CA",
+            ogLocale: "fr_CA",
+            heading: "Nos succursales",
+            otherPath: "/en/locations",
+          },
+          {
+            path: "/en/locations",
+            language: "en-CA",
+            ogLocale: "en_CA",
+            heading: "Our locations",
+            otherPath: "/emplacements",
+          },
+        ] as const;
+        for (const page of localized) {
+          for (const path of [page.path, page.path + "/"]) {
+            let response = await requestPage(port, host, path);
+            expect(response.cookies).toHaveLength(0);
+            if (path.endsWith("/") && response.status === 307) {
+              expect(response.location).toBe(page.path);
+              response = await requestPage(port, host, page.path);
+            }
+            expect(response.status).toBe(200);
+            expect(response.cookies).toHaveLength(0);
+            expect(response.html).toMatch(new RegExp('<html\\b[^>]*lang="' + page.language + '"'));
+            expect(response.html).toContain('property="og:locale" content="' + page.ogLocale + '"');
 
-          let response = initial;
-          if (normalized) {
-            expect(initial.location).toBe("/en/locations");
-            response = await requestPage(port, host, "/en/locations");
-            steps.push(`${response.status} ${response.location}`);
+            const content = response.html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+            expect(content).toContain(page.heading);
+            expect(content).toContain("6284 Av. Somerled");
+            expect(content).toContain("5839 Rue Jean-Talon E");
+            expect(content).toContain("11:00");
+            expect(content).toContain("23:00");
+            expect(content).toContain('href="tel:+14509994999"');
+            expect(content).toContain("6284%20Av.%20Somerled");
+            expect(content).toContain("5839%20Rue%20Jean-Talon%20E");
+
+            const tags = response.html.match(/<link\b[^>]*>/gi) ?? [];
+            const canonical = tags.filter((tag) => tag.includes('rel="canonical"'));
+            expect(canonical).toHaveLength(1);
+            expect(canonical[0]).toContain('href="https://ocrepe.ca' + page.path + '"');
+            for (const [language, destination] of [
+              ["fr-CA", "/emplacements"],
+              ["en-CA", "/en/locations"],
+              ["x-default", "/emplacements"],
+            ]) {
+              expect(
+                tags.some(
+                  (tag) =>
+                    tag.includes('rel="alternate"') &&
+                    tag.toLowerCase().includes('hreflang="' + language!.toLowerCase() + '"') &&
+                    tag.includes('href="https://ocrepe.ca' + destination + '"'),
+                ),
+              ).toBe(true);
+            }
+
+            const switchLinks = response.html.match(/<a\b[^>]*>/gi) ?? [];
+            expect(
+              switchLinks.some(
+                (tag) =>
+                  tag.includes('href="' + page.otherPath + '"') &&
+                  tag.toLowerCase().includes("hreflang="),
+              ),
+            ).toBe(true);
+            const schema = response.html.match(
+              /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/,
+            );
+            expect(JSON.parse(schema?.[1] ?? "{}")).toMatchObject({
+              "@type": "WebPage",
+              inLanguage: page.language,
+              about: [
+                { "@type": "Restaurant", address: { streetAddress: "6284 Av. Somerled" } },
+                { "@type": "Restaurant", address: { streetAddress: "5839 Rue Jean-Talon E" } },
+              ],
+            });
           }
+        }
 
-          console.info(`Locations alias ${host}${path}: ${steps.join(" → ")}`);
-          expect(response.status).toBe(308);
-          expect(response.location).toBe("/locations");
-          expect(response.cookies).toHaveLength(0);
+        const sitemap = await requestPage(port, host, "/sitemap.xml");
+        expect(sitemap.status).toBe(200);
+        for (const page of localized) {
+          const entry = (sitemap.html.match(/<url>[\s\S]*?<\/url>/g) ?? []).find((url) =>
+            url.includes("<loc>https://ocrepe.ca" + page.path + "</loc>"),
+          );
+          expect(entry).toContain('hreflang="fr-CA" href="https://ocrepe.ca/emplacements"');
+          expect(entry).toContain('hreflang="en-CA" href="https://ocrepe.ca/en/locations"');
+          expect(entry).toContain('hreflang="x-default" href="https://ocrepe.ca/emplacements"');
         }
 
         const target = await requestPage(port, host, "/locations");

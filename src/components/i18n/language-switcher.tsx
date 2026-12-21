@@ -1,5 +1,11 @@
+import { Link } from "@tanstack/react-router";
+import {
+  LOCATIONS_PAGE_LANGUAGES,
+  LOCATIONS_PAGE_PATHS,
+  useLocationsPageLanguage,
+} from "@/lib/brand/locations-page-language";
 import { usePPP } from "@/context/ppp-store";
-import { LANGUAGES } from "@/i18n/types";
+import { LANGUAGE_CONFIG, LANGUAGES } from "@/i18n/types";
 import { track } from "@/lib/analytics";
 
 type Variant = "compact" | "menu" | "popup";
@@ -16,12 +22,49 @@ export function LanguageSwitcher({
   className?: string;
 }) {
   const { lang, setLang, tr } = usePPP();
+  const locale = useLocationsPageLanguage();
 
   const choose = (next: (typeof LANGUAGES)[number]["code"]) => {
     if (next === lang) return;
     track("language_changed", { lang: next });
     setLang(next);
   };
+
+  if (locale && variant !== "popup") {
+    const menu = variant === "menu";
+    return (
+      <div
+        role="group"
+        aria-label={tr("common.language")}
+        className={
+          menu
+            ? `grid grid-cols-2 gap-2 ${className}`
+            : `inline-flex border border-border ${className}`
+        }
+      >
+        {LOCATIONS_PAGE_LANGUAGES.map((language) => {
+          const { htmlLang, label, shortLabel } = LANGUAGE_CONFIG[language];
+          const active = language === locale;
+          return (
+            <Link
+              key={language}
+              to={LOCATIONS_PAGE_PATHS[language]}
+              lang={htmlLang}
+              hrefLang={htmlLang}
+              aria-current={active ? "page" : undefined}
+              className={`focus-ppp text-xs font-bold uppercase ${menu ? "border px-3 py-3 text-center" : "px-2 py-0.5"} ${
+                active
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {menu ? label : shortLabel}
+            </Link>
+          );
+        })}
+      </div>
+    );
+  }
 
   if (variant === "menu") {
     return (
