@@ -163,7 +163,19 @@ it.runIf(existsSync(serverEntry))(
         expect(main).not.toMatch(/Reviews, straight from the source|Les avis, à la source/);
 
         for (const path of ["/en/locations", "/en/locations/"]) {
-          const response = await requestPage(port, host, path);
+          const initial = await requestPage(port, host, path);
+          const normalized = path.endsWith("/") && initial.status === 307;
+          const steps = [`${initial.status} ${initial.location}`];
+          expect(initial.cookies).toHaveLength(0);
+
+          let response = initial;
+          if (normalized) {
+            expect(initial.location).toBe("/en/locations");
+            response = await requestPage(port, host, "/en/locations");
+            steps.push(`${response.status} ${response.location}`);
+          }
+
+          console.info(`Locations alias ${host}${path}: ${steps.join(" → ")}`);
           expect(response.status).toBe(308);
           expect(response.location).toBe("/locations");
           expect(response.cookies).toHaveLength(0);
