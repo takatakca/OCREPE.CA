@@ -63,3 +63,25 @@ test("saved cart survives switching order language and reloading", async ({ page
   await page.reload();
   await expect.poll(readCart).toEqual([fixture]);
 });
+
+test("adds a known available product through the order interface", async ({ page }) => {
+  await page.goto(base + "/order?item=orange-crush");
+  const add = page.getByRole("button", { name: /add to order/i });
+  await expect(add).toBeVisible();
+  await expect(add).toBeEnabled();
+  await add.click();
+  const readCart = () =>
+    page.evaluate(() => JSON.parse(localStorage.getItem("ppp.session.v1") || "{}").cart || []);
+  await expect.poll(readCart).toEqual([
+    expect.objectContaining({
+      itemId: "orange-crush",
+      quantity: 1,
+      unitPrice: 3,
+      selections: {},
+    }),
+  ]);
+  await page.reload();
+  await expect.poll(readCart).toEqual([
+    expect.objectContaining({ itemId: "orange-crush", quantity: 1, unitPrice: 3 }),
+  ]);
+});
