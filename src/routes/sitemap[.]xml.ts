@@ -13,6 +13,7 @@ interface SitemapEntry {
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
   locationsAlternate?: boolean;
+  aboutAlternate?: boolean;
 }
 
 export const Route = createFileRoute("/sitemap.xml")({
@@ -54,8 +55,8 @@ export const Route = createFileRoute("/sitemap.xml")({
                   changefreq: "monthly",
                   priority: l.lifecycleStatus === "open" ? "0.8" : "0.4",
                 })),
-                { path: "/about", changefreq: "monthly", priority: "0.6" },
-                { path: "/a-propos", changefreq: "monthly", priority: "0.6" },
+                { path: "/about", changefreq: "monthly", priority: "0.6", aboutAlternate: true },
+                { path: "/a-propos", changefreq: "monthly", priority: "0.6", aboutAlternate: true },
                 { path: "/franchise", changefreq: "monthly", priority: "0.6" },
                 { path: "/careers", changefreq: "monthly", priority: "0.5" },
                 { path: "/support", changefreq: "monthly", priority: "0.5" },
@@ -72,6 +73,13 @@ export const Route = createFileRoute("/sitemap.xml")({
                   ({ hrefLang, href }) =>
                     `    <xhtml:link rel="alternate" hreflang="${hrefLang}" href="${href}" />`,
                 )
+              : []),
+            ...(e.aboutAlternate
+              ? [
+                  `    <xhtml:link rel="alternate" hreflang="fr-CA" href="${origin}/a-propos" />`,
+                  `    <xhtml:link rel="alternate" hreflang="en-CA" href="${origin}/about" />`,
+                  `    <xhtml:link rel="alternate" hreflang="x-default" href="${origin}/a-propos" />`,
+                ]
               : []),
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
