@@ -187,7 +187,9 @@ function RootShell({ children }: { children: ReactNode }) {
   const aboutLocale = useMatches({
     select: (matches) => {
       const id = matches.at(-1)?.routeId;
-      return id === "/a-propos" ? "fr" : id === "/about" ? "en" : undefined;
+      if (id === "/a-propos" || id === "/menu-fr") return "fr";
+      if (id === "/about" || id === "/menu") return "en";
+      return undefined;
     },
   });
   const locale = aboutLocale ?? locationsLocale;
@@ -234,7 +236,9 @@ function HtmlLangSync() {
   const aboutLocale = useMatches({
     select: (matches) => {
       const id = matches.at(-1)?.routeId;
-      return id === "/a-propos" ? "fr" : id === "/about" ? "en" : undefined;
+      if (id === "/a-propos" || id === "/menu-fr") return "fr";
+      if (id === "/about" || id === "/menu") return "en";
+      return undefined;
     },
   });
   const locale = aboutLocale ?? locationsLocale;
