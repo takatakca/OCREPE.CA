@@ -1,3 +1,10 @@
+> **AVERTISSEMENT — documentation héritée de PPP Pizzeria, non applicable telle quelle à O'Crêpe.**
+> Ce fichier est conservé comme référence historique du dépôt source. Ses URLs `pppmtl.com`, noms/IDs de magasin, identifiants marchands, titres de commande, comptes, variables, UUID Coolify et procédures ne sont PAS ceux d'O'Crêpe. Ne les copiez pas, ne créez aucune connexion et ne basculez aucun service à partir de ce guide. État O'Crêpe vérifié le 2026-12-10 : aucun déploiement applicatif confirmé; liens de commande externes désactivés; configuration de paiement non vérifiée. Consultez d'abord `BLOCKERS.md`, `docs/PROJECT_STATUS.md` et `docs/DEPLOYMENT.md`. Toute activation nécessite une validation distincte de Matt.
+
+Food Hub — notes de migration PPP historiques. Food Hub est un dépôt/projet séparé et explicitement exclu de cette session; aucune connexion ou transmission de commandes O'Crêpe n'est établie.
+
+---
+
 # PPP Pizzeria → TAKATAK Food Hub (first-party ownership)
 
 **Owner directive (2026-10-28): UrbanPiper is cancelled and must not accept, send or synchronize any PPP data.** Food Hub is our already-existing first-party application in [takatakca/foodhubca](https://github.com/takatakca/foodhubca), not a new purchased aggregator. No third-party code or protected materials were copied.

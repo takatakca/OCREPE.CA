@@ -1,3 +1,10 @@
+> **AVERTISSEMENT — documentation héritée de PPP Pizzeria, non applicable telle quelle à O'Crêpe.**
+> Ce fichier est conservé comme référence historique du dépôt source. Ses URLs `pppmtl.com`, noms/IDs de magasin, identifiants marchands, titres de commande, comptes, variables, UUID Coolify et procédures ne sont PAS ceux d'O'Crêpe. Ne les copiez pas, ne créez aucune connexion et ne basculez aucun service à partir de ce guide. État O'Crêpe vérifié le 2026-12-10 : aucun déploiement applicatif confirmé; liens de commande externes désactivés; configuration de paiement non vérifiée. Consultez d'abord `BLOCKERS.md`, `docs/PROJECT_STATUS.md` et `docs/DEPLOYMENT.md`. Toute activation nécessite une validation distincte de Matt.
+
+Plan Cash/ID vérifié — notes d'origine PPP; aucune intégration de vérification d'identité ou de paiement comptant n'est approuvée/configurée pour O'Crêpe.
+
+---
+
 # Cash on delivery for verified accounts — plan (not built)
 
 Owner decision 2026-11-01. Goal: no card machines for drivers. Payment options:
