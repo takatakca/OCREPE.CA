@@ -1,4 +1,5 @@
 import raw from "../data/menu.json";
+import type { Locale } from "./i18n";
 
 export type MenuItem = {
   id: string;
@@ -6,15 +7,15 @@ export type MenuItem = {
   description: string;
   /** Prix de l'affiche = prix en succursale (ramassage seulement). */
   storePrice: number;
-  /** Prix DoorDash / Uber tel que fixé par le catalogue v3. */
+  /** Prix plateforme du catalogue v3. */
   platformPrice: number;
-  /** Prix du ramassage en ligne : affiche × 1,15. */
+  /** Prix de ramassage du catalogue v3 : affiche × 1,15. */
   pickupPrice: number;
   formats?: string;
   variants?: string;
   canvaDesignId?: string;
   pickupOnly?: boolean;
-  /** Prix non conforme à la règle ×1,20 : non affiché tant que Matt n'a pas tranché. */
+  /** Non publiable au montant affiché tant que la base n'est pas confirmée. */
   priceNeedsReview?: boolean;
 };
 export type MenuCategory = { id: string; name: string; items: MenuItem[] };
@@ -25,14 +26,16 @@ export type MenuData = {
 
 export const menu = raw as MenuData;
 
-const fmt = new Intl.NumberFormat("fr-CA", { style: "currency", currency: "CAD" });
-export function formatPrice(n: number): string {
-  return fmt.format(n);
+export function formatPrice(value: number, locale: Locale = "fr"): string {
+  return new Intl.NumberFormat(locale === "fr" ? "fr-CA" : "en-CA", {
+    style: "currency",
+    currency: "CAD"
+  }).format(value);
 }
 
 /** Catégories mises en avant sur l'accueil pour la marque (crêpes, gaufres, desserts). */
 export function featuredItems(): MenuItem[] {
-  const desserts = menu.categories.find((c) => c.id === "desserts");
+  const desserts = menu.categories.find((category) => category.id === "desserts");
   const wanted = ["crepe", "gaufre", "gateau-nutella", "cheesecake-fraise"];
-  return wanted.map((id) => desserts?.items.find((i) => i.id === id)).filter((i): i is MenuItem => !!i);
+  return wanted.map((id) => desserts?.items.find((item) => item.id === id)).filter((item): item is MenuItem => !!item);
 }
