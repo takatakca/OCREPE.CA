@@ -1,22 +1,20 @@
 import { useEffect, useState } from "react";
+import { routeFromPath } from "./i18n";
 
 export type Route = "/" | "/menu" | "/emplacements" | "/commander" | "/mentions-legales";
-const ROUTES: readonly Route[] = ["/", "/menu", "/emplacements", "/commander", "/mentions-legales"];
 
-export function parseHash(hash: string): Route {
-  const path = hash.replace(/^#/, "") || "/";
-  return (ROUTES as readonly string[]).includes(path) ? (path as Route) : "/";
+export function parsePathname(pathname: string): Route {
+  return routeFromPath(pathname);
 }
 
 export function useRoute(): Route {
-  const [route, setRoute] = useState<Route>(() => (typeof window === "undefined" ? "/" : parseHash(window.location.hash)));
+  const [route, setRoute] = useState<Route>(() =>
+    typeof window === "undefined" ? "/" : parsePathname(window.location.pathname)
+  );
   useEffect(() => {
-    const on = () => {
-      setRoute(parseHash(window.location.hash));
-      window.scrollTo(0, 0);
-    };
-    window.addEventListener("hashchange", on);
-    return () => window.removeEventListener("hashchange", on);
+    const on = () => setRoute(parsePathname(window.location.pathname));
+    window.addEventListener("popstate", on);
+    return () => window.removeEventListener("popstate", on);
   }, []);
   return route;
 }
