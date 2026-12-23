@@ -126,7 +126,10 @@ export function PPPHeader() {
             </span>
           </Link>
 
-          <nav className="hidden min-w-0 items-center gap-5 lg:flex">
+          <nav
+            aria-label={t("Main navigation", "Navigation principale", "Navegación principal")}
+            className="hidden min-w-0 items-center gap-5 lg:flex"
+          >
             <Link
               to="/menu"
               className="font-display text-sm uppercase tracking-wide text-muted-foreground transition-colors hover:text-foreground focus-ppp"
@@ -203,7 +206,11 @@ export function PPPHeader() {
             </button>
             <button
               onClick={() => setOpen((v) => !v)}
-              aria-label={t("Open menu", "Ouvrir le menu", "Abrir el menú")}
+              aria-label={
+                open
+                  ? t("Close menu", "Fermer le menu", "Cerrar el menú")
+                  : t("Open menu", "Ouvrir le menu", "Abrir el menú")
+              }
               aria-expanded={open}
               className="inline-flex h-9 w-9 items-center justify-center border border-border focus-ppp lg:hidden"
             >
@@ -214,7 +221,10 @@ export function PPPHeader() {
       </div>
 
       {open && (
-        <nav className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-8 pt-4 lg:hidden">
+        <nav
+          aria-label={t("Main navigation", "Navigation principale", "Navegación principal")}
+          className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-8 pt-4 lg:hidden"
+        >
           <button
             onClick={() => {
               setOpen(false);

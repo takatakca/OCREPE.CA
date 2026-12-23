@@ -11,7 +11,7 @@ import { CartPanel } from "@/components/order/cart-panel";
 import { AllCategoriesSheet } from "@/components/order/all-categories-sheet";
 import { MenuImage } from "@/components/menu/menu-item-image";
 import { DeliveryAddressSheet } from "@/components/order/delivery-address-sheet";
-import { usePPP, useSelectedLocation } from "@/context/ppp-store";
+import { PPPPageLanguage, usePPP, useSelectedLocation } from "@/context/ppp-store";
 import { menuRepository } from "@/lib/menu-repository";
 import { cartTotals } from "@/lib/cart";
 import { useVoiceSearch } from "@/hooks/use-voice-search";
@@ -44,15 +44,34 @@ export const Route = createFileRoute("/order")({
       { property: "og:url", content: canonicalUrl("/order") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: canonicalUrl("/order") }],
+    links: [
+      { rel: "canonical", href: canonicalUrl("/order") },
+      { rel: "alternate", hrefLang: "fr-CA", href: canonicalUrl("/commander") },
+      { rel: "alternate", hrefLang: "en-CA", href: canonicalUrl("/order") },
+      { rel: "alternate", hrefLang: "x-default", href: canonicalUrl("/commander") },
+    ],
   }),
-  component: OrderPage,
+  component: EnglishOrderPage,
 });
 
-function OrderPage() {
-  const { locationId, mode, setMode, lang, t, openLocationSheet, openCart, cart } = usePPP();
+function EnglishOrderPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/order" });
+  return (
+    <PPPPageLanguage language="en">
+      <OrderPage search={search} clearSearch={() => void navigate({ search: {}, replace: true })} />
+    </PPPPageLanguage>
+  );
+}
+
+export function OrderPage({
+  search,
+  clearSearch,
+}: {
+  search: { category?: string | undefined; item?: string | undefined; q?: string | undefined };
+  clearSearch: () => void;
+}) {
+  const { locationId, mode, setMode, lang, t, openLocationSheet, openCart, cart } = usePPP();
   const location = useSelectedLocation();
   const categories = menuRepository.getCategories(locationId);
   const [activeCategory, setActiveCategory] = useState(search.category || categories[0]?.id || "");
@@ -80,7 +99,7 @@ function OrderPage() {
 
   const clearDeepLink = () => {
     if (search.item || search.category || search.q) {
-      void navigate({ search: {}, replace: true });
+      clearSearch();
     }
   };
 

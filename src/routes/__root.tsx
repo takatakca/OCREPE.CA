@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useMatches,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -182,7 +183,16 @@ function pppHead() {
 function RootShell({ children }: { children: ReactNode }) {
   // French first on the franchise domains (Québec); O'Crêpe's site keeps English first.
   const { brandId } = Route.useRouteContext();
-  const locale = useLocationsPageLanguage();
+  const locationsLocale = useLocationsPageLanguage();
+  const aboutLocale = useMatches({
+    select: (matches) => {
+      const id = matches.at(-1)?.routeId;
+      if (id === "/a-propos" || id === "/menu-fr" || id === "/commander") return "fr";
+      if (id === "/about" || id === "/menu" || id === "/order") return "en";
+      return undefined;
+    },
+  });
+  const locale = aboutLocale ?? locationsLocale;
   const lang = locale ? htmlLangFor(locale) : brandId !== "ocrepe" && brandId ? "fr-CA" : "en";
   return (
     <html lang={lang} suppressHydrationWarning>
@@ -222,7 +232,16 @@ function RootComponent() {
  */
 function HtmlLangSync() {
   const { lang } = usePPP();
-  const locale = useLocationsPageLanguage();
+  const locationsLocale = useLocationsPageLanguage();
+  const aboutLocale = useMatches({
+    select: (matches) => {
+      const id = matches.at(-1)?.routeId;
+      if (id === "/a-propos" || id === "/menu-fr" || id === "/commander") return "fr";
+      if (id === "/about" || id === "/menu" || id === "/order") return "en";
+      return undefined;
+    },
+  });
+  const locale = aboutLocale ?? locationsLocale;
   const htmlLang = htmlLangFor(locale ?? lang);
 
   useEffect(() => {

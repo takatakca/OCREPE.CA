@@ -7,7 +7,7 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { Reveal, usePointerDepth } from "@/components/motion/reveal";
-import { usePPP } from "@/context/ppp-store";
+import { PPPPageLanguage, usePPP } from "@/context/ppp-store";
 import storefront from "@/assets/ocrepe-gaufre.webp";
 import crew from "@/assets/ocrepe-gaufre.webp";
 import foodPizza from "@/assets/ocrepe-crepe.webp";
@@ -35,7 +35,12 @@ export const Route = createFileRoute("/about")({
       { property: "og:url", content: canonicalUrl("/about") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: canonicalUrl("/about") }],
+    links: [
+      { rel: "canonical", href: canonicalUrl("/about") },
+      { rel: "alternate", hrefLang: "fr-CA", href: canonicalUrl("/a-propos") },
+      { rel: "alternate", hrefLang: "en-CA", href: canonicalUrl("/about") },
+      { rel: "alternate", hrefLang: "x-default", href: canonicalUrl("/a-propos") },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -67,7 +72,11 @@ export const Route = createFileRoute("/about")({
       },
     ],
   }),
-  component: AboutPage,
+  component: () => (
+    <PPPPageLanguage language="en">
+      <AboutPage />
+    </PPPPageLanguage>
+  ),
 });
 
 /* ------------------------------- helpers -------------------------------- */
@@ -84,7 +93,7 @@ function Rule() {
 
 /* --------------------------------- page --------------------------------- */
 
-function AboutPage() {
+export function AboutPage() {
   const { t } = usePPP();
   const { containerRef, layer } = usePointerDepth(5);
 

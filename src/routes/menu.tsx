@@ -11,7 +11,7 @@ import { CartPanel } from "@/components/order/cart-panel";
 import { ItemSheet } from "@/components/order/item-sheet";
 import { MenuRail } from "@/components/menu/menu-rail";
 import { ProductCard } from "@/components/menu/product-card";
-import { usePPP } from "@/context/ppp-store";
+import { PPPPageLanguage, usePPP } from "@/context/ppp-store";
 import { menuRepository } from "@/lib/menu-repository";
 import { localizedName } from "@/lib/search";
 import type { MenuItem } from "@/data/menu";
@@ -32,14 +32,24 @@ export const Route = createFileRoute("/menu")({
         content: "See the desserts, drinks, prices and options on the Notre-Dame-de-Grâce menu.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: canonicalUrl("/menu") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: canonicalUrl("/menu") }],
+    links: [
+      { rel: "canonical", href: canonicalUrl("/menu") },
+      { rel: "alternate", hrefLang: "fr-CA", href: canonicalUrl("/menu-fr") },
+      { rel: "alternate", hrefLang: "en-CA", href: canonicalUrl("/menu") },
+      { rel: "alternate", hrefLang: "x-default", href: canonicalUrl("/menu-fr") },
+    ],
   }),
-  component: MenuPage,
+  component: () => (
+    <PPPPageLanguage language="en">
+      <MenuPage />
+    </PPPPageLanguage>
+  ),
 });
 
-function MenuPage() {
+export function MenuPage() {
   const { lang, locationId, t, openSearch } = usePPP();
   const categories = menuRepository.getCategories(locationId);
   const popular = menuRepository.getPopularItems(locationId, 14);
