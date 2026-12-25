@@ -1,19 +1,9 @@
-import { itemCopy, categoryCopy } from "./menu-copy";
-import foodPizza from "@/assets/food-pizza.jpg";
-import foodChicken from "@/assets/food-chicken.jpg";
-import foodPoutine from "@/assets/food-poutine.jpg";
-import foodPita from "@/assets/food-pita.jpg";
-import foodBurger from "@/assets/food-burger.jpg";
-import foodDessert from "@/assets/food-dessert.jpg";
-import comboPita from "@/assets/combo-pita.jpg";
-import comboBurger from "@/assets/combo-burger.jpg";
-import menuRotisserie from "@/assets/menu-rotisserie.jpg";
-
 import { pppBusiness } from "@/config/business";
+import { BRANDS, brandDishIds } from "@/config/brands";
 import { externalPresence } from "@/config/external-presence";
 import { generatedCategories, generatedItems } from "@/data/catalog.generated";
 import { mostOrderedItemIds } from "@/data/collections.generated";
-import { withClover } from "@/data/clover/overlay";
+import { cloverItemForSite, withClover } from "@/data/clover/overlay";
 import type { ModifierChoice, ModifierGroup } from "@/data/catalog-types";
 
 export type { ModifierChoice, ModifierGroup };
@@ -120,21 +110,50 @@ export interface Location {
 
 const NDG = "loc-ndg-somerled";
 
-export const categories: MenuCategory[] = generatedCategories.map(categoryCopy);
+/** O'Crêpe sells its own dishes only (src/config/brands.ts): crêpes, waffles, cakes and cold beverages. */
+const OCREPE_DISHES = new Set(brandDishIds(BRANDS[0]!));
+const dishCategoryIds = new Set(
+  generatedItems
+    .filter((g) => {
+      const clover = cloverItemForSite(g.id);
+      return clover ? OCREPE_DISHES.has(clover.id) : false;
+    })
+    .map((g) => g.categoryId),
+);
+
+/** Full generated catalogue (server-side lookups and price validation read Clover through it). */
+export const categories: MenuCategory[] = generatedCategories.map((c) => ({ ...c }));
+
+/** What the O'Crêpe site SHOWS: only its own categories. */
+export const publicCategories: MenuCategory[] = categories.filter((c) => dishCategoryIds.has(c.id));
 
 /**
- * NDG menu items across 17 categories, generated from the restaurant's
+ * The O'Crêpe dishes (crêpes, waffles, cakes, cheesecake, cold beverages), generated from the restaurant's
  * live ordering menu. Facts (names, prices, promos, option groups) are real;
- * customer-facing wording is PPP's own.
+ * customer-facing wording is O'Crêpe's own.
  */
 const popularSet = new Set(mostOrderedItemIds);
+
+// Product artwork matched to the brand's master catalogue v3 by Clover item ID.
+export const brandMenuPhotos: Readonly<Record<string, string>> = {
+  FM3GRQBRXJT5M: "/menu/ocrepe/crepe.webp",
+  PKW78B88KZHPY: "/menu/ocrepe/gateau-nutella.webp",
+  "9PZ89C9Y5VJA0": "/menu/ocrepe/gateau-oreo.webp",
+  E7T25Y1XPHN3A: "/menu/ocrepe/gateau-ferrero-rocher.webp",
+  "4RZHQEWZ5EZ8W": "/menu/ocrepe/gaufre.webp",
+  "9BH4C37D32D98": "/menu/ocrepe/cheesecake-oreo.webp",
+  XBC44J0XGW846: "/menu/ocrepe/slush.webp",
+  SVDF5RFFFHAPY: "/menu/ocrepe/orange-crush.webp",
+  "6CE1CW5KW31MT": "/menu/ocrepe/coca-cola.webp",
+  JX7E4HAPBSHAA: "/menu/ocrepe/pepsi.webp",
+};
 
 /**
  * Every site item carries its Clover item's real price, options, photo and availability (`withClover`); the
  * names, categories and placement stay the site's own.
  */
 export const menuItems: MenuItem[] = generatedItems.map((generated) => {
-  const i = itemCopy(withClover(generated));
+  const i = withClover(generated);
   return {
     ...i,
     badges: [
@@ -145,73 +164,30 @@ export const menuItems: MenuItem[] = generatedItems.map((generated) => {
   };
 });
 
-/** Offer cards show the real Clover price and photo of the item they promote. */
-function fromItem(itemId: string, fallbackImage: string) {
-  const item = menuItems.find((i) => i.id === itemId);
-  return { price: item?.price ?? null, image: item?.image ?? fallbackImage };
-}
+/** What the O'Crêpe site SHOWS and searches: its own dishes only (src/config/brands.ts). */
+export const publicMenuItems: MenuItem[] = menuItems
+  .filter((item) => item.cloverItemId != null && OCREPE_DISHES.has(item.cloverItemId))
+  .map((item) => {
+    const artwork = item.cloverItemId && brandMenuPhotos[item.cloverItemId];
+    return artwork ? { ...item, image: artwork } : item;
+  });
 
-export const offers: Offer[] = [
-  {
-    id: "off-3mcx",
-    titleEn: "3 pc chicken + fries + coleslaw + Pepsi",
-    titleFr: "3 MCX poulet + frites + salade de chou + Pepsi",
-    descriptionEn: "The 3-piece fried chicken combo: fries, sauce, coleslaw and a Pepsi.",
-    descriptionFr: "Le combo poulet frit 3 morceaux : frites, sauce, salade de chou et Pepsi.",
-    ...fromItem("3-mcx-frites-sauce-salade-de-chou-pepsi", foodChicken),
-    compareAtPrice: null,
-    locationIds: [NDG],
-    modes: ["pickup", "delivery"],
-    startsAt: null,
-    endsAt: null,
-  },
-  {
-    id: "off-4mcx",
-    titleEn: "4 pc chicken + fries + coleslaw + Pepsi",
-    titleFr: "4 MCX poulet + frites + salade de chou + Pepsi",
-    descriptionEn: "The 4-piece fried chicken combo: fries, sauce, coleslaw and a Pepsi.",
-    descriptionFr: "Le combo poulet frit 4 morceaux : frites, sauce, salade de chou et Pepsi.",
-    ...fromItem("4-mcx-frites-sauce-salade-de-chou-pepsi", foodChicken),
-    compareAtPrice: null,
-    locationIds: [NDG],
-    modes: ["pickup", "delivery"],
-    startsAt: null,
-    endsAt: null,
-  },
-  {
-    id: "off-poutine",
-    titleEn: "Classic Poutine",
-    titleFr: "Poutine classique",
-    descriptionEn: "Fries, cheese curds and gravy — mini to large.",
-    descriptionFr: "Frites, fromage en grains et sauce — mini à grande.",
-    ...fromItem("poutine-classique", foodPoutine),
-    compareAtPrice: null,
-    locationIds: [NDG],
-    modes: ["pickup", "delivery"],
-    startsAt: null,
-    endsAt: null,
-  },
-];
+/** No O'Crêpe promotion has been confirmed (BLOCKERS.md), so no offer is invented. */
+export const offers: Offer[] = [];
 
 export const locations: Location[] = [
   {
     id: NDG,
     slug: "notre-dame-de-grace",
-    name: `PPP ${pppBusiness.shortLocationName}`,
+    name: `O'Crêpe ${pppBusiness.shortLocationName}`,
     address: pppBusiness.address.line1,
     city: pppBusiness.address.city,
     province: pppBusiness.address.province,
     postalCode: pppBusiness.address.postalCode,
     phone: pppBusiness.phone.display,
-    hours: null,
-    services: ["Pickup", "Delivery", "Live music", "Sports", "Wi-Fi"],
-    channels: [
-      { id: "direct", label: "PPP Direct", kind: "direct" },
-      { id: "ubereats", label: "Uber Eats", kind: "marketplace" },
-      { id: "doordash", label: "DoorDash", kind: "marketplace" },
-      { id: "skip", label: "SkipTheDishes", kind: "marketplace" },
-      { id: "tgtg", label: "Too Good To Go", kind: "surplus" },
-    ],
+    hours: "11:00–23:00",
+    services: ["Pickup", "Delivery"],
+    channels: [{ id: "direct", label: "O'Crêpe Direct", kind: "direct" }],
     status: "open",
     links: {
       directPickupUrl: null,
@@ -219,7 +195,6 @@ export const locations: Location[] = [
       uberEatsUrl: externalPresence.ordering.uberEats,
       doorDashUrl: externalPresence.ordering.doorDash,
       skipUrl: externalPresence.ordering.skip,
-      /** No confirmed NDG Too Good To Go listing — the MTL-Nord one is legacy. */
       tooGoodToGoUrl: null,
       phoneOrderNumber: pppBusiness.phone.e164,
     },
@@ -231,5 +206,5 @@ export function categoryById(id: string) {
 }
 
 export function itemsInCategory(categoryId: string) {
-  return menuItems.filter((i) => i.categoryId === categoryId);
+  return publicMenuItems.filter((i) => i.categoryId === categoryId);
 }

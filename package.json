@@ -10,14 +10,12 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "vitest run --exclude 'legacy-2026-12-14/**'",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "clover:snapshot": "node --experimental-strip-types scripts/clover/snapshot.ts",
     "clover:photos": "node --experimental-strip-types scripts/clover/photos.ts"
   },
   "dependencies": {
-    "@fontsource/anton": "5.3.1",
-    "@fontsource/barlow": "5.3.1",
     "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",

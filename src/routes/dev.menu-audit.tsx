@@ -10,11 +10,14 @@ export const Route = createFileRoute("/dev/menu-audit")({
   },
   head: () => ({
     meta: [
-      { title: "Menu source audit (internal) | PPP NDG" },
+      { title: "Menu source audit (internal) | O'Crêpe NDG" },
       { name: "robots", content: "noindex" },
-      { name: "description", content: "Internal reconciliation of the PPP NDG catalog." },
+      { name: "description", content: "Internal reconciliation of the O'Crêpe NDG catalog." },
       { property: "og:title", content: "Menu source audit (internal)" },
-      { property: "og:description", content: "Internal reconciliation of the PPP NDG catalog." },
+      {
+        property: "og:description",
+        content: "Internal reconciliation of the O'Crêpe NDG catalog.",
+      },
     ],
   }),
   component: MenuAuditPage,

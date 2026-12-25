@@ -1,5 +1,5 @@
 /**
- * Canonical customer-facing business record for this PPP website.
+ * Canonical customer-facing business record for this O'Crêpe website.
  *
  * Single source of truth: no component may hardcode the address, phone,
  * Google identity or social URLs. Values marked `null` are NOT confirmed and
@@ -32,96 +32,111 @@ export interface HoursConfig {
 
 const e164 = "+14509994999";
 
+const ADDRESS_LINE = "6284 Av. Somerled, Montréal, QC H3X 2B6";
+
 export const pppBusiness = {
-  brandName: "PPP Pizzeria Montreal",
+  brandName: "O'Crêpe",
   locationName: "Notre Dame de Grace",
   shortLocationName: "NDG",
-  displayName: "PPP Pizzeria Montreal (Notre Dame de Grace)",
+  displayName: "O'Crêpe (Notre Dame de Grace)",
   neighbourhood: "Notre-Dame-de-Grâce",
 
   address: {
-    line1: "6280 Av. Somerled",
+    line1: "6284 Av. Somerled",
     city: "Montréal",
     province: "QC",
     postalCode: "H3X 2B6",
     country: "Canada",
     get oneLine() {
-      return "6280 Av. Somerled, Montréal, QC H3X 2B6";
+      return ADDRESS_LINE;
     },
   },
 
   phone: {
-    display: "(450) 999-4999",
+    display: "450-999-4999",
     e164,
     href: `tel:${e164}`,
   },
 
+  /** Contact email (Matt's directive). */
+  email: "ocrepe.ca@gmail.com",
+
   /** Dedicated AI ordering line — null until provisioned. */
   aiOrderPhone: null as { display: string; e164: string; href: string } | null,
 
-  website: "https://pppmtl.com/",
+  website: "https://ocrepe.ca/",
 
+  /**
+   * O'Crêpe's Google Business Profile has not been confirmed yet (BLOCKERS.md): no place id, no listing URL. Directions
+   * and the map embed use the street address only. Nothing here comes from another brand's listing.
+   */
   google: {
-    fid: "0x4cc917b87ac80faf:0x548f0d6034204d6b",
-    ludocid: "6093103527698124139",
-    /** Canonical Google entity for this restaurant. */
-    listingUrl: "https://www.google.com/maps?cid=6093103527698124139",
-    reviewsUrl: "https://www.google.com/maps?cid=6093103527698124139",
+    fid: null as string | null,
+    ludocid: null as string | null,
+    listingUrl: null as string | null,
+    reviewsUrl: null as string | null,
     directionsUrl:
       "https://www.google.com/maps/dir/?api=1&destination=" +
-      encodeURIComponent("PPP Pizzeria Montreal, 6280 Av. Somerled, Montréal, QC H3X 2B6"),
+      encodeURIComponent(`O'Crêpe, ${ADDRESS_LINE}`),
     embedUrl:
       "https://www.google.com/maps?q=" +
-      encodeURIComponent("PPP Pizzeria Montreal, 6280 Av. Somerled, Montréal, QC H3X 2B6") +
+      encodeURIComponent(`O'Crêpe, ${ADDRESS_LINE}`) +
       "&output=embed",
   },
 
-  /** Owner-supplied listing snapshot. Sync from Google Business Profile later. */
+  /** No rating or review count is published until O'Crêpe's own Google listing is read. */
   googleProfile: {
-    rating: 4.0,
-    reviewCount: 21,
-    priceRange: "$10–20",
-    lastSyncedAt: "2026-08-09",
-  } satisfies GoogleProfileSnapshot,
+    rating: null,
+    reviewCount: null,
+    priceRange: null,
+    lastSyncedAt: null,
+  } as GoogleProfileSnapshot,
 
   hours: {
-    weekly: null,
+    weekly: {
+      monday: [{ opens: "11:00", closes: "23:00" }],
+      tuesday: [{ opens: "11:00", closes: "23:00" }],
+      wednesday: [{ opens: "11:00", closes: "23:00" }],
+      thursday: [{ opens: "11:00", closes: "23:00" }],
+      friday: [{ opens: "11:00", closes: "23:00" }],
+      saturday: [{ opens: "11:00", closes: "23:00" }],
+      sunday: [{ opens: "11:00", closes: "23:00" }],
+    },
     specialHours: null,
     holidayHours: null,
     temporaryClosure: null,
     currentStatusNote: null,
   } satisfies HoursConfig,
 
-  /** Confirmed by the Google listing. */
+  /** Services offered by the restaurant itself (no third-party listing claims). */
   serviceOptions: [
     { id: "pickup", en: "Pickup", fr: "Cueillette" },
     { id: "delivery", en: "Delivery", fr: "Livraison" },
-    { id: "live-music", en: "Live music", fr: "Musique live" },
-    { id: "sports", en: "Sports", fr: "Sports" },
-    { id: "wifi", en: "Wi-Fi", fr: "Wi-Fi" },
   ],
 
+  /** No O'Crêpe social account is confirmed yet (BLOCKERS.md); never reuse another brand's. */
   social: {
-    instagram: "https://www.instagram.com/ppp_pizzeria/",
-    facebook: "https://www.facebook.com/pppmtl.com1",
-    x: "https://x.com/pppmtlnord",
-    pinterest: "https://ca.pinterest.com/pppmtl",
+    instagram: null as string | null,
+    facebook: null as string | null,
+    x: null as string | null,
+    pinterest: null as string | null,
   },
 
-  /**
-   * Listed on Google but named for Montréal-Nord — kept as a legacy external
-   * link only. NOT the canonical NDG ordering menu.
-   */
-  legacyExternalMenuUrl: "https://linktr.ee/pppmontrealnord",
+  /** No legacy external menu for O'Crêpe. */
+  legacyExternalMenuUrl: null as string | null,
 } as const;
 
 /**
- * Only current PPP-brand profiles. Legacy Montréal-Nord directory records are
+ * Only current OCR-brand profiles. Legacy Montréal-Nord directory records are
  * deliberately excluded so NDG structured data stays unambiguous.
  */
 export const businessSameAs = [pppBusiness.website, ...currentBrandSameAs];
 
 /** Restaurant / LocalBusiness JSON-LD built only from confirmed fields. */
+export function brandEmailLink(subject: string) {
+  return `mailto:${pppBusiness.email}?subject=${encodeURIComponent(subject)}`;
+}
+
 export function businessJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -129,8 +144,9 @@ export function businessJsonLd() {
     name: pppBusiness.displayName,
     url: pppBusiness.website,
     telephone: pppBusiness.phone.e164,
+    email: pppBusiness.email,
     priceRange: pppBusiness.googleProfile.priceRange ?? undefined,
-    servesCuisine: ["Pizza", "Rotisserie Chicken", "Poutine"],
+    servesCuisine: ["Crêpes", "Waffles", "Desserts"],
     address: {
       "@type": "PostalAddress",
       streetAddress: pppBusiness.address.line1,
@@ -139,7 +155,7 @@ export function businessJsonLd() {
       postalCode: pppBusiness.address.postalCode,
       addressCountry: "CA",
     },
-    hasMap: pppBusiness.google.listingUrl,
+    hasMap: pppBusiness.google.listingUrl ?? undefined,
     sameAs: businessSameAs,
     aggregateRating:
       pppBusiness.googleProfile.rating && pppBusiness.googleProfile.reviewCount

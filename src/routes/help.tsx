@@ -17,46 +17,32 @@ import { OrderSheet } from "@/components/layout/order-sheet";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { usePPP } from "@/context/ppp-store";
-import { useBrand } from "@/context/brand";
-import { currentBrand } from "@/lib/brand/current";
 import { pppBusiness } from "@/config/business";
 import { orderingChannels } from "@/config/external-presence";
 import { factsForTopic, type KnowledgeTopic } from "@/knowledge";
 import { trackExternalOrder, trackSupportRouted } from "@/lib/analytics";
-import { backendEnabled } from "@/lib/customer/repositories";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/help")({
-  head: () => {
-    const isOcrepe = currentBrand().id === "ocrepe";
-    return {
-      meta: [
-        {
-          title: isOcrepe
-            ? "O'Crêpe Help Centre | Menu, Hours & Locations"
-            : "PPP Pizzeria Help Centre | Orders, Delivery & Locations",
-        },
-        {
-          name: "description",
-          content: isOcrepe
-            ? "Find answers about the O'Crêpe menu, hours and kitchens in NDG and Saint-Léonard."
-            : "Get help with a PPP Pizzeria order, delivery on Uber Eats, DoorDash or Skip, the menu, hours and locations.",
-        },
-        {
-          property: "og:title",
-          content: isOcrepe ? "O'Crêpe Help Centre" : "PPP Pizzeria Help Centre",
-        },
-        {
-          property: "og:description",
-          content: "Find help with orders, deliveries and restaurant questions.",
-        },
-        { property: "og:type", content: "website" },
-        { property: "og:url", content: canonicalUrl("/help") },
-        { name: "twitter:card", content: "summary" },
-      ],
-      links: [{ rel: "canonical", href: canonicalUrl("/help") }],
-    };
-  },
+  head: () => ({
+    meta: [
+      { title: "O'Crêpe Help Centre | Orders, Delivery & Account" },
+      {
+        name: "description",
+        content:
+          "Get help with a O'Crêpe order, delivery on Uber Eats, DoorDash or Skip, your O'Crêpe account, and questions about the menu, hours and locations.",
+      },
+      { property: "og:title", content: "O'Crêpe Help Centre" },
+      {
+        property: "og:description",
+        content: "Order help, delivery help, account help and restaurant questions, in one place.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: canonicalUrl("/help") },
+      { name: "twitter:card", content: "summary" },
+    ],
+    links: [{ rel: "canonical", href: canonicalUrl("/help") }],
+  }),
   component: HelpPage,
 });
 
@@ -64,7 +50,6 @@ type Branch = "order" | "account" | "restaurant" | "delivery";
 
 function HelpPage() {
   const { t, tr } = usePPP();
-  const isOcrepe = useBrand().id === "ocrepe";
   const [branch, setBranch] = useState<Branch | null>(null);
 
   const topics: Array<{ id: Branch; icon: typeof ShoppingBag; title: string; body: string }> = [
@@ -100,12 +85,10 @@ function HelpPage() {
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <section className="border border-border bg-primary p-6 sm:p-10">
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-primary-foreground">
-            {isOcrepe ? "O'Crêpe" : "PPP"} {pppBusiness.shortLocationName}
+            O'Crêpe {pppBusiness.shortLocationName}
           </p>
           <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] text-primary-foreground sm:text-7xl">
-            {isOcrepe
-              ? t("O'Crêpe Help centre", "Centre d'aide O'Crêpe", "Centro de ayuda O'Crêpe")
-              : tr("help.title")}
+            {tr("help.title")}
           </h1>
           <p className="mt-3 max-w-xl text-sm text-primary-foreground">{tr("help.subtitle")}</p>
           <a
@@ -124,42 +107,22 @@ function HelpPage() {
               {tr("help.pickTopic")}
             </h2>
             <div className="mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-              {topics.map((topic) =>
-                topic.id === "account" && !backendEnabled ? (
-                  <Link
-                    key={topic.id}
-                    to="/order"
-                    className="lift-btn border border-border bg-card p-5 text-left focus-ppp"
-                  >
-                    <ShoppingBag aria-hidden="true" className="h-5 w-5 text-primary" />
-                    <h3 className="mt-3 font-display text-2xl uppercase leading-none">
-                      {t("Order as a guest", "Commander sans compte", "Pedir sin cuenta")}
-                    </h3>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      {t(
-                        "Browse the menu and build your order without signing in.",
-                        "Consultez le menu et préparez votre commande sans vous connecter.",
-                        "Consulta el menú y prepara tu pedido sin iniciar sesión.",
-                      )}
-                    </p>
-                  </Link>
-                ) : (
-                  <button
-                    key={topic.id}
-                    onClick={() => {
-                      setBranch(topic.id);
-                      trackSupportRouted("general");
-                    }}
-                    className="lift-btn border border-border bg-card p-5 text-left focus-ppp"
-                  >
-                    <topic.icon className="h-5 w-5 text-primary" />
-                    <h3 className="mt-3 font-display text-2xl uppercase leading-none">
-                      {topic.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-muted-foreground">{topic.body}</p>
-                  </button>
-                ),
-              )}
+              {topics.map((topic) => (
+                <button
+                  key={topic.id}
+                  onClick={() => {
+                    setBranch(topic.id);
+                    trackSupportRouted("general");
+                  }}
+                  className="lift-btn border border-border bg-card p-5 text-left focus-ppp"
+                >
+                  <topic.icon className="h-5 w-5 text-primary" />
+                  <h3 className="mt-3 font-display text-2xl uppercase leading-none">
+                    {topic.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{topic.body}</p>
+                </button>
+              ))}
             </div>
           </>
         ) : (
@@ -208,7 +171,7 @@ function HelpPage() {
               </>
             )}
 
-            {branch === "account" && backendEnabled && (
+            {branch === "account" && (
               <>
                 <h2 className="mt-4 font-display text-4xl uppercase leading-none">
                   {tr("help.accountHelp")}
@@ -219,7 +182,7 @@ function HelpPage() {
                     to="/account"
                     className="press-tap bg-primary px-6 py-3.5 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
                   >
-                    {t("Open My PPP", "Ouvrir Mon PPP", "Abrir Mi PPP")}
+                    {t("Open My O'Crêpe", "Ouvrir Mon O'Crêpe", "Abrir Mi O'Crêpe")}
                   </Link>
                   <Link
                     to="/account/forgot-password"
@@ -236,26 +199,8 @@ function HelpPage() {
                 <h2 className="mt-4 font-display text-4xl uppercase leading-none">
                   {tr("help.restaurantQuestions")}
                 </h2>
-                {isOcrepe && (
-                  <ul className="mt-3 grid gap-2">
-                    <li className="border border-border p-4 text-sm text-muted-foreground">
-                      {t(
-                        "The O'Crêpe menu includes crêpes, waffles, cakes, cheesecake and cold beverages.",
-                        "Le menu O'Crêpe comprend crêpes, gaufres, gâteaux, cheesecake et breuvages froids.",
-                        "El menú de O'Crêpe incluye crepes, gofres, pasteles, cheesecake y bebidas frías.",
-                      )}
-                    </li>
-                    <li className="border border-border p-4 text-sm text-muted-foreground">
-                      {t(
-                        "The Notre-Dame-de-Grâce and Saint-Léonard kitchens are open every day from 11 a.m. to 11 p.m.",
-                        "Les cuisines de Notre-Dame-de-Grâce et de Saint-Léonard sont ouvertes tous les jours de 11 h à 23 h.",
-                        "Las cocinas de Notre-Dame-de-Grâce y Saint-Léonard abren todos los días de 11:00 a 23:00.",
-                      )}
-                    </li>
-                  </ul>
-                )}
-                <KnowledgeList topic="menu" omit={isOcrepe ? "menu-source" : undefined} />
-                {!isOcrepe && <KnowledgeList topic="locations" />}
+                <KnowledgeList topic="menu" />
+                <KnowledgeList topic="locations" />
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Link
                     to="/menu"
@@ -264,30 +209,18 @@ function HelpPage() {
                     {tr("navigation.fullMenu")}
                   </Link>
                   <Link
-                    to={isOcrepe ? "/contact" : "/locations"}
+                    to="/locations"
                     className="press-tap inline-flex items-center gap-2 border border-border px-6 py-3.5 font-display text-xl uppercase leading-none focus-ppp"
                   >
                     <MapPin className="h-4 w-4 text-primary" />
-                    {isOcrepe
-                      ? t(
-                          "Hours and directions",
-                          "Horaires et itinéraires",
-                          "Horario y cómo llegar",
-                        )
-                      : tr("navigation.locations")}
+                    {tr("navigation.locations")}
                   </Link>
                 </div>
               </>
             )}
 
             <p className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground">
-              {isOcrepe
-                ? t(
-                    "Still stuck? Call O'Crêpe and a person will help.",
-                    "Toujours bloqué? Appelez O'Crêpe et une personne vous aidera.",
-                    "¿Sigues sin solución? Llama a O'Crêpe y una persona te ayuda.",
-                  )
-                : tr("help.stillStuck")}{" "}
+              {tr("help.stillStuck")}{" "}
               <a href={pppBusiness.phone.href} className="text-accent underline focus-ppp">
                 {pppBusiness.phone.display}
               </a>
@@ -328,9 +261,9 @@ function HelpPage() {
 }
 
 /** Renders truthful knowledge-base statements in the customer's language. */
-function KnowledgeList({ topic, omit }: { topic: KnowledgeTopic; omit?: string | undefined }) {
+function KnowledgeList({ topic }: { topic: KnowledgeTopic }) {
   const { lang } = usePPP();
-  const facts = factsForTopic(topic).filter((fact) => fact.id !== omit);
+  const facts = factsForTopic(topic);
   return (
     <ul className="mt-3 grid gap-2">
       {facts.map((f) => (

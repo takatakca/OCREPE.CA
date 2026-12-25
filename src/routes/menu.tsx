@@ -11,63 +11,50 @@ import { CartPanel } from "@/components/order/cart-panel";
 import { ItemSheet } from "@/components/order/item-sheet";
 import { MenuRail } from "@/components/menu/menu-rail";
 import { ProductCard } from "@/components/menu/product-card";
-import { usePPP } from "@/context/ppp-store";
+import { PPPPageLanguage, usePPP } from "@/context/ppp-store";
 import { menuRepository } from "@/lib/menu-repository";
 import { localizedName } from "@/lib/search";
 import type { MenuItem } from "@/data/menu";
 import { canonicalUrl } from "@/config/site";
-import { brandDishIds } from "@/config/brands";
-import { NDG_LOCATION_ID } from "@/config/locations";
-import { useBrand } from "@/context/brand";
-import { currentBrand } from "@/lib/brand/current";
 
 export const Route = createFileRoute("/menu")({
-  head: () => {
-    const isOcrepe = currentBrand().id === "ocrepe";
-    const title = isOcrepe
-      ? "O'Crêpe Menu | Crêpes, Waffles and Cakes in Montréal"
-      : "Full Menu — PPP Pizzeria NDG | Chicken, Pizza, Poutine";
-    const description = isOcrepe
-      ? "Browse the published O'Crêpe menu for Notre-Dame-de-Grâce, with crêpes, waffles, cakes and cold beverages."
-      : "Browse every PPP Pizzeria NDG category in one clean grid: fried chicken, trios, pizza, subs, poutine, pita plates, mexicain, desserts and drinks.";
-    const socialTitle = isOcrepe ? "O'Crêpe Menu | Montréal" : "Full Menu — PPP Pizzeria NDG";
-
-    return {
-      meta: [
-        { title },
-        {
-          name: "description",
-          content: description,
-        },
-        { property: "og:title", content: socialTitle },
-        {
-          property: "og:description",
-          content: "One grid per category. Every product, every option, ready to order.",
-        },
-        { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-      links: [{ rel: "canonical", href: canonicalUrl("/menu") }],
-    };
-  },
-  component: MenuPage,
+  head: () => ({
+    meta: [
+      { title: "O'Crêpe Menu | Crêpes, Waffles and Cakes in Montréal" },
+      {
+        name: "description",
+        content:
+          "Browse the published O'Crêpe menu for Notre-Dame-de-Grâce, with crêpes, waffles, cakes and cold beverages.",
+      },
+      { property: "og:title", content: "O'Crêpe Menu | Montréal" },
+      {
+        property: "og:description",
+        content: "See the desserts, drinks, prices and options on the Notre-Dame-de-Grâce menu.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: canonicalUrl("/menu") },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "canonical", href: canonicalUrl("/menu") },
+      { rel: "alternate", hrefLang: "fr-CA", href: canonicalUrl("/menu-fr") },
+      { rel: "alternate", hrefLang: "en-CA", href: canonicalUrl("/menu") },
+      { rel: "alternate", hrefLang: "x-default", href: canonicalUrl("/menu-fr") },
+    ],
+  }),
+  component: () => (
+    <PPPPageLanguage language="en">
+      <MenuPage />
+    </PPPPageLanguage>
+  ),
 });
 
-function MenuPage() {
+export function MenuPage() {
   const { lang, locationId, t, openSearch } = usePPP();
-  const brand = useBrand();
-  const isOcrepe = brand.id === "ocrepe";
-  const catalogueLocation = isOcrepe ? NDG_LOCATION_ID : locationId;
-  const approvedIds = isOcrepe ? new Set(brandDishIds(brand)) : null;
-  const catalogueItems = menuRepository
-    .getItems(catalogueLocation)
-    .filter((item) => !approvedIds || (item.cloverItemId && approvedIds.has(item.cloverItemId)));
-  const categories = menuRepository
-    .getCategories(catalogueLocation)
-    .filter((category) => catalogueItems.some((item) => item.categoryId === category.id));
-  const popular = isOcrepe ? [] : menuRepository.getPopularItems(catalogueLocation, 14);
+  const categories = menuRepository.getCategories(locationId);
+  const popular = menuRepository.getPopularItems(locationId, 14);
   const [active, setActive] = useState<MenuItem | null>(null);
-  const [activeCat, setActiveCat] = useState(isOcrepe ? (categories[0]?.id ?? "") : "most-ordered");
+  const [activeCat, setActiveCat] = useState("most-ordered");
   const navRef = useRef<HTMLDivElement>(null);
 
   // Keep one active chip in sync with the actual page, not with each
@@ -135,7 +122,7 @@ function MenuPage() {
     });
   };
 
-  const total = catalogueItems.length;
+  const total = menuRepository.getItems(locationId).length;
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
@@ -147,21 +134,18 @@ function MenuPage() {
               {t(
                 `${categories.length} categories · ${total} products`,
                 `${categories.length} catégories · ${total} produits`,
-                `${categories.length} categorías · ${total} productos`,
               )}
             </p>
             <div className="mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
               <h1 className="min-w-0 font-display text-3xl uppercase leading-none sm:text-6xl">
-                {isOcrepe
-                  ? t("O'Crêpe NDG menu", "Menu O'Crêpe NDG", "Menú de O'Crêpe NDG")
-                  : t("The full PPP menu", "Le menu PPP complet", "El menú completo de PPP")}
+                {t("O'Crêpe NDG menu", "Menu O'Crêpe NDG", "Menú de O'Crêpe NDG")}
               </h1>
               <button
                 onClick={() => openSearch()}
                 className="press-tap inline-flex shrink-0 items-center gap-2 border border-border px-3 py-2 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-muted-foreground hover:border-primary hover:text-foreground focus-ppp"
               >
                 <Search className="h-3.5 w-3.5" />
-                {t("Search", "Rechercher", "Buscar")}
+                {t("Search", "Rechercher")}
               </button>
             </div>
           </div>
@@ -174,13 +158,8 @@ function MenuPage() {
           className="no-scrollbar sticky top-14 z-40 flex gap-1.5 overflow-x-auto border-t border-border bg-background/95 px-3 py-2 backdrop-blur-xl sm:px-6 lg:top-24"
         >
           {[
-            ...(!isOcrepe
-              ? [
-                  {
-                    id: "most-ordered",
-                    label: t("Most ordered", "Plus commandés", "Los más pedidos"),
-                  },
-                ]
+            ...(popular.length > 0
+              ? [{ id: "most-ordered", label: t("Most ordered", "Plus commandés") }]
               : []),
             ...categories.map((c) => ({ id: c.id, label: localizedName(c, lang) })),
           ].map((c) => (
@@ -204,25 +183,17 @@ function MenuPage() {
         </div>
 
         <div data-rail-root>
-          {!isOcrepe && (
+          {popular.length > 0 ? (
             <MenuRail
               id="most-ordered"
               kicker={
                 <>
                   <Flame className="h-3.5 w-3.5" />
-                  {t(
-                    "Ordered again and again",
-                    "Commandé encore et encore",
-                    "Los favoritos de nuestros clientes",
-                  )}
+                  {t("Ordered again and again", "Commandé encore et encore")}
                 </>
               }
-              title={t("Most ordered", "Les plus commandés", "Los más pedidos")}
-              count={t(
-                `${popular.length} products`,
-                `${popular.length} produits`,
-                `${popular.length} productos`,
-              )}
+              title={t("Most ordered", "Les plus commandés")}
+              count={t(`${popular.length} products`, `${popular.length} produits`)}
             >
               {popular.map((item, i) => (
                 <ProductCard
@@ -230,14 +201,14 @@ function MenuPage() {
                   item={item}
                   index={i}
                   onOpen={setActive}
-                  badge={t("Popular", "Populaire", "Popular")}
+                  badge={t("Popular", "Populaire")}
                 />
               ))}
             </MenuRail>
-          )}
+          ) : null}
 
-          {categories.map((c) => {
-            const items = catalogueItems.filter((item) => item.categoryId === c.id);
+          {categories.map((c, categoryIndex) => {
+            const items = menuRepository.getItemsInCategory(c.id, locationId);
             if (items.length === 0) return null;
             return (
               <section key={c.id} id={c.id} className="scroll-mt-28 py-3 sm:py-4">
@@ -246,16 +217,19 @@ function MenuPage() {
                     {localizedName(c, lang)}
                   </h2>
                   <span className="hidden text-[0.6rem] font-bold uppercase tracking-[0.25em] text-muted-foreground sm:inline">
-                    {t(
-                      `${items.length} products`,
-                      `${items.length} produits`,
-                      `${items.length} productos`,
-                    )}
+                    {t(`${items.length} products`, `${items.length} produits`)}
                   </span>
                 </div>
                 <ul className="mx-auto mt-2 grid max-w-[110rem] grid-cols-2 gap-2 px-3 pb-2 pt-1 sm:grid-cols-3 sm:px-6 lg:grid-cols-4 xl:grid-cols-5">
                   {items.map((item, i) => (
-                    <ProductCard key={item.id} item={item} index={i} onOpen={setActive} fluid />
+                    <ProductCard
+                      key={item.id}
+                      item={item}
+                      index={i}
+                      priority={categoryIndex === 0 && i < 2}
+                      onOpen={setActive}
+                      fluid
+                    />
                   ))}
                 </ul>
               </section>

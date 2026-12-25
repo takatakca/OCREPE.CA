@@ -15,16 +15,15 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/offers")({
   head: () => ({
     meta: [
-      { title: "Offers & Deals | PPP Pizzeria NDG Montréal" },
+      { title: "Offers | O'Crêpe Montréal" },
       {
         name: "description",
-        content:
-          "Every current PPP NDG discount in one place — reduced fried chicken combos, pizza promos and more, for pickup or delivery from 6280 Av. Somerled.",
+        content: "Check the O'Crêpe menu for current offers at the selected Montréal location.",
       },
-      { property: "og:title", content: "Offers & Deals | PPP Pizzeria NDG" },
+      { property: "og:title", content: "Offers | O'Crêpe Montréal" },
       {
         property: "og:description",
-        content: "All current PPP Notre-Dame-de-Grâce discounts, straight from the menu.",
+        content: "Current discounts for the selected O'Crêpe location.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/offers") },
@@ -51,8 +50,8 @@ function OffersPage() {
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
-            "Every price below is a real reduction published on our Notre-Dame-de-Grâce menu.",
-            "Chaque prix ci-dessous est une réduction réelle publiée sur notre menu de Notre-Dame-de-Grâce.",
+            "Current menu offers for your selected location.",
+            "Offres du menu pour la succursale sélectionnée.",
           )}
         </p>
 

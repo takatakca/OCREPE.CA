@@ -3,17 +3,17 @@ import { Mic, MicOff, Search, X, Loader2, ArrowRight } from "lucide-react";
 import { MenuImage } from "@/components/menu/menu-item-image";
 import { usePPP } from "@/context/ppp-store";
 import { useVoiceSearch } from "@/hooks/use-voice-search";
-import { categories } from "@/data/menu";
+import { publicCategories as categories } from "@/data/menu";
 import { highlightParts, localizedDescription, localizedName, searchMenu } from "@/lib/search";
 import { track } from "@/lib/analytics";
 
 const CRAVINGS: Array<{ en: string; fr: string }> = [
-  { en: "poutine", fr: "poutine" },
-  { en: "chicken", fr: "poulet" },
-  { en: "pizza", fr: "pizza" },
-  { en: "burger", fr: "burger" },
-  { en: "shawarma", fr: "shawarma" },
-  { en: "combo under $16", fr: "combo à moins de 16 $" },
+  { en: "crêpe", fr: "crêpe" },
+  { en: "waffle", fr: "gaufre" },
+  { en: "cake", fr: "gâteau" },
+  { en: "cheesecake", fr: "cheesecake" },
+  { en: "slush", fr: "slush" },
+  { en: "drinks", fr: "breuvages" },
 ];
 
 function Highlighted({ label, terms }: { label: string; terms: string[] }) {
@@ -262,8 +262,8 @@ export function SearchOverlay() {
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
                 {t(
-                  "Try a food word like poutine, taouk or pizza.",
-                  "Essayez un mot comme poutine, taouk ou pizza.",
+                  "Try a food word like crêpe, waffle or Nutella.",
+                  "Essayez un mot comme crêpe, gaufre ou Nutella.",
                 )}
               </p>
             </div>

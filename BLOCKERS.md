@@ -1,5 +1,3 @@
-> **PR #5** — [Historique et écarts C-1 à C-8 du clone](docs/BLOCKERS-PR-5.md). Les constats ci-dessous proviennent de main au commit 3f32cba3.
-
 # BLOCKERS — O'Crêpe (ocrepe.ca)
 
 ## Reprise du 10 décembre 2026 à 17 h 34 HNE

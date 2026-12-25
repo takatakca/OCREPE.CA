@@ -5,8 +5,8 @@
  *     CLOVER_API_TOKEN=… CLOVER_MERCHANT_ID=… [CLOVER_ENV=sandbox] npm run clover:snapshot -- --api
  *   From a Clover export kept OUTSIDE this repository (clover-items.json + clover-modifiers.json, prices in $):
  *     npm run clover:snapshot -- --export <clover-items.json> <clover-modifiers.json>
- *   From the deployed site's live menu, no Clover token needed (the menu checkout prices with):
- *     npm run clover:snapshot -- --url https://pppmtl.com/api/public/clover-menu
+ *   The public O'Crêpe endpoint contains only this brand's dishes. Do not use a public storefront
+ *   response as a replacement for the complete inventory. Use --api or the merchant export.
  *     A mapped item Clover no longer sells is kept, unavailable, so its site slot shows as sold out until it is
  *     remapped in src/config/clover-item-map.ts.
  *

@@ -1,7 +1,7 @@
 import {
-  categories as staticCategories,
+  publicCategories as staticCategories,
   locations as staticLocations,
-  menuItems as staticItems,
+  publicMenuItems as staticItems,
   offers as staticOffers,
   type Lang,
   type Location,
@@ -88,26 +88,29 @@ export const staticMenuRepository: MenuRepository = {
   getItems: (locationId) => availableItems(locationId),
   getItemsInCategory: (categoryId, locationId) =>
     availableItems(locationId).filter((i) => i.categoryId === categoryId),
+  // This lookup is also used by server checkout, deep links and saved carts.
+  // A Clover inventory record alone never authorizes a sale for this brand.
   getItem: (itemId) => staticItems.find((i) => i.id === itemId) ?? null,
   getModifierGroups: (itemId) => staticItems.find((i) => i.id === itemId)?.modifierGroups ?? [],
-  getCollections: () => [
-    {
-      id: "most-ordered",
-      labelEn: "Most ordered",
-      labelFr: "Les plus commandés",
-      itemIds: mostOrderedItemIds,
-    },
-    ...(featuredItemIds.length > 0
-      ? [
-          {
-            id: "featured",
-            labelEn: "Featured",
-            labelFr: "En vedette",
-            itemIds: featuredItemIds,
-          },
-        ]
-      : []),
-  ],
+  getCollections: () =>
+    [
+      {
+        id: "most-ordered",
+        labelEn: "Most ordered",
+        labelFr: "Les plus commandés",
+        itemIds: mostOrderedItemIds.filter((id) => staticItems.some((i) => i.id === id)),
+      },
+      ...(featuredItemIds.length > 0
+        ? [
+            {
+              id: "featured",
+              labelEn: "Featured",
+              labelFr: "En vedette",
+              itemIds: featuredItemIds.filter((id) => staticItems.some((i) => i.id === id)),
+            },
+          ]
+        : []),
+    ].filter((collection) => collection.itemIds.length > 0),
   getPopularItems: (locationId, limit = 8) => {
     const available = availableItems(locationId);
     return mostOrderedItemIds

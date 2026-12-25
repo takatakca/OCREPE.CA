@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { locations, type Lang, type OrderMode } from "@/data/menu";
-import { NDG_LOCATION_ID, locationById, restaurantLocations } from "@/config/locations";
+import { canOrder, NDG_LOCATION_ID, locationById, restaurantLocations } from "@/config/locations";
 import { track } from "@/lib/analytics";
 import {
   canAddCartLine,
@@ -129,10 +129,10 @@ const defaults: Persisted = {
 const PPPContext = createContext<Store | null>(null);
 
 export function PPPProvider({ children }: { children: ReactNode }) {
-  // Franchise domains start in French (Québec); PPP keeps English. A saved choice still wins.
+  // Franchise domains start in French (Québec); O'Crêpe keeps English. A saved choice still wins.
   const brand = useBrand();
   const [state, setState] = useState<Persisted>(() =>
-    brand.id === "ppp" ? defaults : { ...defaults, lang: "fr" },
+    brand.id === "ocrepe" ? defaults : { ...defaults, lang: "fr" },
   );
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchSeed, setSearchSeed] = useState("");
@@ -153,16 +153,14 @@ export function PPPProvider({ children }: { children: ReactNode }) {
         if (stored.preferredLanguage && !isLang(stored.preferredLanguage)) {
           delete stored.preferredLanguage;
         }
-        // Drop stale location ids from earlier location records.
-        if (stored.locationId && !locations.some((l) => l.id === stored.locationId)) {
-          stored.locationId = defaults.locationId;
-        }
-        if (
-          stored.selectedLocationId &&
-          !restaurantLocations.some((l) => l.id === stored.selectedLocationId)
-        ) {
-          stored.selectedLocationId = defaults.selectedLocationId;
-        }
+        // A saved storefront must never identify a different kitchen from the cart.
+        const savedLocation = stored.locationId && locationById(stored.locationId);
+        const validLocation =
+          savedLocation &&
+          canOrder(savedLocation) &&
+          locations.some((l) => l.id === savedLocation.id);
+        stored.locationId = validLocation ? savedLocation.id : defaults.locationId;
+        stored.selectedLocationId = stored.locationId ?? defaults.selectedLocationId;
         // Always reconcile historical localStorage against today's Clover-backed catalog.
         // Tell the guest when obsolete items/options/prices changed instead of hiding it.
         if (stored.cart !== undefined) {
@@ -201,19 +199,19 @@ export function PPPProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<Store>(() => {
+    const selectLocation = (id: string | null) => {
+      const loc = id && locationById(id);
+      if (!loc || !canOrder(loc) || !locations.some((l) => l.id === loc.id)) return;
+      track("location_selected", { locationId: loc.id });
+      persist({ ...state, locationId: loc.id, selectedLocationId: loc.id });
+    };
     return {
       ...state,
       setLang: (lang) => persist({ ...state, lang, preferredLanguage: lang }),
       setPreferredLanguage: (lang) => persist({ ...state, lang, preferredLanguage: lang }),
-      tr: (key) => translate(state.lang, key),
-      setLocationId: (locationId) => {
-        track("location_selected", { locationId });
-        persist({ ...state, locationId });
-      },
-      setSelectedLocationId: (selectedLocationId) => {
-        track("location_selected", { locationId: selectedLocationId });
-        persist({ ...state, selectedLocationId });
-      },
+      ...displayTranslations(state.lang),
+      setLocationId: selectLocation,
+      setSelectedLocationId: selectLocation,
       setMode: (mode) => {
         track("order_mode_selected", { mode });
         persist({ ...state, mode });
@@ -278,11 +276,6 @@ export function PPPProvider({ children }: { children: ReactNode }) {
       orderSheetOpen,
       openOrderSheet: () => setOrderSheetOpen(true),
       closeOrderSheet: () => setOrderSheetOpen(false),
-      t: (en, fr, es) => {
-        if (state.lang === "fr") return fr;
-        if (state.lang === "es") return es && es.length > 0 ? es : en;
-        return en;
-      },
       addFavourite: (itemId) => {
         if (state.favourites.includes(itemId)) return;
         track("favourite_added", { itemId });
@@ -376,6 +369,27 @@ export function usePPP() {
   const ctx = useContext(PPPContext);
   if (!ctx) throw new Error("usePPP must be used inside PPPProvider");
   return ctx;
+}
+
+/** A page can localize its presentation while keeping the user's session provider. */
+export function PPPPageLanguage({ language, children }: { language: Lang; children: ReactNode }) {
+  const store = usePPP();
+  const value = useMemo<Store>(
+    () => ({ ...store, lang: language, ...displayTranslations(language) }),
+    [store, language],
+  );
+  return <PPPContext.Provider value={value}>{children}</PPPContext.Provider>;
+}
+
+function displayTranslations(lang: Lang): Pick<Store, "t" | "tr"> {
+  return {
+    t: (en, fr, es) => {
+      if (lang === "fr") return fr;
+      if (lang === "es") return es && es.length > 0 ? es : en;
+      return en;
+    },
+    tr: (key) => translate(lang, key),
+  };
 }
 
 export function useSelectedLocation() {

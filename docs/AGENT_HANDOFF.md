@@ -1,5 +1,3 @@
-> **PR #5 — [Consulter la relève du clone et le suivi du catalogue mobile](AGENT_HANDOFF-PR-5.md).** Le journal ci-dessous est celui de main au commit 3f32cba3. Ses constats sont historiques.
-
 # AGENT_HANDOFF — O'Crêpe (ocrepe.ca)
 
 Dernière mise à jour : 2026-12-14 15:02 HNE — Claude (Opus). Lire d'abord l'addendum du 14 décembre en bas : le site en ligne vient de takatakca/BMBD.CA, pas de ce dépôt.
@@ -159,3 +157,10 @@ Prochaine action exacte : Matt décide du sort de la PR #3 (la fermer au profit 
 — Taktak (Claude)
 
 **Horodatage corrigé (reprise du 2026-12-16, vers 04 h 30 HNE).** La première version de cet addendum (commit `655018d`, poussé le 2026-12-15 à 23 h 31 HNE) portait l’heure 23 h 58 et une mesure à 23 h 45, en avance sur l’horloge; les heures ci-dessus (23 h 31, et mesure en ligne vers 23 h 28) sont les réelles. Aucun code touché par cette correction.
+
+## Addendum 2026-12-25 — Claude C6 (Taktak), PR #5
+
+- Union de `main` `ab0eefa88f74e83965d24339868d576f67069635` dans `clone-pppmtl-2026-12-14` : code commun = `main`. Ajouts seulement : notes `docs/` et annuaire 72 centres (importé par aucune route).
+- Ancienne tête conservée dans l'historique : `9b23246a784f5e26ef028a71f77ae83d58ac208f`. Non reporté dans l'arbre : filtre `/menu` à 10 plats, contrôles de reçu et de disponibilité par lieu, gardes `production-readiness`, images et textes PPP, `legacy-2026-12-14/`.
+- **HOLD maintenu** (commentaire de PR du 2026-12-23) : ni fusion ni déploiement. `ocrepe.ca` n'a pas pu être lu le 2026-12-25 (connexion coupée), SHA en ligne non vérifié.
+- Décision requise de Pierre : lever ou non le HOLD ; porter ou non le filtre `/menu` (changement visuel).

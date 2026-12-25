@@ -1,8 +1,6 @@
 import { createHmac, generateKeyPairSync, randomBytes } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { menuItems } from "@/data/menu";
 import { resetCloverCachesForTests } from "@/lib/integration/providers/clover/api.server";
-import { defaultSelections, toggleChoice } from "@/lib/modifiers";
 import { resetIdempotencyForTests } from "@/lib/orders/idempotency";
 import { createOrder, submitOrder } from "@/lib/orders/order-service";
 import { getOrder, resetOrderStoreForTests } from "@/lib/orders/order-store.server";
@@ -26,18 +24,10 @@ const pem = () =>
 const bmoKeys = pem(); // BMO's pair: we encrypt requests with its public half
 const ourKeys = pem(); // ours: BMO encrypts answers and pushes with our public half
 
-const PITA = "pita-wrap-mixte-shish-taouk-shawarma";
-function pitaCombo() {
-  const groups = menuItems.find((i) => i.id === PITA)!.modifierGroups!;
-  const group = (label: RegExp) => groups.find((g) => label.test(g.labelFr))!;
-  const pick = (label: RegExp, choice: RegExp) =>
-    group(label).choices.find((c) => choice.test(c.labelFr))!.id;
-  let s = defaultSelections(groups);
-  s = toggleChoice(s, group(/^Choix pita/), pick(/^Choix pita/, /^pita$/i));
-  s = toggleChoice(s, group(/^Sauce incluse/), pick(/^Sauce incluse/, /ail/i));
-  s = toggleChoice(s, group(/^Trio/), pick(/^Trio/, /^petite frite \+ pepsi$/i));
-  return s;
-}
+const crepeOptions = {
+  YY8JDRMXJ8M0R: "coulis-chocolat",
+  "78K7EG5T4BDXC": "extra-coulis-chocolat",
+};
 
 const ADMIN_SIGNING = "s".repeat(40);
 function adminCookie(): string {
@@ -190,13 +180,13 @@ describe("Interac through BMO Instant Payments (request money)", () => {
 
   async function connectBmo() {
     const start = startBmoConnect(
-      new Request("https://pppmtl.com/auth/bmo/connect", { headers: { cookie: adminCookie() } }),
+      new Request("https://ocrepe.ca/auth/bmo/connect", { headers: { cookie: adminCookie() } }),
     );
     const location = new URL(start.headers.get("location")!);
     const flow = start.headers.get("set-cookie")!.split(";")[0]!;
     const back = await finishBmoConnect(
       new Request(
-        `https://pppmtl.com/auth/bmo/callback?code=CODE1&state=${location.searchParams.get("state")}`,
+        `https://ocrepe.ca/auth/bmo/callback?code=CODE1&state=${location.searchParams.get("state")}`,
         {
           headers: { cookie: flow },
         },
@@ -209,7 +199,7 @@ describe("Interac through BMO Instant Payments (request money)", () => {
     const made = createOrder({
       locationId: "loc-ndg-somerled",
       orderType: "PICKUP",
-      lines: [{ itemId: PITA, quantity: 2, notes: "", selections: pitaCombo() }],
+      lines: [{ itemId: "crepe", quantity: 2, notes: "", selections: { ...crepeOptions } }],
       customer: {
         customerId: null,
         takatakCustomerId: null,
@@ -236,7 +226,7 @@ describe("Interac through BMO Instant Payments (request money)", () => {
       keyId: "ppp-key",
     });
     return handleBmoPush(
-      new Request("https://pppmtl.com/api/public/webhooks/bmo", {
+      new Request("https://ocrepe.ca/api/public/webhooks/bmo", {
         method: "POST",
         headers: {
           "x-api-key": secret,
@@ -249,21 +239,21 @@ describe("Interac through BMO Instant Payments (request money)", () => {
   }
 
   it("Connect BMO needs an admin session and a matching state, then keeps the tokens", async () => {
-    const anonymous = startBmoConnect(new Request("https://pppmtl.com/auth/bmo/connect"));
+    const anonymous = startBmoConnect(new Request("https://ocrepe.ca/auth/bmo/connect"));
     expect(anonymous.headers.get("location")).toBe("/admin/sign-in?next=/admin/interac");
     const start = startBmoConnect(
-      new Request("https://pppmtl.com/auth/bmo/connect", { headers: { cookie: adminCookie() } }),
+      new Request("https://ocrepe.ca/auth/bmo/connect", { headers: { cookie: adminCookie() } }),
     );
     const to = new URL(start.headers.get("location")!);
     expect(to.origin + to.pathname).toBe(
       "https://open-api.bmofg.com/open-banking/commercial-sb/oauth20/authorize",
     );
     expect(to.searchParams.get("client_id")).toBe("bmo-client");
-    expect(to.searchParams.get("redirect_uri")).toBe("https://pppmtl.com/auth/bmo/callback");
+    expect(to.searchParams.get("redirect_uri")).toBe("https://ocrepe.ca/auth/bmo/callback");
     expect(to.searchParams.get("scope")).toContain("bmo.tppinterac.payment-initiation.create");
     const flow = start.headers.get("set-cookie")!.split(";")[0]!;
     const wrong = await finishBmoConnect(
-      new Request("https://pppmtl.com/auth/bmo/callback?code=C&state=forged", {
+      new Request("https://ocrepe.ca/auth/bmo/callback?code=C&state=forged", {
         headers: { cookie: flow },
       }),
     );

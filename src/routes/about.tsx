@@ -7,28 +7,22 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { Reveal, usePointerDepth } from "@/components/motion/reveal";
-import { usePPP } from "@/context/ppp-store";
-import storefront from "@/assets/storefront-night.jpg";
-import crew from "@/assets/team-crew.jpg";
-import foodPizza from "@/assets/food-pizza.jpg";
-import foodChicken from "@/assets/food-chicken.jpg";
-import foodPoutine from "@/assets/food-poutine.jpg";
-import foodPita from "@/assets/food-pita.jpg";
-import foodDessert from "@/assets/food-dessert.jpg";
+import { PPPPageLanguage, usePPP } from "@/context/ppp-store";
+import storefront from "@/assets/ocrepe-gaufre.webp";
+import crew from "@/assets/ocrepe-gaufre.webp";
+import foodPizza from "@/assets/ocrepe-crepe.webp";
+import foodChicken from "@/assets/ocrepe-gaufre.webp";
+import foodPoutine from "@/assets/ocrepe-crepe.webp";
+import foodPita from "@/assets/ocrepe-gaufre.webp";
+import foodDessert from "@/assets/ocrepe-gateau.webp";
 import { canonicalUrl, SITE_URL } from "@/config/site";
-import {
-  canOrder,
-  comingSoonLocations,
-  openLocations,
-  pastLocations,
-  type RestaurantLocation,
-} from "@/config/locations";
+import { canOrder, openLocations, type RestaurantLocation } from "@/config/locations";
 import { externalPresence } from "@/config/external-presence";
 
-const TITLE_EN = "Our Story | PPP Pizzeria Montreal";
-const TITLE_FR = "Notre histoire | PPP Pizzeria Montréal";
+const TITLE_EN = "Our Story | O'Crêpe";
+const TITLE_FR = "Notre histoire | O'Crêpe";
 const DESC_EN =
-  "PPP Pizzeria started as one kitchen in Montréal-Nord and now serves Montréal from NDG and Sainte-Catherine E, with more neighbourhoods on the way.";
+  "O'Crêpe makes crêpes, waffles and cakes in two kitchens, Notre-Dame-de-Grâce and Saint-Léonard, open 11 a.m. to 11 p.m. every day.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -41,7 +35,12 @@ export const Route = createFileRoute("/about")({
       { property: "og:url", content: canonicalUrl("/about") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: canonicalUrl("/about") }],
+    links: [
+      { rel: "canonical", href: canonicalUrl("/about") },
+      { rel: "alternate", hrefLang: "fr-CA", href: canonicalUrl("/a-propos") },
+      { rel: "alternate", hrefLang: "en-CA", href: canonicalUrl("/about") },
+      { rel: "alternate", hrefLang: "x-default", href: canonicalUrl("/a-propos") },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -54,7 +53,7 @@ export const Route = createFileRoute("/about")({
               url: canonicalUrl("/about"),
               name: TITLE_EN,
               description: DESC_EN,
-              about: { "@type": "Organization", name: "PPP Pizzeria", url: SITE_URL },
+              about: { "@type": "Organization", name: "O'Crêpe", url: SITE_URL },
             },
             {
               "@type": "BreadcrumbList",
@@ -73,7 +72,11 @@ export const Route = createFileRoute("/about")({
       },
     ],
   }),
-  component: AboutPage,
+  component: () => (
+    <PPPPageLanguage language="en">
+      <AboutPage />
+    </PPPPageLanguage>
+  ),
 });
 
 /* ------------------------------- helpers -------------------------------- */
@@ -90,14 +93,11 @@ function Rule() {
 
 /* --------------------------------- page --------------------------------- */
 
-function AboutPage() {
+export function AboutPage() {
   const { t } = usePPP();
   const { containerRef, layer } = usePointerDepth(5);
 
   const openCount = openLocations.length;
-  const soonCount = comingSoonLocations.length;
-  const pastCount = pastLocations.length;
-  const origin = pastLocations.find((l) => l.slug === "montreal-nord") ?? pastLocations[0];
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
@@ -111,20 +111,20 @@ function AboutPage() {
           <div className="mx-auto grid max-w-[80rem] items-center gap-8 px-3 py-10 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
             <div>
               <Reveal>
-                <Eyebrow>{t("PPP Pizzeria — our story", "PPP Pizzeria — notre histoire")}</Eyebrow>
+                <Eyebrow>{t("O'Crêpe — our story", "O'Crêpe — notre histoire")}</Eyebrow>
               </Reveal>
               <Reveal delay={90}>
                 <h1 className="clip-rise mt-3 font-display text-[2.6rem] uppercase leading-[0.86] sm:text-7xl lg:text-8xl">
-                  {t("Built in Montréal.", "Né à Montréal.")}
+                  {t("Made in Montréal.", "Fait à Montréal.")}
                   <br />
-                  <span className="text-flame">{t("Still moving.", "Toujours en mouvement.")}</span>
+                  <span className="text-flame">{t("Made to order.", "Sur commande.")}</span>
                 </h1>
               </Reveal>
               <Reveal delay={180}>
                 <p className="mt-4 max-w-md text-sm text-muted-foreground sm:text-base">
                   {t(
-                    "One kitchen started it. PPP kept growing — pizza, chicken, poutine and subs made for the neighbourhood, now cooked in more than one part of the city.",
-                    "Une seule cuisine a tout lancé. PPP a continué de grandir — pizza, poulet, poutine et sous-marins faits pour le quartier, maintenant cuisinés dans plus d'un coin de la ville.",
+                    "Crêpes, waffles and cakes made to order in two Montréal kitchens: Notre-Dame-de-Grâce and Saint-Léonard.",
+                    "Crêpes, gaufres et gâteaux faits sur commande dans deux cuisines montréalaises : Notre-Dame-de-Grâce et Saint-Léonard.",
                   )}
                 </p>
               </Reveal>
@@ -132,18 +132,12 @@ function AboutPage() {
               {/* 09 — location strip, derived from config */}
               <Reveal delay={280}>
                 <dl className="mt-6 flex flex-wrap items-stretch gap-x-6 gap-y-3 border-t border-border pt-4">
-                  {[
-                    { n: openCount, l: t("In operation", "En activité", "En actividad") },
-                    { n: soonCount, l: t("Coming soon", "Bientôt") },
-                    { n: pastCount, l: t("In our history", "Dans notre histoire") },
-                  ].map((s) => (
-                    <div key={s.l} className="flex min-w-[5.5rem] flex-col">
-                      <dt className="order-2 mt-1 text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground">
+                  {[{ n: openCount, l: t("Open now", "Ouverts") }].map((s) => (
+                    <div key={s.l} className="min-w-[5.5rem]">
+                      <dt className="mt-1 text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground">
                         {s.l}
                       </dt>
-                      <dd className="order-1 font-display text-3xl leading-none sm:text-4xl">
-                        {s.n}
-                      </dd>
+                      <dd className="font-display text-3xl leading-none sm:text-4xl">{s.n}</dd>
                     </div>
                   ))}
                 </dl>
@@ -154,10 +148,7 @@ function AboutPage() {
               <div className="clip-rise relative aspect-[4/3] overflow-hidden border border-border sm:aspect-[5/4]">
                 <img
                   src={storefront}
-                  alt={t(
-                    "A PPP Pizzeria storefront lit up at night in Montréal",
-                    "Une devanture PPP Pizzeria éclairée le soir à Montréal",
-                  )}
+                  alt={t("A waffle from the O'Crêpe menu", "Une gaufre du menu O'Crêpe")}
                   loading="eager"
                   className="h-full w-full object-cover"
                   style={layer(1)}
@@ -171,59 +162,15 @@ function AboutPage() {
           </div>
         </section>
 
-        {/* 02 — WHERE PPP STARTED */}
-        {origin && (
-          <section className="mx-auto grid max-w-[80rem] gap-6 px-3 py-12 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-12 lg:py-16">
-            <Reveal className="relative">
-              <div className="clip-rise relative overflow-hidden">
-                <img
-                  src={crew}
-                  alt=""
-                  loading="lazy"
-                  className="ken-burns h-56 w-full object-cover sm:h-96"
-                />
-                <span className="absolute left-0 top-0 bg-background px-2 py-1 font-display text-[0.55rem] uppercase tracking-[0.3em] text-muted-foreground">
-                  {t("Former location — closed", "Ancien emplacement — fermé")}
-                </span>
-              </div>
-            </Reveal>
-            <Reveal delay={90}>
-              <Eyebrow>
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5" />
-                  {t("Where PPP started", "Là où PPP a commencé")}
-                </span>
-              </Eyebrow>
-              <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
-                {origin.neighborhood}
-              </h2>
-              <p className="mt-3 max-w-md text-sm text-muted-foreground sm:text-base">
-                {t(
-                  "PPP started in Montréal-Nord as a neighbourhood food operation built around what people actually order — pizza, chicken, poutine, subs and late-night comfort food. That original address is closed today, but it's still where the name and the menu come from.",
-                  "PPP a commencé à Montréal-Nord comme un commerce de quartier bâti autour de ce que les gens commandent vraiment — pizza, poulet, poutine, sous-marins et bouffe réconfort de fin de soirée. Cette adresse d'origine est fermée aujourd'hui, mais c'est de là que viennent le nom et le menu.",
-                )}
-              </p>
-              <Link
-                to="/locations/$slug"
-                params={{ slug: origin.slug }}
-                className="cta-motion mt-5 inline-flex items-center gap-2 border border-border px-5 py-3 font-display text-sm uppercase tracking-widest transition-colors hover:border-primary focus-ppp"
-              >
-                {t("View the Montréal-Nord story", "Voir l'histoire de Montréal-Nord")}
-                <ArrowUpRight className="cta-arrow h-4 w-4" />
-              </Link>
-            </Reveal>
-          </section>
-        )}
-
-        {/* 03 — PPP TODAY */}
+        {/* 03 — O'Crêpe TODAY */}
         <section className="border-y border-border bg-card/40">
           <div className="mx-auto max-w-[80rem] px-3 py-12 sm:px-6 lg:py-16">
             <Reveal>
-              <Eyebrow>{t("PPP today", "PPP aujourd'hui")}</Eyebrow>
+              <Eyebrow>{t("O'Crêpe today", "O'Crêpe aujourd'hui")}</Eyebrow>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
                 {openCount === 2
-                  ? t("Two kitchens. One PPP.", "Deux cuisines. Un seul PPP.")
-                  : t("PPP is growing across Montréal.", "PPP grandit à travers Montréal.")}
+                  ? t("Two kitchens. One O'Crêpe.", "Deux cuisines. Un seul O'Crêpe.")
+                  : t("O'Crêpe is growing across Montréal.", "O'Crêpe grandit à travers Montréal.")}
               </h2>
             </Reveal>
             <div className="mt-8 flex flex-col gap-px bg-border">
@@ -240,23 +187,21 @@ function AboutPage() {
             <Reveal>
               <Eyebrow>{t("The food", "La bouffe")}</Eyebrow>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
-                {t("This is PPP.", "Ça, c'est PPP.")}
+                {t("This is O'Crêpe.", "Ça, c'est O'Crêpe.")}
               </h2>
               <p className="mt-3 max-w-md text-sm text-muted-foreground sm:text-base">
                 {t(
-                  "Pizza, chicken, poutine, subs, pita and wraps, Mexican plates and desserts — the kind of menu Montréal reaches for when the craving hits, in one order.",
-                  "Pizza, poulet, poutine, sous-marins, pitas et wraps, plats mexicains et desserts — le genre de menu que Montréal choisit quand l'envie frappe, en une seule commande.",
+                  "Crêpes and waffles with the sauce you choose, Nutella, Ferrero Rocher and Oreo cakes, Oreo cheesecake and cold beverages.",
+                  "Crêpes et gaufres avec le coulis de votre choix, gâteaux Nutella, Ferrero Rocher et Oréo, cheesecake Oreo et breuvages froids.",
                 )}
               </p>
               <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
                 {[
-                  t("Pizza", "Pizza"),
-                  t("Chicken", "Poulet"),
-                  t("Poutine", "Poutine"),
-                  t("Subs", "Sous-marins"),
-                  t("Pita / Wrap", "Pita / Wrap"),
-                  t("Mexican", "Mexicain"),
-                  t("Desserts", "Desserts"),
+                  t("Crêpes", "Crêpes"),
+                  t("Waffles", "Gaufres"),
+                  t("Cakes", "Gâteaux"),
+                  t("Cheesecake", "Cheesecake"),
+                  t("Beverages", "Breuvages"),
                 ].map((c) => (
                   <li
                     key={c}
@@ -288,7 +233,7 @@ function AboutPage() {
               <div
                 role="region"
                 tabIndex={0}
-                aria-label={t("Food photos", "Photos des plats", "Fotos de los platos")}
+                aria-label={t("Menu photos", "Photos du menu", "Fotos del menú")}
                 className="focus-ppp no-scrollbar -mx-3 flex max-w-[100vw] gap-3 overflow-x-auto px-3 lg:mx-0 lg:block lg:w-full lg:px-0"
               >
                 <figure className="food-pop relative w-[70vw] shrink-0 overflow-hidden border border-border sm:w-80 lg:w-[78%]">
@@ -337,31 +282,16 @@ function AboutPage() {
             <Reveal className="max-w-2xl">
               <Eyebrow>{t("The road ahead", "La suite")}</Eyebrow>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
-                {t(
-                  "PPP isn't staying in one neighbourhood",
-                  "PPP ne reste pas dans un seul quartier",
-                )}
+                {t("Two kitchens, open every day", "Deux cuisines, ouvertes tous les jours")}
               </h2>
             </Reveal>
 
-            <div className="mt-8 grid gap-8 lg:grid-cols-3 lg:gap-6">
-              <TimelineGroup
-                label={t("Past", "Passé")}
-                tone="past"
-                items={pastLocations}
-                note={t("Origin — closed", "Origine — fermé")}
-              />
+            <div className="mt-8 grid gap-8 lg:grid-cols-1 lg:gap-6">
               <TimelineGroup
                 label={t("Now", "Maintenant")}
                 tone="now"
                 items={openLocations}
                 note={t("Open location", "Emplacement ouvert")}
-              />
-              <TimelineGroup
-                label={t("Next", "Prochain")}
-                tone="next"
-                items={comingSoonLocations}
-                note={t("Coming soon", "Bientôt")}
               />
             </div>
 
@@ -383,8 +313,8 @@ function AboutPage() {
             <Eyebrow>{t("Our neighbourhood", "Notre quartier")}</Eyebrow>
             <p className="mt-3 font-display text-2xl uppercase leading-[1.05] sm:text-3xl">
               {t(
-                "PPP started as a neighbourhood restaurant, and that local identity still shapes the brand as it grows.",
-                "PPP a commencé comme un restaurant de quartier, et cette identité locale façonne encore la marque en grandissant.",
+                "O'Crêpe started as a neighbourhood restaurant, and that local identity still shapes the brand as it grows.",
+                "O'Crêpe a commencé comme un restaurant de quartier, et cette identité locale façonne encore la marque en grandissant.",
               )}
             </p>
           </Reveal>
@@ -395,16 +325,16 @@ function AboutPage() {
           <div className="mx-auto max-w-[80rem] px-3 py-10 sm:px-6 lg:py-12">
             <Reveal className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <Eyebrow>{t("Find PPP around the web", "Trouvez PPP sur le web")}</Eyebrow>
+                <Eyebrow>{t("Find O'Crêpe around the web", "Trouvez O'Crêpe sur le web")}</Eyebrow>
                 <h2 className="mt-2 font-display text-3xl uppercase leading-[0.9] sm:text-4xl">
-                  {t("Where PPP already lives", "Où PPP est déjà présent")}
+                  {t("Where O'Crêpe already lives", "Où O'Crêpe est déjà présent")}
                 </h2>
               </div>
               <Link
                 to="/around-the-web"
                 className="cta-motion inline-flex items-center gap-2 border border-border px-4 py-2.5 font-display text-xs uppercase tracking-widest transition-colors hover:border-primary focus-ppp"
               >
-                {t("See PPP around the web", "Voir PPP sur le web")}
+                {t("See O'Crêpe around the web", "Voir O'Crêpe sur le web")}
                 <ArrowUpRight className="cta-arrow h-3.5 w-3.5" />
               </Link>
             </Reveal>
@@ -441,14 +371,14 @@ function AboutPage() {
         <section className="mx-auto grid max-w-[80rem] gap-3 px-3 py-10 sm:grid-cols-2 sm:px-6 lg:py-14">
           <CampaignPanel
             eyebrow={t("Franchise", "Franchise")}
-            title={t("Bring PPP to your city", "Amenez PPP dans votre ville")}
+            title={t("Bring O'Crêpe to your city", "Amenez O'Crêpe dans votre ville")}
             cta={t("Explore franchising", "Explorer la franchise")}
             to="/franchise"
             image={storefront}
           />
           <CampaignPanel
             eyebrow={t("Careers", "Carrières")}
-            title={t("Build the next PPP with us", "Bâtissez le prochain PPP avec nous")}
+            title={t("Build the next O'Crêpe with us", "Bâtissez le prochain O'Crêpe avec nous")}
             cta={t("See open roles", "Voir les postes")}
             to="/careers"
             image={crew}
@@ -460,7 +390,7 @@ function AboutPage() {
         <section className="border-t border-border bg-card/40">
           <div className="mx-auto flex max-w-[80rem] flex-wrap items-center justify-between gap-4 px-3 py-8 sm:px-6">
             <h2 className="font-display text-3xl uppercase leading-none sm:text-4xl">
-              {t("Craving PPP?", "Une envie de PPP ?")}
+              {t("Craving O'Crêpe?", "Une envie d'O'Crêpe ?")}
             </h2>
             <div className="flex flex-wrap gap-3">
               <Link

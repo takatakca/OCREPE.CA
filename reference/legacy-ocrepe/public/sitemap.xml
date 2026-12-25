@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ocrepe.ca/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://ocrepe.ca/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://ocrepe.ca/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ocrepe.ca/" />
+  </url>
+  <url>
+    <loc>https://ocrepe.ca/menu/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://ocrepe.ca/menu/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://ocrepe.ca/en/menu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ocrepe.ca/menu/" />
+  </url>
+  <url>
+    <loc>https://ocrepe.ca/emplacements/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://ocrepe.ca/emplacements/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://ocrepe.ca/en/locations/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ocrepe.ca/emplacements/" />
+  </url>
+  <url>
+    <loc>https://ocrepe.ca/commander/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://ocrepe.ca/commander/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://ocrepe.ca/en/order/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ocrepe.ca/commander/" />
+  </url>
+  <url>
+    <loc>https://ocrepe.ca/mentions-legales/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://ocrepe.ca/mentions-legales/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://ocrepe.ca/en/legal-notice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ocrepe.ca/mentions-legales/" />
+  </url>
+  <url>
+    <loc>https://ocrepe.ca/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://ocrepe.ca/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://ocrepe.ca/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ocrepe.ca/" />
+  </url>
+  <url>
+    <loc>https://ocrepe.ca/en/menu/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://ocrepe.ca/menu/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://ocrepe.ca/en/menu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ocrepe.ca/menu/" />
+  </url>
+  <url>
+    <loc>https://ocrepe.ca/en/locations/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://ocrepe.ca/emplacements/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://ocrepe.ca/en/locations/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ocrepe.ca/emplacements/" />
+  </url>
+  <url>
+    <loc>https://ocrepe.ca/en/order/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://ocrepe.ca/commander/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://ocrepe.ca/en/order/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ocrepe.ca/commander/" />
+  </url>
+  <url>
+    <loc>https://ocrepe.ca/en/legal-notice/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://ocrepe.ca/mentions-legales/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://ocrepe.ca/en/legal-notice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ocrepe.ca/mentions-legales/" />
+  </url>
+</urlset>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ScamWarning } from "@/components/security/scam-warning";
 import { Link } from "@tanstack/react-router";
 import { usePPP } from "@/context/ppp-store";
 import { menuRepository } from "@/lib/menu-repository";
@@ -37,15 +38,16 @@ export function AuthShell({
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
+      <ScamWarning />
       <PPPHeader />
       <main className="mx-auto grid max-w-[110rem] gap-0 px-0 pt-14 lg:grid-cols-[1fr_1fr] lg:pt-24">
         {/* Desktop brand panel */}
         <aside className="relative hidden overflow-hidden bg-primary p-10 lg:block">
           <p className="font-display text-[0.65rem] uppercase tracking-[0.35em] text-primary-foreground/80">
-            PPP {pppBusiness.shortLocationName}
+            O'Crêpe {pppBusiness.shortLocationName}
           </p>
           <h2 className="mt-2 font-display text-6xl uppercase leading-[0.85] text-primary-foreground">
-            {t("Your PPP.", "Votre PPP.")}
+            {t("Your O'Crêpe.", "Votre O'Crêpe.")}
             <br />
             {t("Ready when you are.", "Prêt quand vous l'êtes.")}
           </h2>
@@ -83,7 +85,7 @@ export function AuthShell({
           <div className="mt-5 max-w-md">{children}</div>
           <p className="mt-6 text-[0.65rem] uppercase tracking-widest text-muted-foreground">
             <Link to="/" className="focus-ppp underline">
-              {t("Back to PPP", "Retour à PPP")}
+              {t("Back to O'Crêpe", "Retour à O'Crêpe")}
             </Link>
           </p>
         </section>

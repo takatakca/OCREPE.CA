@@ -17,18 +17,13 @@ import { menuRepository } from "@/lib/menu-repository";
 import {
   BRANDS,
   GROUP_PHONE,
-  brandDishIds,
-  getBrand,
-  mobileBrandDescription,
   KITCHENS,
   PLATFORM_NAMES,
   brandPhone,
   liveLinks,
   orderLinkUrl,
-  resolveBrandId,
   type Brand,
 } from "@/config/brands";
-import { directoryBrand, directoryKitchens } from "@/lib/brand/directory";
 import { itemForClover, kitchenAddress } from "@/lib/brand/facts";
 import { brandMarkSvg } from "@/components/brand/brand-mark";
 import {
@@ -62,8 +57,8 @@ function thumbOf(src: string): string {
 export interface MobileItem {
   id: string;
   categoryId: string;
-  name: { en: string; fr: string; es?: string };
-  description: { en: string; fr: string; es?: string };
+  name: { en: string; fr: string };
+  description: { en: string; fr: string };
   /** CAD dollars, as on the website menu (the server prices the order again from Clover). */
   price: number | null;
   compareAtPrice: number | null;
@@ -80,12 +75,8 @@ function toMobileItem(item: MenuItem, origin: string): MobileItem {
   return {
     id: item.id,
     categoryId: item.categoryId,
-    name: { en: item.nameEn, fr: item.nameFr, ...(item.nameEs ? { es: item.nameEs } : {}) },
-    description: {
-      en: item.descriptionEn,
-      fr: item.descriptionFr,
-      ...(item.descriptionEs ? { es: item.descriptionEs } : {}),
-    },
+    name: { en: item.nameEn, fr: item.nameFr },
+    description: { en: item.descriptionEn, fr: item.descriptionFr },
     price: item.price,
     compareAtPrice: item.compareAtPrice ?? null,
     image: abs(origin, item.image),
@@ -93,7 +84,7 @@ function toMobileItem(item: MenuItem, origin: string): MobileItem {
     badges: item.badges,
     orderable: item.isAvailable && item.price !== null && item.cloverItemId !== null,
     modifierGroups: item.modifierGroups ?? [],
-    search: [item.nameEn, item.nameFr, item.nameEs ?? "", ...item.aliasesEn, ...item.aliasesFr]
+    search: [item.nameEn, item.nameFr, ...item.aliasesEn, ...item.aliasesFr]
       .join(" ")
       .toLowerCase(),
   };
@@ -105,11 +96,11 @@ function brandView(brand: Brand, origin: string) {
     id: brand.id,
     name: brand.name,
     domain: brand.domain,
-    url: brand.publicListingUrl ?? `https://${brand.domain}`,
+    url: `https://${brand.domain}`,
     icon: brand.icon,
-    // PPP keeps its own artwork; the other brands use their text-logo mark (the same SVG the website shows).
-    logo: brand.id === "ppp" ? abs(origin, "/brand/ppp-pizzeria-logo.png") : null,
-    markSvg: brand.id === "ppp" ? null : brandMarkSvg(brand),
+    // O'Crêpe keeps its own artwork; the other brands use their text-logo mark (the same SVG the website shows).
+    logo: brand.id === "ocrepe" ? abs(origin, "/brand/ocrepe-logo.png") : null,
+    markSvg: brand.id === "ocrepe" ? null : brandMarkSvg(brand),
     colors: {
       primary: brand.primary || "#d61f1f",
       accent: brand.accent || "#ffc93c",
@@ -117,7 +108,7 @@ function brandView(brand: Brand, origin: string) {
     },
     cuisine: brand.cuisine,
     hook: brand.hook,
-    description: mobileBrandDescription(brand),
+    description: brand.description,
     phone,
     heroItemIds: brand.heroItems
       .map((id) => itemForClover(id)?.id)
@@ -151,16 +142,9 @@ export function mobileCatalog(
   origin: string,
   flags: { onlineOrdering: boolean; interac: boolean },
 ) {
-  const directory = getBrand("ppp");
-  const ocrepe = URL.canParse(origin) && resolveBrandId(new URL(origin).hostname) === "ocrepe";
-  const approvedIds = ocrepe ? new Set(brandDishIds(getBrand("ocrepe"))) : null;
   const items = menuRepository
     .getItems(null)
-    .filter(
-      (i) =>
-        i.isAvailable &&
-        (!approvedIds || (i.cloverItemId != null && approvedIds.has(i.cloverItemId))),
-    )
+    .filter((i) => i.isAvailable)
     .map((i) => toMobileItem(i, origin));
   const known = new Set(items.map((i) => i.id));
   const categories = menuRepository
@@ -168,12 +152,8 @@ export function mobileCatalog(
     .map((c) => ({
       id: c.id,
       slug: c.slug,
-      name: { en: c.nameEn, fr: c.nameFr, ...(c.nameEs ? { es: c.nameEs } : {}) },
-      description: {
-        en: c.descriptionEn,
-        fr: c.descriptionFr,
-        ...(c.descriptionEs ? { es: c.descriptionEs } : {}),
-      },
+      name: { en: c.nameEn, fr: c.nameFr },
+      description: { en: c.descriptionEn, fr: c.descriptionFr },
       image: abs(origin, c.image),
       sortOrder: c.sortOrder,
       count: items.filter((i) => i.categoryId === c.id).length,
@@ -212,7 +192,7 @@ export function mobileCatalog(
       .getPopularItems(null, 12)
       .map((i) => i.id)
       .filter((id) => known.has(id)),
-    offers: (ocrepe ? [] : menuRepository.getOffers(null)).map((o) => ({
+    offers: menuRepository.getOffers(null).map((o) => ({
       id: o.id,
       title: { en: o.titleEn, fr: o.titleFr },
       description: { en: o.descriptionEn, fr: o.descriptionFr },
@@ -221,20 +201,18 @@ export function mobileCatalog(
       compareAtPrice: o.compareAtPrice ?? null,
     })),
     locations,
-    kitchens: directoryKitchens(directory)
-      .map((id) => KITCHENS[id])
-      .map((k) => ({
-        id: k.id,
-        label: { en: k.labelEn, fr: k.labelFr },
-        area: k.area,
-        address: kitchenAddress(k),
-        hours: k.hours,
-      })),
+    kitchens: Object.values(KITCHENS).map((k) => ({
+      id: k.id,
+      label: { en: k.labelEn, fr: k.labelFr },
+      area: k.area,
+      address: kitchenAddress(k),
+      hours: k.hours,
+    })),
     brands: [...BRANDS]
       .sort((a, b) =>
-        a.id === "ppp" ? -1 : b.id === "ppp" ? 1 : a.name.localeCompare(b.name, "fr"),
+        a.id === "ocrepe" ? -1 : b.id === "ocrepe" ? 1 : a.name.localeCompare(b.name, "fr"),
       )
-      .map((b) => brandView(directoryBrand(directory, b), origin))
+      .map((b) => brandView(b, origin))
       .map((b) => ({
         ...b,
         heroItemIds: b.heroItemIds.filter((id) => known.has(id)),
@@ -324,7 +302,7 @@ export function requestOrigin(request: Request): string {
     const proto = request.headers.get("x-forwarded-proto") ?? url.protocol.replace(":", "");
     return `${proto === "http" && !/^(localhost|127\.)/.test(host) ? "https" : proto}://${host}`;
   } catch {
-    return "https://pppmtl.com";
+    return "https://ocrepe.ca";
   }
 }
 

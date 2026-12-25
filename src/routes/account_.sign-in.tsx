@@ -1,3 +1,4 @@
+import { AccountUnavailable } from "@/components/account/account-unavailable";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AuthShell } from "@/components/account/auth-shell";
@@ -15,13 +16,13 @@ export const Route = createFileRoute("/account_/sign-in")({
   }),
   head: () => ({
     meta: [
-      { title: "Sign in to PPP | PPP Pizzeria NDG" },
+      { title: "Sign in to O'Crêpe | O'Crêpe Montréal" },
       {
         name: "description",
-        content: "Sign in to your PPP account to reorder faster from PPP Pizzeria Montreal in NDG.",
+        content: "Sign in to your O'Crêpe account to view previous orders.",
       },
-      { property: "og:title", content: "Sign in to PPP" },
-      { property: "og:description", content: "Reorder faster with your PPP account." },
+      { property: "og:title", content: "Sign in to O'Crêpe" },
+      { property: "og:description", content: "Reorder faster with your O'Crêpe account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -53,31 +54,7 @@ function SignInPage() {
     if (!result.ok) setNotice(result.message);
   }
 
-  // Accounts are not open yet (TAKATAK identity API pending). Never show a
-  // form that cannot succeed: point people to guest ordering instead.
-  if (!backendEnabled) {
-    return (
-      <AuthShell
-        eyebrow={t("PPP customer account", "Compte client PPP")}
-        title={t("Accounts open soon", "Comptes bientôt ouverts")}
-      >
-        <div className="rise-in border border-border bg-card p-5">
-          <p className="text-sm text-muted-foreground">
-            {t(
-              "You don't need an account: ordering, pickup and delivery all work right now as a guest.",
-              "Pas besoin de compte : la commande, la cueillette et la livraison fonctionnent déjà sans compte.",
-            )}
-          </p>
-          <Link
-            to="/order"
-            className="press-tap mt-4 inline-flex bg-primary px-5 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
-          >
-            {t("Order now", "Commander")}
-          </Link>
-        </div>
-      </AuthShell>
-    );
-  }
+  if (!backendEnabled) return <AccountUnavailable />;
 
   return (
     <AuthShell
@@ -86,7 +63,7 @@ function SignInPage() {
         <>
           {t("Sign in to", "Connectez-vous à")}
           <br />
-          <span className="text-flame">PPP</span>
+          <span className="text-flame">O'Crêpe</span>
         </>
       }
       intro={t(

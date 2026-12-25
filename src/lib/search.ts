@@ -1,4 +1,10 @@
-import { categories, menuItems, type Lang, type MenuCategory, type MenuItem } from "@/data/menu";
+import {
+  publicCategories as categories,
+  publicMenuItems as menuItems,
+  type Lang,
+  type MenuCategory,
+  type MenuItem,
+} from "@/data/menu";
 import { expandFoodTerm } from "@/data/food-terms";
 
 export function normalize(value: string) {
@@ -153,8 +159,7 @@ const ITEM_INDEX = new Map<string, ItemIndex>(
           .flatMap((g) => [
             g.labelEn,
             g.labelFr,
-            g.labelEs ?? "",
-            ...g.choices.flatMap((c) => [c.labelEn, c.labelFr, c.labelEs ?? ""]),
+            ...g.choices.flatMap((c) => [c.labelEn, c.labelFr]),
           ]),
       ),
     },

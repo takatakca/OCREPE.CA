@@ -313,20 +313,21 @@ export function DeliveryDetails({
           </p>
           <p className="mt-1 text-muted-foreground">
             {t(
-              "Choose pickup, or order delivery on:",
-              "Choisissez la cueillette, ou commandez la livraison sur :",
-              "Elige recoger, o pide entrega en:",
-            )}{" "}
-            {alternatives.length
-              ? alternatives.map((a, i) => (
-                  <span key={a.label}>
-                    {i > 0 && " · "}
-                    <a href={a.href} target="_blank" rel="noreferrer" className="underline">
-                      {a.label}
-                    </a>
-                  </span>
-                ))
-              : "Uber Eats · DoorDash · SkipTheDishes"}
+              "Choose pickup at NDG.",
+              "Choisissez la cueillette à NDG.",
+              "Elige recogida en NDG.",
+            )}
+            {alternatives.map((a) => (
+              <a
+                key={a.label}
+                href={a.href}
+                target="_blank"
+                rel="noreferrer"
+                className="ml-2 underline"
+              >
+                {a.label}
+              </a>
+            ))}
           </p>
         </div>
       )}
@@ -344,9 +345,9 @@ export function DeliveryDetails({
 
       <p className="text-[0.65rem] text-muted-foreground">
         {t(
-          "Delivered by a DoorDash or Uber courier, or our own driver. Address search © OpenStreetMap.",
-          "Livré par un livreur DoorDash ou Uber, ou par notre livreur. Recherche d'adresse © OpenStreetMap.",
-          "Entregado por un repartidor de DoorDash o Uber, o nuestro repartidor. Búsqueda © OpenStreetMap.",
+          "Address search © OpenStreetMap.",
+          "Recherche d'adresse © OpenStreetMap.",
+          "Búsqueda © OpenStreetMap.",
         )}
       </p>
     </div>

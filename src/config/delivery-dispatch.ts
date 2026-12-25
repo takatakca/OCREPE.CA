@@ -9,7 +9,7 @@ import { pppBusiness } from "@/config/business";
 import { RESTAURANT_COORDS } from "@/config/delivery";
 
 export const dispatchPickup = {
-  businessName: "PPP Pizzeria — NDG",
+  businessName: "O'Crêpe — NDG",
   street: pppBusiness.address.line1,
   city: pppBusiness.address.city,
   province: pppBusiness.address.province,
@@ -17,7 +17,7 @@ export const dispatchPickup = {
   country: "CA" as const,
   phoneE164: pppBusiness.phone.e164,
   /**
-   * The checkout's RESTAURANT_COORDS (OpenStreetMap node 4368685572, 6280 Av. Somerled). Sent to Uber Direct,
+   * The checkout's RESTAURANT_COORDS (OpenStreetMap node 4368685572, 6284 Av. Somerled). Sent to Uber Direct,
    * which recommends coordinates in some regions (https://developer.uber.com/docs/deliveries/get-started), and
    * used to show how far a courier is from the restaurant.
    */

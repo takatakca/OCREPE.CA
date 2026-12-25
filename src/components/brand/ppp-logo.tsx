@@ -2,10 +2,9 @@ import { useBrand } from "@/context/brand";
 import { brandMarkSvg } from "@/components/brand/brand-mark";
 
 /**
- * The brand mark of the site being visited. PPP Pizzeria keeps its artwork (ONE constant below); the franchise
- * brands picked by the domain (src/config/brands.ts) show their text-logo mark (brand-mark.ts).
+ * The brand mark of the site being visited. O'Crêpe's logo is public/brand/ocrepe-logo.webp (ONE constant below), cropped from the Canva logo sheet.
  */
-const LOGO_SRC = "/brand/ppp-pizzeria-logo.png";
+const LOGO_SRC = "/brand/ocrepe-logo.webp";
 
 export type PPPLogoVariant = "header" | "footer" | "appIcon" | "promo" | "account";
 
@@ -35,13 +34,15 @@ export function PPPLogo({
   withWordmark?: boolean;
 }) {
   const brand = useBrand();
-  const isPPP = brand.id === "ppp";
+  const isPPP = brand.id === "ocrepe";
   return (
     <span className="flex items-center gap-2">
       {isPPP ? (
         <img
-          src={LOGO_SRC}
-          alt="PPP Pizzeria"
+          src={variant === "promo" ? LOGO_SRC : "/brand/ocrepe-logo-small.webp"}
+          width={519}
+          height={432}
+          alt="O'Crêpe"
           loading={variant === "header" ? "eager" : "lazy"}
           decoding="async"
           className={`${BOX[variant]} object-contain ${className}`}

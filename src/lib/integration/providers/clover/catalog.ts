@@ -1,5 +1,5 @@
 /**
- * Clover inventory, normalised for the PPP site. PURE: no imports, no I/O, no credentials.
+ * Clover inventory, normalised for the O'Crêpe site. PURE: no imports, no I/O, no credentials.
  *
  * Used in three places with the same rules:
  *   - `scripts/clover/snapshot.ts` writes `src/data/clover/inventory.snapshot.json` from a Clover export or the API;
@@ -63,7 +63,7 @@ export interface CloverInventory {
 export const INTERNAL_CATEGORY =
   /^\s*(archive\b|menu\s+employ|instore\s+promo|in-store\s+promo|menu\s+promotionnel|test\b)/i;
 
-/** The slug rule of the PPP site ids (`sous-marin-steak`, `quesadillas-buf`), capped like the site's ids. */
+/** The slug rule of the O'Crêpe site ids (`sous-marin-steak`, `quesadillas-buf`), capped like the site's ids. */
 export function slugify(value: string): string {
   return value
     .toLowerCase()
@@ -141,6 +141,7 @@ export function normalizeCloverInventory(
 
   const used = new Set(items.flatMap((i) => i.modifierGroupIds));
   const modifierGroups: CloverModifierGroup[] = [];
+  const unsatisfiable = new Set<string>();
   for (const row of raw.modifierGroups.map(asRecord)) {
     const id = str(row["id"]);
     if (!used.has(id)) continue;
@@ -161,17 +162,24 @@ export function normalizeCloverInventory(
           available: m["available"] !== false,
         };
       });
-    if (!modifiers.length) continue;
     // Clover: no maximum (null / 0) means any number of the options.
     const maxRaw = int(row["maxAllowed"]);
     const max = maxRaw > 0 ? Math.min(maxRaw, modifiers.length) : modifiers.length;
-    const min = Math.min(Math.max(0, int(row["minRequired"])), max);
+    const requested = Math.max(0, int(row["minRequired"]));
+    // Remember a required group even when Clover returns no usable choices.
+    if (requested > max || modifiers.filter((m) => m.available).length < requested) {
+      unsatisfiable.add(id);
+    }
+    if (!modifiers.length) continue;
+    const min = Math.min(requested, max);
     modifierGroups.push({ id, name: str(row["name"]).trim() || "Options", min, max, modifiers });
   }
   // Items only point at groups that exist (an empty or unreadable group is dropped).
   const groupIds = new Set(modifierGroups.map((g) => g.id));
-  for (const item of items)
+  for (const item of items) {
+    if (item.modifierGroupIds.some((id) => unsatisfiable.has(id))) item.available = false;
     item.modifierGroupIds = item.modifierGroupIds.filter((g) => groupIds.has(g));
+  }
 
   return {
     source: opts.source,

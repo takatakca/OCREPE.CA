@@ -1,12 +1,12 @@
 /**
- * PPP KNOWLEDGE BASE
+ * O'Crêpe KNOWLEDGE BASE
  *
- * A single structured, trilingual description of what PPP can truthfully tell a
+ * A single structured, trilingual description of what O'Crêpe can truthfully tell a
  * customer. It is deliberately data-only: no UI, no network calls, no model.
  *
  * Consumers today: the /help centre and the FAQ surfaces.
  * Consumers later: the website assistant, the phone assistant, support tooling
- * and TAKATAK integrations — they read this file instead of re-describing PPP.
+ * and TAKATAK integrations — they read this file instead of re-describing O'Crêpe.
  *
  * Ground rules (same as src/data/support.ts):
  * - Every fact traces back to src/config/business.ts, src/config/locations.ts
@@ -46,9 +46,9 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "menu-source",
     topic: "menu",
-    en: `The PPP menu covers pizza, rotisserie chicken, pitas, burgers, poutine, sides, combos and desserts. Prices shown on this site are the ${pppBusiness.shortLocationName} menu prices.`,
-    fr: `Le menu PPP comprend pizza, poulet rôti, pitas, burgers, poutine, accompagnements, combos et desserts. Les prix affichés ici sont ceux du menu ${pppBusiness.shortLocationName}.`,
-    es: `El menú de PPP incluye pizza, pollo rostizado, pitas, hamburguesas, poutine, acompañamientos, combos y postres. Los precios mostrados son los del menú de ${pppBusiness.shortLocationName}.`,
+    en: `The O'Crêpe menu covers crêpes, waffles, cakes, cheesecake and cold beverages. Prices shown on this site are the ${pppBusiness.shortLocationName} menu prices.`,
+    fr: `Le menu O'Crêpe comprend crêpes, gaufres, gâteaux, cheesecake et breuvages froids. Les prix affichés ici sont ceux du menu ${pppBusiness.shortLocationName}.`,
+    es: `El menú de O'Crêpe incluye crepes, gofres, pasteles, cheesecake y bebidas frías. Los precios mostrados son los del menú de ${pppBusiness.shortLocationName}.`,
     href: "/menu",
     keywords: ["menu", "food", "carte", "comida", "precios", "prices", "prix"],
     confidence: "confirmed",
@@ -67,9 +67,9 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "locations-open",
     topic: "locations",
-    en: `PPP is open in ${openNames}. The ${pppBusiness.shortLocationName} kitchen is at ${pppBusiness.address.line1}, ${pppBusiness.address.city}.`,
-    fr: `PPP est ouvert à ${openNames}. La cuisine ${pppBusiness.shortLocationName} est au ${pppBusiness.address.line1}, ${pppBusiness.address.city}.`,
-    es: `PPP está abierto en ${openNames}. La cocina de ${pppBusiness.shortLocationName} está en ${pppBusiness.address.line1}, ${pppBusiness.address.city}.`,
+    en: `O'Crêpe is open in ${openNames}. The ${pppBusiness.shortLocationName} kitchen is at ${pppBusiness.address.line1}, ${pppBusiness.address.city}.`,
+    fr: `O'Crêpe est ouvert à ${openNames}. La cuisine ${pppBusiness.shortLocationName} est au ${pppBusiness.address.line1}, ${pppBusiness.address.city}.`,
+    es: `O'Crêpe está abierto en ${openNames}. La cocina de ${pppBusiness.shortLocationName} está en ${pppBusiness.address.line1}, ${pppBusiness.address.city}.`,
     href: "/locations",
     keywords: ["location", "address", "adresse", "sucursal", "direccion", "ndg", "somerled"],
     confidence: "confirmed",
@@ -78,14 +78,14 @@ export const knowledgeFacts: KnowledgeFact[] = [
     id: "locations-soon",
     topic: "locations",
     en: soonNames
-      ? `More PPP kitchens are on the way: ${soonNames}. They are not taking orders yet.`
-      : "New PPP kitchens are announced on the locations page as they open.",
+      ? `More O'Crêpe kitchens are on the way: ${soonNames}. They are not taking orders yet.`
+      : "New O'Crêpe kitchens are announced on the locations page as they open.",
     fr: soonNames
-      ? `D'autres cuisines PPP arrivent : ${soonNames}. Elles ne prennent pas encore de commandes.`
-      : "Les nouvelles cuisines PPP sont annoncées sur la page des emplacements.",
+      ? `D'autres cuisines O'Crêpe arrivent : ${soonNames}. Elles ne prennent pas encore de commandes.`
+      : "Les nouvelles cuisines O'Crêpe sont annoncées sur la page des emplacements.",
     es: soonNames
-      ? `Vienen más cocinas PPP: ${soonNames}. Todavía no reciben pedidos.`
-      : "Las nuevas cocinas PPP se anuncian en la página de sucursales.",
+      ? `Vienen más cocinas O'Crêpe: ${soonNames}. Todavía no reciben pedidos.`
+      : "Las nuevas cocinas O'Crêpe se anuncian en la página de sucursales.",
     href: "/locations",
     keywords: ["coming soon", "bientot", "proximamente", "new location"],
     confidence: "confirmed",
@@ -93,9 +93,9 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "locations-count",
     topic: "locations",
-    en: `${restaurantLocations.length} PPP locations are listed on this site, including kitchens that are not open yet.`,
-    fr: `${restaurantLocations.length} emplacements PPP sont listés sur ce site, y compris ceux qui ne sont pas encore ouverts.`,
-    es: `${restaurantLocations.length} sucursales PPP aparecen en este sitio, incluidas las que aún no abren.`,
+    en: `${restaurantLocations.length} O'Crêpe locations are listed on this site, including kitchens that are not open yet.`,
+    fr: `${restaurantLocations.length} emplacements O'Crêpe sont listés sur ce site, y compris ceux qui ne sont pas encore ouverts.`,
+    es: `${restaurantLocations.length} sucursales O'Crêpe aparecen en este sitio, incluidas las que aún no abren.`,
     href: "/locations",
     keywords: ["how many", "combien", "cuantas", "franchise locations"],
     confidence: "confirmed",
@@ -148,9 +148,9 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "support-routing",
     topic: "support",
-    en: `For a problem with an order, contact the place you ordered from. For anything about the restaurant itself, call PPP at ${pppBusiness.phone.display}.`,
-    fr: `Pour un problème de commande, contactez l'endroit où vous avez commandé. Pour le restaurant lui-même, appelez PPP au ${pppBusiness.phone.display}.`,
-    es: `Para un problema con un pedido, contacta el lugar donde pediste. Para el restaurante en sí, llama a PPP al ${pppBusiness.phone.display}.`,
+    en: `For a problem with an order, contact the place you ordered from. For anything about the restaurant itself, call O'Crêpe at ${pppBusiness.phone.display}.`,
+    fr: `Pour un problème de commande, contactez l'endroit où vous avez commandé. Pour le restaurant lui-même, appelez O'Crêpe au ${pppBusiness.phone.display}.`,
+    es: `Para un problema con un pedido, contacta el lugar donde pediste. Para el restaurante en sí, llama a O'Crêpe al ${pppBusiness.phone.display}.`,
     href: "/help",
     keywords: ["help", "support", "aide", "ayuda", "problem", "probleme", "problema"],
     confidence: "confirmed",
@@ -160,19 +160,19 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "account-purpose",
     topic: "account",
-    en: "You can order as a guest. PPP account registration and password resets are unavailable.",
-    fr: "Vous pouvez commander sans compte. L’inscription aux comptes PPP et la réinitialisation du mot de passe sont indisponibles.",
-    es: "Puedes pedir sin cuenta. El registro de cuentas PPP y el restablecimiento de contraseñas no están disponibles.",
-    href: "/account/forgot-password",
+    en: "A O'Crêpe account keeps your preferred name, your saved addresses, your favourites and your communication choices in one place.",
+    fr: "Un compte O'Crêpe conserve votre nom d'usage, vos adresses, vos favoris et vos choix de communication au même endroit.",
+    es: "Una cuenta O'Crêpe guarda tu nombre preferido, tus direcciones, tus favoritos y tus preferencias de comunicación en un solo lugar.",
+    href: "/account",
     keywords: ["account", "compte", "cuenta", "profile", "profil", "perfil", "password"],
     confidence: "confirmed",
   },
   {
     id: "account-marketplace-history",
     topic: "account",
-    en: "Orders placed on Uber Eats, DoorDash or Skip cannot appear in a PPP account — that history belongs to those apps.",
-    fr: "Les commandes passées sur Uber Eats, DoorDash ou Skip ne peuvent pas apparaître dans un compte PPP — cet historique appartient à ces applications.",
-    es: "Los pedidos hechos en Uber Eats, DoorDash o Skip no pueden aparecer en una cuenta PPP — ese historial es de esas aplicaciones.",
+    en: "Orders placed on Uber Eats, DoorDash or Skip cannot appear in a O'Crêpe account — that history belongs to those apps.",
+    fr: "Les commandes passées sur Uber Eats, DoorDash ou Skip ne peuvent pas apparaître dans un compte O'Crêpe — cet historique appartient à ces applications.",
+    es: "Los pedidos hechos en Uber Eats, DoorDash o Skip no pueden aparecer en una cuenta O'Crêpe — ese historial es de esas aplicaciones.",
     href: "/account",
     keywords: ["history", "historique", "historial", "past orders"],
     confidence: "confirmed",
@@ -182,9 +182,9 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "loyalty-status",
     topic: "loyalty",
-    en: "PPP rewards are being built. No points are being counted yet, so nothing is being lost while you wait.",
-    fr: "Les récompenses PPP sont en préparation. Aucun point n'est comptabilisé pour l'instant, vous ne perdez donc rien.",
-    es: "Las recompensas PPP están en preparación. Todavía no se acumulan puntos, así que no pierdes nada mientras tanto.",
+    en: "O'Crêpe rewards are being built. No points are being counted yet, so nothing is being lost while you wait.",
+    fr: "Les récompenses O'Crêpe sont en préparation. Aucun point n'est comptabilisé pour l'instant, vous ne perdez donc rien.",
+    es: "Las recompensas O'Crêpe están en preparación. Todavía no se acumulan puntos, así que no pierdes nada mientras tanto.",
     href: "/account",
     keywords: ["rewards", "points", "recompenses", "recompensas", "loyalty", "fidelite"],
     confidence: "confirmed",
@@ -194,9 +194,9 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "franchise-contact",
     topic: "franchise",
-    en: "PPP reviews franchise and partnership enquiries through the franchise page.",
-    fr: "PPP étudie les demandes de franchise et de partenariat via la page franchise.",
-    es: "PPP revisa las solicitudes de franquicia y asociación a través de la página de franquicia.",
+    en: "O'Crêpe reviews franchise and partnership enquiries through the franchise page.",
+    fr: "O'Crêpe étudie les demandes de franchise et de partenariat via la page franchise.",
+    es: "O'Crêpe revisa las solicitudes de franquicia y asociación a través de la página de franquicia.",
     href: "/franchise",
     keywords: ["franchise", "franquicia", "partner", "investir", "invest"],
     confidence: "confirmed",

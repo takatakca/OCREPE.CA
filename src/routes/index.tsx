@@ -13,7 +13,7 @@ import { Rewards } from "@/components/home/rewards";
 import { DealBanner } from "@/components/marketing/deal-banner";
 import { StickyOrderCTA } from "@/components/layout/sticky-order-cta";
 import { AccountModule } from "@/components/home/account-module";
-import { AppMenu } from "@/components/home/app-preview";
+import { AppPreview } from "@/components/home/app-preview";
 import { GiftCardBlock } from "@/components/home/gift-card-block";
 import { OrderYourWay } from "@/components/home/order-your-way";
 import { FreshFromPPP } from "@/components/home/fresh-from-ppp";
@@ -26,8 +26,7 @@ import { PromoTicker } from "@/components/marketing/promo-ticker";
 import { FranchiseCareers } from "@/components/home/franchise-careers";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
-import { businessJsonLd, pppBusiness } from "@/config/business";
-import { canonicalUrl } from "@/config/site";
+import { canonicalUrl, homeSeo } from "@/config/site";
 import { useBrand } from "@/context/brand";
 import { currentBrand, currentOrigin } from "@/lib/brand/current";
 import { brandJsonLd } from "@/lib/brand/schema";
@@ -58,7 +57,7 @@ function franchiseHomeHead(brand: Brand) {
 export const Route = createFileRoute("/")({
   head: () => {
     const brand = currentBrand();
-    return brand.id === "ppp" ? pppHomeHead() : franchiseHomeHead(brand);
+    return brand.id === "ocrepe" ? pppHomeHead() : franchiseHomeHead(brand);
   },
   component: Index,
 });
@@ -66,30 +65,24 @@ export const Route = createFileRoute("/")({
 function pppHomeHead() {
   return {
     meta: [
-      { title: "PPP Pizzeria Montreal | Pizza, Chicken & Poutine in NDG" },
-      {
-        name: "description",
-        content:
-          "Order pickup or delivery from PPP Pizzeria Montreal in Notre-Dame-de-Grâce, 6280 Av. Somerled. Pizza, rotisserie chicken, poutine, shawarma and combo deals.",
-      },
-      { property: "og:title", content: "PPP Pizzeria NDG | Poulet · Pizza · Poutine" },
-      {
-        property: "og:description",
-        content:
-          "Explore the PPP Pizzeria menu, prices and pickup or delivery options at 6280 Av. Somerled, Notre-Dame-de-Grâce.",
-      },
+      { title: homeSeo.title },
+      { name: "description", content: homeSeo.description },
+      { property: "og:title", content: homeSeo.title },
+      { property: "og:description", content: homeSeo.description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: canonicalUrl("/") },
     ],
     links: [{ rel: "canonical", href: canonicalUrl("/") }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(businessJsonLd()) }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(brandJsonLd(currentBrand())) },
+    ],
   };
 }
 
 function Index() {
   const brand = useBrand();
-  if (brand.id !== "ppp") {
+  if (brand.id !== "ocrepe") {
     return (
       <FranchiseShell>
         <BrandStorePage brand={brand} origin={currentOrigin()} />
@@ -113,7 +106,7 @@ function PPPIndex() {
         <OrderYourWay />
         <Rewards />
         <AccountModule />
-        <AppMenu />
+        <AppPreview />
         <GiftCardBlock />
         <LocationsSection />
         <LocationStrip />

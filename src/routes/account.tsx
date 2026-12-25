@@ -1,3 +1,4 @@
+import { AccountUnavailable } from "@/components/account/account-unavailable";
 import { createFileRoute } from "@tanstack/react-router";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -15,13 +16,13 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
-      { title: "My PPP Account | PPP Pizzeria NDG" },
+      { title: "My O'Crêpe Account | O'Crêpe Montréal" },
       { name: "robots", content: "noindex" },
       {
         name: "description",
-        content: "Your PPP NDG account: recent orders, rewards points, favourites and gift cards.",
+        content: "Manage your O'Crêpe account and view your order history.",
       },
-      { property: "og:title", content: "My PPP Account" },
+      { property: "og:title", content: "My O'Crêpe Account" },
       { property: "og:description", content: "Recent orders, rewards, favourites and gift cards." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/account") },
@@ -35,6 +36,8 @@ export const Route = createFileRoute("/account")({
 function AccountPage() {
   const { t } = usePPP();
   const { status, customer, accountsAvailable } = useCustomerSession();
+
+  if (!accountsAvailable) return <AccountUnavailable />;
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">

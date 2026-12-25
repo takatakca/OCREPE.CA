@@ -1,4 +1,3 @@
-import { locationLabel, locationHoursSchema, locationHoursText } from "@/lib/location-hours";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ExternalLink, MapPin, Phone } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
@@ -10,39 +9,23 @@ import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
 import {
   canOrder,
+  dailyHours,
   locationBySlug,
   locationSocial,
   restaurantLocations,
-  type RestaurantLocation,
 } from "@/config/locations";
-import { ocrepeContact, ocrepeDirections, type OcrepeKitchen } from "@/config/ocrepe-contact";
-import { currentBrand } from "@/lib/brand/current";
-import { getBrand, orderLinkUrl } from "@/config/brands";
-import { orderingChannels } from "@/config/external-presence";
+import { marketplacePlatforms } from "@/config/external-presence";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/locations/$slug")({
   loader: ({ params }) => {
     const loc = locationBySlug(params.slug);
     if (!loc) throw notFound();
-
-    if (currentBrand().id === "ocrepe") {
-      const kitchen = ocrepeContact.kitchens.find((candidate) => candidate.slug === params.slug);
-      if (!kitchen) throw notFound();
-      return { kitchen };
-    }
-
     return loc;
   },
   head: ({ loaderData }) => {
-    if (loaderData && "kitchen" in loaderData) return ocrepeHead(loaderData.kitchen);
-    if (!loaderData && currentBrand().id === "ocrepe") {
-      return {
-        meta: [{ title: "O'Crêpe Locations" }, { name: "robots", content: "noindex" }],
-      };
-    }
-
     const loc = loaderData ?? restaurantLocations[0]!;
+    const hours = dailyHours(loc);
     return {
       meta: [
         { title: loc.seo.titleEn },
@@ -63,7 +46,6 @@ export const Route = createFileRoute("/locations/$slug")({
                   "@context": "https://schema.org",
                   "@type": "Restaurant",
                   name: loc.displayName,
-                  openingHoursSpecification: locationHoursSchema(loc),
                   telephone: loc.phone?.e164 ?? undefined,
                   address: {
                     "@type": "PostalAddress",
@@ -73,6 +55,22 @@ export const Route = createFileRoute("/locations/$slug")({
                     postalCode: loc.postalCode ?? undefined,
                     addressCountry: "CA",
                   },
+                  openingHoursSpecification: hours
+                    ? {
+                        "@type": "OpeningHoursSpecification",
+                        dayOfWeek: [
+                          "Monday",
+                          "Tuesday",
+                          "Wednesday",
+                          "Thursday",
+                          "Friday",
+                          "Saturday",
+                          "Sunday",
+                        ],
+                        opens: hours.opens,
+                        closes: hours.closes,
+                      }
+                    : undefined,
                   hasMap: loc.google.listingUrl ?? loc.google.directionsUrl ?? undefined,
                 }),
               },
@@ -84,39 +82,24 @@ export const Route = createFileRoute("/locations/$slug")({
 });
 
 function LocationDetailPage() {
-  const location = Route.useLoaderData();
-  return "kitchen" in location ? (
-    <OcrepeLocationDetail kitchen={location.kitchen} />
-  ) : (
-    <SharedLocationDetail loc={location} />
-  );
-}
-
-function SharedLocationDetail({ loc }: { loc: RestaurantLocation }) {
-  const { t, lang } = usePPP();
-  const hours = locationHoursText(loc, lang);
+  const loc = Route.useLoaderData();
+  const { t, openOrderSheet } = usePPP();
   const social = locationSocial(loc);
   const orderable = canOrder(loc);
-  const temporarilyClosed = loc.lifecycleStatus === "temporarily_closed";
-  const isClosed = loc.lifecycleStatus === "closed" || temporarilyClosed;
+  const hours = dailyHours(loc);
+  const isClosed = loc.lifecycleStatus === "closed" || loc.lifecycleStatus === "temporarily_closed";
   const isComingSoon = loc.lifecycleStatus === "coming_soon";
-  const menuListing =
-    loc.slug === "saint-leonard" && loc.lifecycleStatus === "open"
-      ? getBrand("ppp")
-          .kitchens.find((k) => k.kitchen === "st-leonard")
-          ?.orderLinks.find((link) => link.platform === "ubereats" && !link.live && link.menuOnly)
-      : undefined;
   const marketplaces = [
     { id: "uber_eats", url: loc.ordering.uberEats },
     { id: "doordash", url: loc.ordering.doorDash },
     { id: "skip", url: loc.ordering.skip },
   ]
-    .map((m) => ({ ...m, meta: orderingChannels.find((c) => c.id === m.id) }))
+    .map((m) => ({ ...m, meta: marketplacePlatforms.find((c) => c.id === m.id) }))
     .filter((m) => m.url);
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
-      <PPPHeader pageLocation={loc} />
+      <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <Link
           to="/locations"
@@ -140,10 +123,14 @@ function SharedLocationDetail({ loc }: { loc: RestaurantLocation }) {
                 ? "border-border text-muted-foreground"
                 : isComingSoon
                   ? "border-accent text-accent"
-                  : "border-primary text-foreground"
+                  : "border-primary text-accent"
             }`}
           >
-            {locationLabel(loc, lang)}
+            {isClosed
+              ? t("Closed", "Fermé")
+              : isComingSoon
+                ? t("Coming soon", "Bientôt ouvert")
+                : t("Location", "Succursale", "Sucursal")}
           </span>
         </div>
 
@@ -153,7 +140,7 @@ function SharedLocationDetail({ loc }: { loc: RestaurantLocation }) {
           </p>
         )}
 
-        {loc.lifecycleStatus === "closed" && (
+        {isClosed && (
           <div className="mt-6 border border-dashed border-border p-5">
             <p className="font-display text-xl uppercase leading-none">
               {t("Part of our story", "Un chapitre de notre histoire")}
@@ -168,7 +155,7 @@ function SharedLocationDetail({ loc }: { loc: RestaurantLocation }) {
               to="/locations"
               className="mt-4 inline-block bg-primary px-5 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
             >
-              {t("Find another PPP location", "Trouver un autre emplacement PPP")}
+              {t("Find another O'Crêpe location", "Trouver un autre emplacement O'Crêpe")}
             </Link>
           </div>
         )}
@@ -184,7 +171,7 @@ function SharedLocationDetail({ loc }: { loc: RestaurantLocation }) {
                   {loc.city}, {loc.province} {loc.postalCode ?? ""}
                 </span>
               </p>
-              {loc.lifecycleStatus === "open" && loc.phone && (
+              {loc.phone ? (
                 <a
                   href={`tel:${loc.phone.e164}`}
                   className="mt-2 flex items-center gap-2 text-base hover:text-accent focus-ppp"
@@ -192,42 +179,49 @@ function SharedLocationDetail({ loc }: { loc: RestaurantLocation }) {
                   <Phone className="h-4 w-4 shrink-0 text-primary" />
                   {loc.phone.display}
                 </a>
+              ) : (
+                <p className="mt-2 flex items-center gap-2 text-base text-muted-foreground">
+                  <Phone className="h-4 w-4 shrink-0 text-primary" />
+                  {t("Phone not confirmed", "Téléphone non confirmé")}
+                </p>
               )}
             </address>
 
-            {hours && <p className="mt-4 text-sm font-semibold">{hours}</p>}
-            <div
-              id="location-options"
-              tabIndex={-1}
-              className="mt-5 grid scroll-mt-28 gap-2 sm:grid-cols-2"
-            >
+            <p className="mt-4 text-sm text-muted-foreground">
+              {loc.statusNote ??
+                (hours ? (
+                  <>
+                    {t("Every day", "Tous les jours", "Todos los días")} · {hours.opens}–
+                    {hours.closes}
+                  </>
+                ) : (
+                  t(
+                    "Call for hours.",
+                    "Appelez pour connaître les horaires.",
+                    "Llama para consultar el horario.",
+                  )
+                ))}
+            </p>
+
+            <div className="mt-5 grid gap-2 sm:grid-cols-2">
               {orderable ? (
-                <Link
-                  to="/order"
+                <button
+                  onClick={openOrderSheet}
                   className="bg-primary px-5 py-3.5 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
                 >
-                  {t("Order", "Commander", "Pedir")}
-                </Link>
-              ) : loc.lifecycleStatus === "open" && loc.phone ? (
-                <a
-                  href={`tel:${loc.phone.e164}`}
-                  className="flex items-center justify-center gap-2 bg-primary px-5 py-3.5 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
+                  {t("Order", "Commander")}
+                </button>
+              ) : isComingSoon ? (
+                <button
+                  disabled
+                  className="border border-dashed border-border px-5 py-3.5 text-center font-display text-lg uppercase leading-none text-muted-foreground"
                 >
-                  <Phone aria-hidden className="h-4 w-4" />
-                  {t("Call the restaurant", "Appeler le restaurant", "Llamar al restaurante")}
-                </a>
-              ) : temporarilyClosed || isComingSoon ? (
-                <Link to="/locations" className="border border-border px-4 py-3 focus-ppp">
-                  {t(
-                    "Find another location",
-                    "Trouver une autre succursale",
-                    "Buscar otra sucursal",
-                  )}
-                </Link>
+                  {t("Ordering coming soon", "Commande bientôt disponible")}
+                </button>
               ) : null}
-              {loc.lifecycleStatus === "open" && loc.google.directionsUrl && (
+              {(loc.google.directionsUrl ?? undefined) && (
                 <a
-                  href={loc.google.directionsUrl}
+                  href={loc.google.directionsUrl!}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center justify-center gap-2 border border-border px-5 py-3.5 font-display text-lg uppercase leading-none focus-ppp hover:border-primary"
@@ -238,34 +232,13 @@ function SharedLocationDetail({ loc }: { loc: RestaurantLocation }) {
               )}
             </div>
 
-            {orderable && marketplaces.length === 0 && (
+            {!orderable && loc.lifecycleStatus === "open" && marketplaces.length === 0 && (
               <p className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">
-                {t("PPP Direct only", "PPP Direct seulement", "Solo PPP Direct")}
-              </p>
-            )}
-
-            {menuListing && (
-              <p className="mt-4 text-sm">
-                <a
-                  className="inline-block py-2 font-semibold underline underline-offset-4 focus-ppp"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href={orderLinkUrl(menuListing, lang)}
-                >
-                  {t(
-                    "View the menu on Uber Eats",
-                    "Consulter le menu sur Uber Eats",
-                    "Ver el menú en Uber Eats",
-                  )}
-                  <ExternalLink aria-hidden className="ml-1 inline h-4 w-4" />
-                </a>
-                <span className="block text-muted-foreground">
-                  {t(
-                    "Enter your address on Uber Eats to check delivery availability.",
-                    "Entrez votre adresse sur Uber Eats pour vérifier si la livraison est offerte.",
-                    "Ingresa tu dirección en Uber Eats para consultar la disponibilidad de entrega.",
-                  )}
-                </span>
+                {t(
+                  "Call for the menu. Online ordering is unavailable here.",
+                  "Appelez pour connaître le menu. La commande en ligne est indisponible ici.",
+                  "Llama para consultar el menú. Los pedidos en línea no están disponibles aquí.",
+                )}
               </p>
             )}
 
@@ -340,8 +313,8 @@ function SharedLocationDetail({ loc }: { loc: RestaurantLocation }) {
             )}
           </div>
 
-          {loc.lifecycleStatus === "open" && loc.google.embedUrl && (
-            <div className="border border-border">
+          <div className="border border-border">
+            {loc.google.embedUrl ? (
               <iframe
                 title={t(`Map to ${loc.neighborhood}`, `Carte vers ${loc.neighborhood}`)}
                 src={loc.google.embedUrl}
@@ -349,128 +322,22 @@ function SharedLocationDetail({ loc }: { loc: RestaurantLocation }) {
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-72 w-full grayscale-[0.35] contrast-[1.1] lg:h-full"
               />
-            </div>
-          )}
+            ) : (
+              <div className="flex h-72 items-center justify-center p-6 text-center text-sm text-muted-foreground lg:h-full">
+                {t(
+                  "Map not available for this location yet.",
+                  "Carte non disponible pour cet emplacement.",
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </main>
-      <PPPFooter pageLocation={loc} />
-      <MobileOrderBar locationDetails />
+      <PPPFooter />
+      <MobileOrderBar />
       <SearchOverlay />
       <LocationSheet />
-      <OrderSheet pageLocation={loc} />
-    </div>
-  );
-}
-
-function ocrepeHead(kitchen: OcrepeKitchen) {
-  const name = `O'Crêpe — ${kitchen.neighborhood}`;
-  const title = `${name} | ${kitchen.street}`;
-  const description = `O'Crêpe at ${kitchen.street} in Montréal. Find the phone number and directions. Open every day from 11 a.m. to 11 p.m.`;
-  const url = canonicalUrl(`/locations/${kitchen.slug}`);
-
-  return {
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "restaurant.restaurant" },
-      { property: "og:url", content: url },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: url }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Restaurant",
-          name,
-          url,
-          openingHoursSpecification: [
-            {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday",
-                "Saturday",
-                "Sunday",
-              ],
-              ...ocrepeContact.dailyHours,
-            },
-          ],
-          telephone: ocrepeContact.phone.e164,
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: kitchen.street,
-            addressLocality: ocrepeContact.city,
-            addressRegion: ocrepeContact.province,
-            postalCode: kitchen.postalCode,
-            addressCountry: "CA",
-          },
-          hasMap: ocrepeDirections(kitchen),
-        }),
-      },
-    ],
-  };
-}
-
-function OcrepeLocationDetail({ kitchen }: { kitchen: OcrepeKitchen }) {
-  const { t } = usePPP();
-  // The public contact card does not replace the existing store record used by the order sheet.
-  const orderLocation = locationBySlug(kitchen.slug)!;
-
-  return (
-    <div className="min-h-dvh bg-background pb-20 lg:pb-0">
-      <PPPHeader pageLocation={orderLocation} />
-      <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
-        <Link
-          to="/locations"
-          className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
-        >
-          ← {t("All locations", "Tous les emplacements", "Todas las sucursales")}
-        </Link>
-        <h1 className="mt-3 font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          O'Crêpe — {kitchen.neighborhood}
-        </h1>
-        <address className="mt-6 not-italic">
-          <p className="flex items-start gap-2 text-base">
-            <MapPin aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-primary" />
-            <span>
-              {kitchen.street}
-              <br />
-              {ocrepeContact.city}, {ocrepeContact.province} {kitchen.postalCode}
-            </span>
-          </p>
-          <a
-            href={`tel:${ocrepeContact.phone.e164}`}
-            className="mt-2 inline-flex items-center gap-2 hover:text-accent focus-ppp"
-          >
-            <Phone aria-hidden="true" className="h-4 w-4 text-primary" />
-            {ocrepeContact.phone.display}
-          </a>
-        </address>
-        <p className="mt-4 text-sm font-semibold">{t(...ocrepeContact.hours)}</p>
-        <div id="location-options" tabIndex={-1} className="mt-5 scroll-mt-28">
-          <a
-            href={ocrepeDirections(kitchen)}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 border border-border px-5 py-3.5 font-display text-lg uppercase leading-none focus-ppp hover:border-primary"
-          >
-            {t("Directions", "Itinéraire", "Cómo llegar")}
-            <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
-          </a>
-        </div>
-      </main>
-      <PPPFooter pageLocation={orderLocation} showKitchenAddresses={false} />
-      <MobileOrderBar locationDetails />
-      <SearchOverlay />
-      <LocationSheet />
-      <OrderSheet pageLocation={orderLocation} />
+      <OrderSheet />
     </div>
   );
 }

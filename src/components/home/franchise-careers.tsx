@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import crew from "@/assets/team-crew.jpg";
-import storefront from "@/assets/storefront-night.jpg";
+import crew from "@/assets/ocrepe-gaufre.webp";
+import storefront from "@/assets/ocrepe-gaufre.webp";
 import { usePPP } from "@/context/ppp-store";
 import { Reveal } from "@/components/motion/reveal";
 
@@ -27,14 +27,14 @@ export function FranchiseCareers() {
             {t("Franchise", "Franchise")}
           </p>
           <h2 className="font-display text-4xl uppercase leading-[0.86] sm:text-6xl lg:text-7xl">
-            {t("Bring PPP to", "Amenez PPP dans")}
+            {t("Bring O'Crêpe to", "Amenez O'Crêpe dans")}
             <br />
             <span className="text-flame">{t("your city", "votre ville")}</span>
           </h2>
           <p className="max-w-md text-sm text-muted-foreground">
             {t(
-              "A proven kitchen system, a brand people already crave, and a digital ordering ecosystem built to scale — multi-location today, growing tomorrow.",
-              "Un système de cuisine éprouvé, une marque déjà désirée et un écosystème de commande numérique bâti pour croître — multi-emplacements aujourd'hui, en expansion demain.",
+              "Have a neighbourhood or a location in mind? Tell our Montréal team where you would like to open.",
+              "Vous avez un quartier ou un local en tête? Indiquez à notre équipe de Montréal où vous aimeriez vous établir.",
             )}
           </p>
           <Link
@@ -62,7 +62,7 @@ export function FranchiseCareers() {
                 {t("Careers", "Carrières")}
               </p>
               <h2 className="mt-1 font-display text-4xl uppercase leading-none sm:text-6xl">
-                {t("Work with PPP", "Travaillez chez PPP")}
+                {t("Work with O'Crêpe", "Travaillez chez O'Crêpe")}
               </h2>
               <p className="mt-2 max-w-sm text-sm text-muted-foreground">
                 {t(

@@ -1,4 +1,4 @@
-import { brandDishIds, getBrand } from "@/config/brands";
+import { BRANDS, brandDishIds } from "@/config/brands";
 import type {
   CloverInventory,
   CloverModifierGroup,
@@ -8,7 +8,7 @@ import {
   siteGroupsFor,
 } from "@/lib/integration/providers/clover/site-groups";
 
-const dishIds = new Set(brandDishIds(getBrand("ocrepe")));
+const dishIds = new Set(brandDishIds(BRANDS[0]!));
 
 /** Limit the public API to the brand without modifying the shared checkout cache. */
 export function publicInventory(inventory: CloverInventory): CloverInventory {

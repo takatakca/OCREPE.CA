@@ -1,13 +1,6 @@
-/**
- * Public Clover menu data only (names, prices, options and availability). The O'Crêpe
- * host uses its approved catalogue without modifying the cached inventory used by checkout.
- * The complete snapshot can be refreshed from the shared PPP catalogue:
- *   curl -s https://pppmtl.com/api/public/clover-menu > src/data/clover/inventory.snapshot.json
- * Clover is read at most every 5 minutes (shared cache with checkout).
- */
-import { createFileRoute } from "@tanstack/react-router";
-import { currentBrandId } from "@/lib/brand/current";
+/** Brand menu only. Refresh the complete internal snapshot using scripts/clover/snapshot.ts --api. */
 import { publicInventory } from "@/lib/brand/public-inventory";
+import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/api/public/clover-menu")({
   server: {
@@ -22,8 +15,7 @@ export const Route = createFileRoute("/api/public/clover-menu")({
             headers: { "Cache-Control": "no-store" },
           });
         }
-        const catalogue = currentBrandId() === "ocrepe" ? publicInventory(inventory) : inventory;
-        return new Response(`${JSON.stringify(catalogue, null, 1)}\n`, {
+        return new Response(`${JSON.stringify(publicInventory(inventory), null, 1)}\n`, {
           headers: {
             "Content-Type": "application/json; charset=utf-8",
             "Cache-Control": "public, max-age=300",

@@ -15,7 +15,7 @@ function recordedOrder(
     orderNumber: null,
     customerId: null,
     locationId: "loc-ndg-somerled",
-    providerLocationId: "PPP-NDG",
+    providerLocationId: "OCR-NDG",
     provider,
     orderType: "PICKUP",
     items: [],

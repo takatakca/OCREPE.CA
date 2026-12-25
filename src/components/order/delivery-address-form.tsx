@@ -69,7 +69,7 @@ export function DeliveryAddressForm({
         label={t("Street address", "Adresse")}
         value={draft.street}
         onChange={(e) => set("street", e.target.value)}
-        placeholder="6280 Av. Somerled"
+        placeholder="6284 Av. Somerled"
       />
       <div className="grid grid-cols-2 gap-3">
         {field(t("Apt / unit", "App. / unité"), "unit", "address-line2")}
@@ -101,14 +101,17 @@ export function DeliveryAddressForm({
             onChange={(e) => set("save", e.target.checked)}
             className="h-4 w-4 accent-[oklch(0.55_0.2_25)]"
           />
-          {t("Save this address to my PPP account", "Enregistrer cette adresse à mon compte PPP")}
+          {t(
+            "Save this address to my O'Crêpe account",
+            "Enregistrer cette adresse à mon compte O'Crêpe",
+          )}
         </label>
       )}
 
       <p className="border border-dashed border-border p-3 text-[0.65rem] uppercase tracking-widest text-muted-foreground">
         {t(
-          "This address is saved on this device until your PPP account is connected.",
-          "Cette adresse est enregistrée sur cet appareil jusqu'à la connexion de votre compte PPP.",
+          "This address is saved on this device until your O'Crêpe account is connected.",
+          "Cette adresse est enregistrée sur cet appareil jusqu'à la connexion de votre compte O'Crêpe.",
         )}
       </p>
 

@@ -19,13 +19,18 @@ import {
 } from "lucide-react";
 import { usePPP, type SupportOrderChannel } from "@/context/ppp-store";
 import { NDG_LOCATION_ID, locationById, restaurantLocations } from "@/config/locations";
-import { orderingChannels } from "@/config/external-presence";
+import { marketplacePlatforms, type MarketplacePlatform } from "@/config/external-presence";
 import { trackSupportRouted } from "@/lib/analytics";
 
 type Channel = SupportOrderChannel;
 
 const CHANNELS: { id: Channel; labelEn: string; labelFr: string; icon: typeof Store }[] = [
-  { id: "direct", labelEn: "PPP Direct (this site)", labelFr: "PPP Direct (ce site)", icon: Store },
+  {
+    id: "direct",
+    labelEn: "O'Crêpe Direct (this site)",
+    labelFr: "O'Crêpe Direct (ce site)",
+    icon: Store,
+  },
   { id: "phone", labelEn: "Called it in", labelFr: "Commandé par téléphone", icon: Phone },
   { id: "uber_eats", labelEn: "Uber Eats", labelFr: "Uber Eats", icon: Package },
   { id: "doordash", labelEn: "DoorDash", labelFr: "DoorDash", icon: Package },
@@ -38,10 +43,10 @@ const CHANNELS: { id: Channel; labelEn: string; labelFr: string; icon: typeof St
   },
 ];
 
-const marketplaceById: Record<string, (typeof orderingChannels)[number] | undefined> = {
-  uber_eats: orderingChannels.find((c) => c.id === "uber_eats"),
-  doordash: orderingChannels.find((c) => c.id === "doordash"),
-  skip: orderingChannels.find((c) => c.id === "skip"),
+const marketplaceById: Record<string, MarketplacePlatform | undefined> = {
+  uber_eats: marketplacePlatforms.find((c) => c.id === "uber_eats"),
+  doordash: marketplacePlatforms.find((c) => c.id === "doordash"),
+  skip: marketplacePlatforms.find((c) => c.id === "skip"),
 };
 
 type Issue =
@@ -114,8 +119,8 @@ const THIRD_PARTY_ISSUES: {
 /**
  * Full "Where did you order?" → issue-type decision tree.
  * Marketplace orders are always deep-linked to that marketplace's own
- * support/help destination — PPP never claims it can refund, cancel or
- * track a marketplace order. First-party issues route to PPP phone/contact.
+ * support/help destination — O'Crêpe never claims it can refund, cancel or
+ * track a marketplace order. First-party issues route to O'Crêpe phone/contact.
  */
 export function SupportRouter() {
   const { t, setSupportContext, lastSupportChannel, lastSupportLocationId } = usePPP();
@@ -243,8 +248,8 @@ export function SupportRouter() {
         <div className="mt-4 border border-border bg-background p-3 sm:p-4">
           <p className="text-sm text-muted-foreground">
             {t(
-              `This order was placed through ${marketplace.name}. Order tracking, courier issues, cancellations and marketplace refunds are handled through ${marketplace.name} — PPP cannot refund, cancel or track an order placed on another platform.`,
-              `Cette commande a été passée via ${marketplace.name}. Le suivi de commande, les problèmes de livreur, les annulations et les remboursements sont gérés par ${marketplace.name} — PPP ne peut pas rembourser, annuler ni suivre une commande passée sur une autre plateforme.`,
+              `This order was placed through ${marketplace.name}. Order tracking, courier issues, cancellations and marketplace refunds are handled through ${marketplace.name} — O'Crêpe cannot refund, cancel or track an order placed on another platform.`,
+              `Cette commande a été passée via ${marketplace.name}. Le suivi de commande, les problèmes de livreur, les annulations et les remboursements sont gérés par ${marketplace.name} — O'Crêpe ne peut pas rembourser, annuler ni suivre une commande passée sur une autre plateforme.`,
             )}
           </p>
           {marketplace.supportUrl ? (
@@ -269,13 +274,13 @@ export function SupportRouter() {
         </div>
       )}
 
-      {/* Third-party: food quality → PPP can take feedback, but not refund the marketplace order */}
+      {/* Third-party: food quality → O'Crêpe can take feedback, but not refund the marketplace order */}
       {isThirdParty && issue === "food" && marketplace && (
         <div className="mt-4 border border-border bg-background p-3 sm:p-4">
           <p className="text-sm text-muted-foreground">
             {t(
-              `Because this order was placed through ${marketplace.name}, delivery, payment and refunds stay with ${marketplace.name}. PPP can still hear about a food quality issue so the kitchen can fix it going forward.`,
-              `Comme cette commande a été passée via ${marketplace.name}, la livraison, le paiement et les remboursements restent gérés par ${marketplace.name}. PPP peut tout de même recevoir vos commentaires sur la qualité de la nourriture pour que la cuisine s'améliore.`,
+              `Because this order was placed through ${marketplace.name}, delivery, payment and refunds stay with ${marketplace.name}. O'Crêpe can still hear about a food quality issue so the kitchen can fix it going forward.`,
+              `Comme cette commande a été passée via ${marketplace.name}, la livraison, le paiement et les remboursements restent gérés par ${marketplace.name}. O'Crêpe peut tout de même recevoir vos commentaires sur la qualité de la nourriture pour que la cuisine s'améliore.`,
             )}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -294,14 +299,14 @@ export function SupportRouter() {
               to="/contact"
               className="press-tap inline-flex items-center gap-2 border border-border px-4 py-3 font-display text-sm uppercase leading-none text-foreground hover:border-primary focus-ppp"
             >
-              {t("Tell PPP about the food", "Parler de la nourriture à PPP")}
+              {t("Tell O'Crêpe about the food", "Parler de la nourriture à O'Crêpe")}
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>
       )}
 
-      {/* First-party (direct/phone) resolved issue → PPP phone/contact/callback */}
+      {/* First-party (direct/phone) resolved issue → O'Crêpe phone/contact/callback */}
       {isFirstParty && issue !== null && (
         <div className="mt-4 border border-border bg-background p-3 sm:p-4">
           <label className="block">
@@ -333,12 +338,12 @@ export function SupportRouter() {
                 )
               : issue === "account_rewards"
                 ? t(
-                    "Account and rewards questions are best handled through Contact so PPP can look into your account.",
-                    "Les questions de compte et de récompenses sont mieux traitées via Contact afin que PPP puisse consulter votre compte.",
+                    "Account and rewards questions are best handled through Contact so O'Crêpe can look into your account.",
+                    "Les questions de compte et de récompenses sont mieux traitées via Contact afin que O'Crêpe puisse consulter votre compte.",
                   )
                 : t(
-                    "This order was placed directly with PPP. Call the restaurant with your order details, or send it through Contact.",
-                    "Cette commande a été passée directement chez PPP. Appelez le restaurant avec les détails de votre commande, ou envoyez-les via Contact.",
+                    "This order was placed directly with O'Crêpe. Call the restaurant with your order details, or send it through Contact.",
+                    "Cette commande a été passée directement chez O'Crêpe. Appelez le restaurant avec les détails de votre commande, ou envoyez-les via Contact.",
                   )}
           </p>
 

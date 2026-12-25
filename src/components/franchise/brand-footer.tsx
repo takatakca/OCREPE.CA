@@ -1,37 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { usePPP } from "@/context/ppp-store";
 import { useBrand } from "@/context/brand";
-import { brandKitchen, brandPhone, hoursText } from "@/config/brands";
-import { ocrepeContact } from "@/config/ocrepe-contact";
+import { KITCHENS, brandPhone, hoursText } from "@/config/brands";
 import { PPPLogo } from "@/components/brand/ppp-logo";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 
-/** Contact details and navigation for the active franchise brand. */
-export function BrandFooter({ showKitchenAddresses = true }: { showKitchenAddresses?: boolean }) {
+/** Footer of a franchise brand: its name, every kitchen (NAP + hours, same as on Google), the shared links. */
+export function BrandFooter() {
   const { t, lang } = usePPP();
   const brand = useBrand();
-  const isOcrepe = brand.id === "ocrepe";
-  const phone = isOcrepe ? ocrepeContact.phone : brandPhone(brand);
-  const kitchens = isOcrepe
-    ? ocrepeContact.kitchens.map((kitchen) => ({
-        key: kitchen.slug,
-        label: kitchen.neighborhood,
-        street: kitchen.street,
-        city: ocrepeContact.city,
-        postalCode: kitchen.postalCode,
-        hours: t(...ocrepeContact.hours),
-      }))
-    : brand.kitchens.map(({ kitchen: id }) => {
-        const kitchen = brandKitchen(brand, id);
-        return {
-          key: id,
-          label: lang === "fr" ? kitchen.labelFr : kitchen.labelEn,
-          street: kitchen.street,
-          city: kitchen.city,
-          postalCode: kitchen.postalCode,
-          hours: hoursText(kitchen, lang),
-        };
-      });
+  const phone = brandPhone(brand);
 
   return (
     <footer className="border-t border-border bg-background">
@@ -49,20 +27,22 @@ export function BrandFooter({ showKitchenAddresses = true }: { showKitchenAddres
           </a>
         </div>
         <div className="grid gap-6 sm:grid-cols-2">
-          {showKitchenAddresses &&
-            kitchens.map((kitchen) => (
-              <address key={kitchen.key} className="not-italic text-sm text-muted-foreground">
+          {brand.kitchens.map(({ kitchen: id }) => {
+            const k = KITCHENS[id];
+            return (
+              <address key={id} className="not-italic text-sm text-muted-foreground">
                 <p className="font-display text-xl uppercase leading-none text-foreground">
-                  {brand.name} · {kitchen.label}
+                  {brand.name} · {lang === "fr" ? k.labelFr : k.labelEn}
                 </p>
                 <p className="mt-2">
-                  {kitchen.street}
+                  {k.street}
                   <br />
-                  {kitchen.city} (Québec) {kitchen.postalCode}
+                  {k.city} (Québec) {k.postalCode}
                 </p>
-                <p className="mt-1">{kitchen.hours}</p>
+                <p className="mt-1">{hoursText(k, lang)}</p>
               </address>
-            ))}
+            );
+          })}
           <nav
             aria-label={t("Site", "Site")}
             className="flex flex-wrap gap-x-5 gap-y-2 sm:col-span-2"
@@ -95,25 +75,7 @@ export function BrandFooter({ showKitchenAddresses = true }: { showKitchenAddres
               href="/#commander"
               className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
             >
-              {t("Addresses", "Adresses", "Direcciones")}
-            </a>
-            <Link
-              to="/help"
-              className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
-            >
-              {t("Help", "Aide", "Ayuda")}
-            </Link>
-            <a
-              href="/privacy.html"
-              className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
-            >
-              {t("Privacy", "Confidentialité", "Privacidad")}
-            </a>
-            <a
-              href="/data-deletion.html"
-              className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
-            >
-              {t("Data deletion", "Suppression des données", "Eliminación de datos")}
+              {t("Addresses", "Adresses")}
             </a>
           </nav>
         </div>

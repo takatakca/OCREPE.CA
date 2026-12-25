@@ -78,7 +78,7 @@ export function parseDeliveryAddress(raw: string | null | undefined): DispatchAd
   };
 }
 
-/** "6280 Av. Somerled, Montréal, QC H3X 2B6, Canada" — the unit is sent separately. */
+/** "6284 Av. Somerled, Montréal, QC H3X 2B6, Canada" — the unit is sent separately. */
 export function addressOneLine(address: DispatchAddress): string {
   return `${address.street}, ${address.city}, ${address.province} ${address.postalCode}, Canada`;
 }

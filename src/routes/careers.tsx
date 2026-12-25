@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { brandEmailLink, pppBusiness } from "@/config/business";
+import { createFileRoute } from "@tanstack/react-router";
 import { ChefHat, Truck, Users, Wrench } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -8,22 +9,22 @@ import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { Reveal } from "@/components/motion/reveal";
 import { usePPP } from "@/context/ppp-store";
-import crew from "@/assets/team-crew.jpg";
+import crew from "@/assets/ocrepe-gaufre.webp";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/careers")({
   head: () => ({
     meta: [
-      { title: "Careers at PPP Pizzeria | Work With PPP" },
+      { title: "Careers at O'Crêpe | Work With O'Crêpe" },
       {
         name: "description",
         content:
-          "Kitchen, counter and delivery roles at PPP Pizzeria Montréal. See what it's like to work with PPP and how to apply.",
+          "Kitchen, counter and delivery roles at O'Crêpe. See what it's like to work with O'Crêpe and how to apply.",
       },
-      { property: "og:title", content: "Careers at PPP Pizzeria" },
+      { property: "og:title", content: "Careers at O'Crêpe" },
       {
         property: "og:description",
-        content: "Work with PPP — kitchen, counter and delivery roles.",
+        content: "Work with O'Crêpe — kitchen, counter and delivery roles.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -37,8 +38,8 @@ export const Route = createFileRoute("/careers")({
 const roles = [
   {
     icon: ChefHat,
-    en: { t: "Kitchen", d: "Line cooks and prep, rotisserie, pizza and fry stations." },
-    fr: { t: "Cuisine", d: "Cuisiniers et préparation, rôtisserie, pizza et friture." },
+    en: { t: "Kitchen", d: "Line cooks and prep, crêpe and waffle stations." },
+    fr: { t: "Cuisine", d: "Cuisiniers et préparation, postes crêpes et gaufres." },
   },
   {
     icon: Users,
@@ -64,8 +65,8 @@ const roles = [
   },
   {
     icon: Wrench,
-    en: { t: "Management", d: "Shift leads and store management across PPP locations." },
-    fr: { t: "Gestion", d: "Chefs de quart et gestion de commerce dans les emplacements PPP." },
+    en: { t: "Management", d: "Shift leads and store management across O'Crêpe locations." },
+    fr: { t: "Gestion", d: "Chefs de quart et gestion de commerce dans les emplacements O'Crêpe." },
   },
 ];
 
@@ -88,7 +89,7 @@ function CareersPage() {
               {t("Careers", "Carrières")}
             </p>
             <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] sm:text-8xl">
-              {t("Work with PPP", "Travaillez chez PPP")}
+              {t("Work with O'Crêpe", "Travaillez chez O'Crêpe")}
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
               {t(
@@ -130,15 +131,15 @@ function CareersPage() {
           <div className="mx-auto max-w-[70rem] px-3 py-12 sm:px-6 lg:py-16">
             <Reveal className="max-w-2xl">
               <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-                {t("Life at PPP", "La vie chez PPP")}
+                {t("Life at O'Crêpe", "La vie chez O'Crêpe")}
               </p>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
                 {t("Real kitchens, real teams", "De vraies cuisines, de vraies équipes")}
               </h2>
               <p className="mt-3 text-sm text-muted-foreground sm:text-base">
                 {t(
-                  "PPP crews cook rotisserie, pizza and poutine to order, every shift, at every location. As we open new kitchens, the same team culture goes with them.",
-                  "Les équipes PPP cuisinent rôtisserie, pizza et poutine sur commande, à chaque quart, à chaque emplacement. En ouvrant de nouvelles cuisines, cette culture d'équipe les accompagne.",
+                  "O'Crêpe crews make crêpes and waffles to order, every shift, at both locations. As we open new kitchens, the same team culture goes with them.",
+                  "Les équipes O'Crêpe préparent crêpes et gaufres sur commande, à chaque quart, dans les deux emplacements. En ouvrant de nouvelles cuisines, cette culture d'équipe les accompagne.",
                 )}
               </p>
             </Reveal>
@@ -148,18 +149,25 @@ function CareersPage() {
         <section className="mx-auto max-w-[40rem] px-3 py-12 sm:px-6 lg:py-16">
           <Reveal>
             <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-              {t("Careers", "Carrières", "Empleo")}
+              {t("Apply", "Postuler")}
             </p>
             <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-5xl">
-              {t("Ask how to apply", "Comment postuler", "Cómo postularte")}
+              {t("Send us your application", "Envoyez-nous votre candidature")}
             </h2>
           </Reveal>
-          <Link
-            to="/contact"
-            className="mt-6 inline-flex items-center gap-2 bg-primary px-5 py-3 font-display text-xl uppercase text-primary-foreground focus-ppp"
+          <p className="mt-4 text-sm text-muted-foreground">
+            {t(
+              "Email us with the role and location you are interested in. You can attach your résumé.",
+              "Indiquez le poste et la succursale qui vous intéressent dans votre courriel. Vous pouvez joindre votre CV.",
+              "Indica el puesto y la sucursal que te interesan. Puedes adjuntar tu currículum.",
+            )}
+          </p>
+          <a
+            href={brandEmailLink(t("Job application", "Candidature", "Solicitud de empleo"))}
+            className="inline-flex min-h-11 items-center break-all text-accent underline underline-offset-4 focus-ppp"
           >
-            {t("Contact PPP", "Contacter PPP", "Contactar PPP")}
-          </Link>
+            {pppBusiness.email}
+          </a>
         </section>
       </main>
       <PPPFooter />

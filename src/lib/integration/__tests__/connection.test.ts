@@ -17,8 +17,8 @@ describe("phase 1 location mapping", () => {
   it("prepares exactly one store for the first connection", () => {
     const phase1 = locationIntegrationMappings.filter((m) => m.connectionPhase === 1);
     expect(phase1).toHaveLength(1);
-    expect(phase1[0]!.internalId).toBe("PPP-NDG");
-    expect(phase1[0]!.address).toContain("6280");
+    expect(phase1[0]!.internalId).toBe("OCR-NDG");
+    expect(phase1[0]!.address).toContain("6284");
   });
 
   it("keeps Food Hub unmapped until its verified store identity exists", () => {
@@ -30,7 +30,7 @@ describe("phase 1 location mapping", () => {
 
   it("does not enable other locations", () => {
     for (const m of locationIntegrationMappings) {
-      if (m.internalId === "PPP-NDG") continue;
+      if (m.internalId === "OCR-NDG") continue;
       expect(isConnectionEnabledFor(m.locationId)).toBe(false);
     }
   });
