@@ -10,13 +10,16 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as AroundTheWebRouteImport } from './routes/around-the-web'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as CommanderRouteImport } from './routes/commander'
 import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EmplacementsRouteImport } from './routes/emplacements'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FranchiseRouteImport } from './routes/franchise'
 import { Route as GiftCardsRouteImport } from './routes/gift-cards'
@@ -24,6 +27,7 @@ import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as MenuRouteImport } from './routes/menu'
+import { Route as MenuFrRouteImport } from './routes/menu-fr'
 import { Route as OffersRouteImport } from './routes/offers'
 import { Route as OrderRouteImport } from './routes/order'
 import { Route as OrdersRouteImport } from './routes/orders'
@@ -43,6 +47,7 @@ import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AdminSignInRouteImport } from './routes/admin.sign-in'
 import { Route as AuthSignoutRouteImport } from './routes/auth.signout'
 import { Route as DevMenuAuditRouteImport } from './routes/dev.menu-audit'
+import { Route as EnLocationsRouteImport } from './routes/en.locations'
 import { Route as LocationsIndexRouteImport } from './routes/locations.index'
 import { Route as LocationsSlugRouteImport } from './routes/locations.$slug'
 import { Route as MarquesIndexRouteImport } from './routes/marques.index'
@@ -72,6 +77,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AProposRoute = AProposRouteImport.update({
+  id: '/a-propos',
+  path: '/a-propos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -97,6 +107,11 @@ const CheckoutRoute = CheckoutRouteImport.update({
   path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CommanderRoute = CommanderRouteImport.update({
+  id: '/commander',
+  path: '/commander',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConnectRoute = ConnectRouteImport.update({
   id: '/connect',
   path: '/connect',
@@ -105,6 +120,11 @@ const ConnectRoute = ConnectRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmplacementsRoute = EmplacementsRouteImport.update({
+  id: '/emplacements',
+  path: '/emplacements',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -140,6 +160,11 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
 const MenuRoute = MenuRouteImport.update({
   id: '/menu',
   path: '/menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MenuFrRoute = MenuFrRouteImport.update({
+  id: '/menu-fr',
+  path: '/menu-fr',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OffersRoute = OffersRouteImport.update({
@@ -235,6 +260,11 @@ const AuthSignoutRoute = AuthSignoutRouteImport.update({
 const DevMenuAuditRoute = DevMenuAuditRouteImport.update({
   id: '/dev/menu-audit',
   path: '/dev/menu-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnLocationsRoute = EnLocationsRouteImport.update({
+  id: '/en/locations',
+  path: '/en/locations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocationsIndexRoute = LocationsIndexRouteImport.update({
@@ -357,13 +387,16 @@ const ApiMobileV1OrdersStatusRoute = ApiMobileV1OrdersStatusRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
   '/around-the-web': typeof AroundTheWebRoute
   '/careers': typeof CareersRoute
   '/checkout': typeof CheckoutRoute
+  '/commander': typeof CommanderRoute
   '/connect': typeof ConnectRoute
   '/contact': typeof ContactRoute
+  '/emplacements': typeof EmplacementsRoute
   '/faq': typeof FaqRoute
   '/franchise': typeof FranchiseRoute
   '/gift-cards': typeof GiftCardsRoute
@@ -371,6 +404,7 @@ export interface FileRoutesByFullPath {
   '/help': typeof HelpRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/menu': typeof MenuRoute
+  '/menu-fr': typeof MenuFrRoute
   '/offers': typeof OffersRoute
   '/order': typeof OrderRoute
   '/orders': typeof OrdersRouteWithChildren
@@ -390,6 +424,7 @@ export interface FileRoutesByFullPath {
   '/admin/sign-in': typeof AdminSignInRoute
   '/auth/signout': typeof AuthSignoutRoute
   '/dev/menu-audit': typeof DevMenuAuditRoute
+  '/en/locations': typeof EnLocationsRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/marques/$brandId': typeof MarquesBrandIdRoute
   '/orders/$orderId': typeof OrdersOrderIdRoute
@@ -416,13 +451,16 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
   '/around-the-web': typeof AroundTheWebRoute
   '/careers': typeof CareersRoute
   '/checkout': typeof CheckoutRoute
+  '/commander': typeof CommanderRoute
   '/connect': typeof ConnectRoute
   '/contact': typeof ContactRoute
+  '/emplacements': typeof EmplacementsRoute
   '/faq': typeof FaqRoute
   '/franchise': typeof FranchiseRoute
   '/gift-cards': typeof GiftCardsRoute
@@ -430,6 +468,7 @@ export interface FileRoutesByTo {
   '/help': typeof HelpRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/menu': typeof MenuRoute
+  '/menu-fr': typeof MenuFrRoute
   '/offers': typeof OffersRoute
   '/order': typeof OrderRoute
   '/phone-order': typeof PhoneOrderRoute
@@ -447,6 +486,7 @@ export interface FileRoutesByTo {
   '/admin/sign-in': typeof AdminSignInRoute
   '/auth/signout': typeof AuthSignoutRoute
   '/dev/menu-audit': typeof DevMenuAuditRoute
+  '/en/locations': typeof EnLocationsRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/marques/$brandId': typeof MarquesBrandIdRoute
   '/orders/$orderId': typeof OrdersOrderIdRoute
@@ -474,13 +514,16 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
   '/around-the-web': typeof AroundTheWebRoute
   '/careers': typeof CareersRoute
   '/checkout': typeof CheckoutRoute
+  '/commander': typeof CommanderRoute
   '/connect': typeof ConnectRoute
   '/contact': typeof ContactRoute
+  '/emplacements': typeof EmplacementsRoute
   '/faq': typeof FaqRoute
   '/franchise': typeof FranchiseRoute
   '/gift-cards': typeof GiftCardsRoute
@@ -488,6 +531,7 @@ export interface FileRoutesById {
   '/help': typeof HelpRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/menu': typeof MenuRoute
+  '/menu-fr': typeof MenuFrRoute
   '/offers': typeof OffersRoute
   '/order': typeof OrderRoute
   '/orders': typeof OrdersRouteWithChildren
@@ -507,6 +551,7 @@ export interface FileRoutesById {
   '/admin/sign-in': typeof AdminSignInRoute
   '/auth/signout': typeof AuthSignoutRoute
   '/dev/menu-audit': typeof DevMenuAuditRoute
+  '/en/locations': typeof EnLocationsRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/marques/$brandId': typeof MarquesBrandIdRoute
   '/orders/$orderId': typeof OrdersOrderIdRoute
@@ -535,13 +580,16 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/a-propos'
     | '/about'
     | '/account'
     | '/around-the-web'
     | '/careers'
     | '/checkout'
+    | '/commander'
     | '/connect'
     | '/contact'
+    | '/emplacements'
     | '/faq'
     | '/franchise'
     | '/gift-cards'
@@ -549,6 +597,7 @@ export interface FileRouteTypes {
     | '/help'
     | '/llms.txt'
     | '/menu'
+    | '/menu-fr'
     | '/offers'
     | '/order'
     | '/orders'
@@ -568,6 +617,7 @@ export interface FileRouteTypes {
     | '/admin/sign-in'
     | '/auth/signout'
     | '/dev/menu-audit'
+    | '/en/locations'
     | '/locations/$slug'
     | '/marques/$brandId'
     | '/orders/$orderId'
@@ -594,13 +644,16 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/a-propos'
     | '/about'
     | '/account'
     | '/around-the-web'
     | '/careers'
     | '/checkout'
+    | '/commander'
     | '/connect'
     | '/contact'
+    | '/emplacements'
     | '/faq'
     | '/franchise'
     | '/gift-cards'
@@ -608,6 +661,7 @@ export interface FileRouteTypes {
     | '/help'
     | '/llms.txt'
     | '/menu'
+    | '/menu-fr'
     | '/offers'
     | '/order'
     | '/phone-order'
@@ -625,6 +679,7 @@ export interface FileRouteTypes {
     | '/admin/sign-in'
     | '/auth/signout'
     | '/dev/menu-audit'
+    | '/en/locations'
     | '/locations/$slug'
     | '/marques/$brandId'
     | '/orders/$orderId'
@@ -651,13 +706,16 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/a-propos'
     | '/about'
     | '/account'
     | '/around-the-web'
     | '/careers'
     | '/checkout'
+    | '/commander'
     | '/connect'
     | '/contact'
+    | '/emplacements'
     | '/faq'
     | '/franchise'
     | '/gift-cards'
@@ -665,6 +723,7 @@ export interface FileRouteTypes {
     | '/help'
     | '/llms.txt'
     | '/menu'
+    | '/menu-fr'
     | '/offers'
     | '/order'
     | '/orders'
@@ -684,6 +743,7 @@ export interface FileRouteTypes {
     | '/admin/sign-in'
     | '/auth/signout'
     | '/dev/menu-audit'
+    | '/en/locations'
     | '/locations/$slug'
     | '/marques/$brandId'
     | '/orders/$orderId'
@@ -711,13 +771,16 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AProposRoute: typeof AProposRoute
   AboutRoute: typeof AboutRoute
   AccountRoute: typeof AccountRoute
   AroundTheWebRoute: typeof AroundTheWebRoute
   CareersRoute: typeof CareersRoute
   CheckoutRoute: typeof CheckoutRoute
+  CommanderRoute: typeof CommanderRoute
   ConnectRoute: typeof ConnectRoute
   ContactRoute: typeof ContactRoute
+  EmplacementsRoute: typeof EmplacementsRoute
   FaqRoute: typeof FaqRoute
   FranchiseRoute: typeof FranchiseRoute
   GiftCardsRoute: typeof GiftCardsRoute
@@ -725,6 +788,7 @@ export interface RootRouteChildren {
   HelpRoute: typeof HelpRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   MenuRoute: typeof MenuRoute
+  MenuFrRoute: typeof MenuFrRoute
   OffersRoute: typeof OffersRoute
   OrderRoute: typeof OrderRoute
   OrdersRoute: typeof OrdersRouteWithChildren
@@ -744,6 +808,7 @@ export interface RootRouteChildren {
   AdminSignInRoute: typeof AdminSignInRoute
   AuthSignoutRoute: typeof AuthSignoutRoute
   DevMenuAuditRoute: typeof DevMenuAuditRoute
+  EnLocationsRoute: typeof EnLocationsRoute
   LocationsSlugRoute: typeof LocationsSlugRoute
   MarquesBrandIdRoute: typeof MarquesBrandIdRoute
   LocationsIndexRoute: typeof LocationsIndexRoute
@@ -772,6 +837,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/a-propos': {
+      id: '/a-propos'
+      path: '/a-propos'
+      fullPath: '/a-propos'
+      preLoaderRoute: typeof AProposRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -809,6 +881,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/commander': {
+      id: '/commander'
+      path: '/commander'
+      fullPath: '/commander'
+      preLoaderRoute: typeof CommanderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/connect': {
       id: '/connect'
       path: '/connect'
@@ -821,6 +900,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emplacements': {
+      id: '/emplacements'
+      path: '/emplacements'
+      fullPath: '/emplacements'
+      preLoaderRoute: typeof EmplacementsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -870,6 +956,13 @@ declare module '@tanstack/react-router' {
       path: '/menu'
       fullPath: '/menu'
       preLoaderRoute: typeof MenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/menu-fr': {
+      id: '/menu-fr'
+      path: '/menu-fr'
+      fullPath: '/menu-fr'
+      preLoaderRoute: typeof MenuFrRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/offers': {
@@ -1003,6 +1096,13 @@ declare module '@tanstack/react-router' {
       path: '/dev/menu-audit'
       fullPath: '/dev/menu-audit'
       preLoaderRoute: typeof DevMenuAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/locations': {
+      id: '/en/locations'
+      path: '/en/locations'
+      fullPath: '/en/locations'
+      preLoaderRoute: typeof EnLocationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/locations/': {
@@ -1197,13 +1297,16 @@ const SupportRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AProposRoute: AProposRoute,
   AboutRoute: AboutRoute,
   AccountRoute: AccountRoute,
   AroundTheWebRoute: AroundTheWebRoute,
   CareersRoute: CareersRoute,
   CheckoutRoute: CheckoutRoute,
+  CommanderRoute: CommanderRoute,
   ConnectRoute: ConnectRoute,
   ContactRoute: ContactRoute,
+  EmplacementsRoute: EmplacementsRoute,
   FaqRoute: FaqRoute,
   FranchiseRoute: FranchiseRoute,
   GiftCardsRoute: GiftCardsRoute,
@@ -1211,6 +1314,7 @@ const rootRouteChildren: RootRouteChildren = {
   HelpRoute: HelpRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   MenuRoute: MenuRoute,
+  MenuFrRoute: MenuFrRoute,
   OffersRoute: OffersRoute,
   OrderRoute: OrderRoute,
   OrdersRoute: OrdersRouteWithChildren,
@@ -1230,6 +1334,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminSignInRoute: AdminSignInRoute,
   AuthSignoutRoute: AuthSignoutRoute,
   DevMenuAuditRoute: DevMenuAuditRoute,
+  EnLocationsRoute: EnLocationsRoute,
   LocationsSlugRoute: LocationsSlugRoute,
   MarquesBrandIdRoute: MarquesBrandIdRoute,
   LocationsIndexRoute: LocationsIndexRoute,
