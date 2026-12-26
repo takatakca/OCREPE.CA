@@ -157,3 +157,7 @@ Prochaine action exacte : Matt décide du sort de la PR #3 (la fermer au profit 
 — Taktak (Claude)
 
 **Horodatage corrigé (reprise du 2026-12-16, vers 04 h 30 HNE).** La première version de cet addendum (commit `655018d`, poussé le 2026-12-15 à 23 h 31 HNE) portait l’heure 23 h 58 et une mesure à 23 h 45, en avance sur l’horloge; les heures ci-dessus (23 h 31, et mesure en ligne vers 23 h 28) sont les réelles. Aucun code touché par cette correction.
+
+## Addendum du 26 décembre 2026, 13 h 35 HNE — lane C4
+
+Correctif de surlignage dans `src/lib/search.ts` (issue #12). Aucun déploiement. `https://ocrepe.ca/healthz` répond service `bmbd`, commit `d8788e6` : ce dépôt n'est pas en ligne. PR #5 (HOLD) non touchée.
