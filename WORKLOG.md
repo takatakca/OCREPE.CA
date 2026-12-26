@@ -1,3 +1,5 @@
+2026-12-26 14:17 HNE | Claude Sonnet 5.6, lane C4 | fix/c4-deps-10 → PR (issue #10) | done : montées dans les plages (bun.lock seul), avis 35 → 5, 314 tests, build OK | Reste : zod 4 (majeure) et avis modérés ; aucun déploiement
+
 2026-12-26 13:35 HNE | Claude Sonnet 5.6, lane C4 | fix/c4-search-highlight-12 → PR (issue #12) | done : surlignage de recherche aux bonnes lettres, 314 tests, build OK | Non déployé ; ocrepe.ca servi par BMBD d8788e6
 
 2026-12-25 18:35 HNE | KLEAN (Queue C) | klean/xss-qx66-20261225 → PR | PR ouverte | Correctif XSS GHSA-qx66-fv34-fjm8 (react-start 1.168.60) | CI; fusion seulement si sans déploiement automatique sur VPS2
