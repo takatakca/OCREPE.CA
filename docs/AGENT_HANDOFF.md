@@ -161,3 +161,7 @@ Prochaine action exacte : Matt décide du sort de la PR #3 (la fermer au profit 
 ## Addendum du 26 décembre 2026, 13 h 35 HNE — lane C4
 
 Correctif de surlignage dans `src/lib/search.ts` (issue #12). Aucun déploiement. `https://ocrepe.ca/healthz` répond service `bmbd`, commit `d8788e6` : ce dépôt n'est pas en ligne. PR #5 (HOLD) non touchée.
+
+## 2026-12-30 — Claude (cloud) : zod 4
+
+Branche `claude/zod4-20261230`, sans PR, non fusionnée. zod ^4.6.7 (package.json, bun.lock). Build node-server, typecheck, lint et tests verts en local ; CI non lancée ; live non vérifié. Prochaine étape : revue, puis fusion seulement si le déploiement peut être prouvé.
