@@ -161,3 +161,7 @@ Prochaine action exacte : Matt décide du sort de la PR #3 (la fermer au profit 
 ## Addendum du 26 décembre 2026, 13 h 35 HNE — lane C4
 
 Correctif de surlignage dans `src/lib/search.ts` (issue #12). Aucun déploiement. `https://ocrepe.ca/healthz` répond service `bmbd`, commit `d8788e6` : ce dépôt n'est pas en ligne. PR #5 (HOLD) non touchée.
+
+## 2026-12-31 — dépendances ws et js-yaml (Claude, cloud)
+
+Branche `claude/deps-ws-jsyaml-20261231`, base `1a44e08`. Seul `bun.lock` change côté code. Local : mêmes étapes que la CI (sauf navigateur), 328/328 avec PostgreSQL 16. Aucune fusion, aucun déploiement, live non vérifié.

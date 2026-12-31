@@ -1,3 +1,5 @@
+2026-12-31 03:40 HNE | Claude (cloud) | claude/deps-ws-jsyaml-20261231 → PR brouillon | bun.lock : ws 8.23.4, js-yaml 4.3.3 (avis 10 → 5) ; 328/328 tests avec PostgreSQL local | CI, puis oui du propriétaire ; zod 4 reste ouvert
+
 2026-12-26 14:17 HNE | Claude Sonnet 5.6, lane C4 | fix/c4-deps-10 → PR (issue #10) | done : montées dans les plages (bun.lock seul), avis 35 → 5, 314 tests, build OK | Reste : zod 4 (majeure) et avis modérés ; aucun déploiement
 
 2026-12-26 13:35 HNE | Claude Sonnet 5.6, lane C4 | fix/c4-search-highlight-12 → PR (issue #12) | done : surlignage de recherche aux bonnes lettres, 314 tests, build OK | Non déployé ; ocrepe.ca servi par BMBD d8788e6
