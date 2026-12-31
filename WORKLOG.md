@@ -1,3 +1,4 @@
+2026-12-31 | Claude (cloud) | claude/zod4-20261230 → PR brouillon | revérifié en local (build, typecheck, lint, tests) ; PR ouverte pour la revue | CI, puis oui du propriétaire avant fusion
 2026-12-30 | Claude (cloud) | claude/zod4-20261230 (sans PR) | done, non déployé | zod ^4.6.7 (GHSA-mrhx-c7xc-m3w5, aucun import direct) ; build node-server, typecheck, lint, tests verts ; reste 4 modérées | revue puis fusion par Taktak ; aucun déploiement
 
 2026-12-26 14:17 HNE | Claude Sonnet 5.6, lane C4 | fix/c4-deps-10 → PR (issue #10) | done : montées dans les plages (bun.lock seul), avis 35 → 5, 314 tests, build OK | Reste : zod 4 (majeure) et avis modérés ; aucun déploiement
